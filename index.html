@@ -4,1022 +4,173 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b2556">
-<meta name="description" content="Carnet personnel pour noter vos observations et en remettre un relevé à votre médecin.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Noticito">
-<title>Noticito</title>
+<meta name="description" content="Notenca, carnet personnel et gratuit pour noter vos observations au fil des jours et remettre une page claire à votre médecin. Sans compte, sans serveur, sans diagnostic.">
+<title>Notenca, le carnet qui prépare votre rendez-vous</title>
+<link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'><rect width='512' height='512' rx='115' fill='%231b2556'/><rect x='144' y='128' width='64' height='256' fill='%23fff'/><rect x='304' y='128' width='64' height='256' fill='%23fff'/><path d='M144 128h64l160 256h-64z' fill='%2376b82a'/></svg>">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0f1530);--ink:light-dark(#131833,#eef0fa);--mute:light-dark(#545a78,#aab0cc);
---band:#1b2556;--bandink:#ffffff;--panel:light-dark(#f2f3f9,#182042);--line:light-dark(#d9dcea,#2b3462);
---acc:#76b82a;--accink:#1b0e09;
---i1:#f7dc6f;--i2:#f5b041;--i3:#ef8a3c;--i4:#e5603a;--i5:#c9302c}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--night:#1b2556;--night2:#232f68;--line:#36427f;--ink:#ffffff;--mute:#c3c8e6;--acc:#76b82a;--accink:#1b0e09;--paper:#ffffff;--pink:#131833;--pmute:#545a78}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+html,body{margin:0;height:100%}
+body{background:var(--night);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;min-height:100dvh;overflow-x:clip}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 [hidden]{display:none!important}
-.band{padding-inline:max(5vw,16px);padding-block:clamp(18px,3vw,36px)}
-.wrap{max-width:1240px;margin:0 auto}
-h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 6px}
-h2{font-size:24px;line-height:1.15;margin:0 0 12px}
-h3{font-size:18px;margin:0 0 8px}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding-inline:max(5vw,16px)}
+header{padding-top:max(14px,env(safe-area-inset-top,0px));padding-bottom:14px;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:22px;letter-spacing:.2px}
+.brand svg{width:40px;height:40px;border-radius:10px;border:1px solid var(--line)}
+nav.top{display:flex;gap:4px}
+nav.top a{text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600;color:var(--mute);border:1px solid transparent}
+nav.top a svg{display:none}
+nav.top a[aria-current=page]{color:var(--ink);border-color:var(--acc)}
+nav.bot{display:none}
+main{flex:1;display:flex;align-items:center;padding-block:clamp(16px,3.5vh,40px)}
+section{width:100%}
+h1{font-size:clamp(28px,4.4vw,52px);line-height:1.08;margin:0 0 14px;letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--acc)}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.12;margin:0 0 6px}
+h3{font-size:18px;margin:0 0 4px}
 p{margin:0 0 10px}
-button,input,textarea,select{font:inherit;color:inherit}
-button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:8px 14px}
-button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-button:disabled{opacity:.45;cursor:not-allowed}
-.pri{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:700}
-.ghost{background:transparent}
-small,.mute{color:var(--mute);font-size:14px}
-input[type=text],input[type=password],input[type=date],input[type=number],textarea{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
-textarea{min-height:84px;resize:vertical}
-label.chk{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;background:var(--panel);cursor:pointer;margin:0 0 10px}
-label.chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--acc)}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.card{padding:16px;border-radius:18px;background:var(--panel);margin-bottom:16px}
-
-/* écrans d'entrée */
-.gate{min-height:100vh;background:var(--band);color:var(--bandink);display:flex;align-items:center}
-.gate .wrap{max-width:640px}
-.gate .box{background:var(--bg);color:var(--ink);border-radius:22px;padding:clamp(18px,4vw,32px);margin-top:18px}
-.gate blockquote{margin:0 0 16px;padding:14px 16px;border-left:4px solid var(--acc);background:var(--panel);border-radius:0 12px 12px 0;font-size:17px}
-.gate ul{margin:0 0 16px;padding-left:1.2em}
-.gate li{margin-bottom:6px}
-.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.names label{display:block;margin-bottom:4px;font-weight:700}
-@media(max-width:420px){.names{grid-template-columns:minmax(0,1fr)}}
-.err{color:light-dark(#b42318,#ff9b8a);font-weight:700}
-
-/* en-tête */
-header.band{background:var(--band);color:var(--bandink);padding-block:clamp(16px,2.5vw,30px);padding-top:max(clamp(16px,2.5vw,30px),env(safe-area-inset-top,0px))}
-.gate{padding-top:max(24px,env(safe-area-inset-top,0px))}
-.demo{padding-top:max(8px,env(safe-area-inset-top,0px))}
-header .top{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:end;justify-content:space-between}
-header p{color:#c9cff0;margin:0}
-.period{flex:1 1 300px;max-width:520px}
-.period .row{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:#dfe3fa;align-items:center}
-.track{height:12px;border-radius:6px;background:#334080;overflow:hidden;margin:8px 0}
-.track i{display:block;height:100%;background:var(--acc);border-radius:6px}
-.period button{background:transparent;color:#fff;border-color:#4a578f;min-height:40px;padding:4px 12px;font-size:15px}
-.demo{background:#ffd84a;color:#1a1600;padding:8px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;font-weight:700}
-.demo button{background:transparent;border-color:#1a1600;color:#1a1600;min-height:40px}
-
-/* onglets */
-nav.tabs{background:var(--band);display:flex;gap:4px;padding:0 max(5vw,16px);position:sticky;top:0;z-index:5;border-top:1px solid #2f3b78}
-nav.tabs a{flex:0 1 auto;display:flex;align-items:center;gap:8px;color:#c9cff0;text-decoration:none;padding:12px 16px;min-height:48px;border-bottom:3px solid transparent;font-weight:700}
-nav.tabs a[aria-current=page]{color:#fff;border-bottom-color:var(--acc)}
-nav.tabs svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:760px){
- body.app{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
- nav.tabs{position:fixed;top:auto;bottom:0;left:0;right:0;padding:0 0 env(safe-area-inset-bottom,0px);border-top:1px solid #2f3b78}
- nav.tabs a{flex:1 1 0;flex-direction:column;gap:2px;padding:8px 2px 6px;font-size:13px;border-bottom:0;border-top:3px solid transparent}
- nav.tabs a[aria-current=page]{border-top-color:var(--acc)}
+.lede{color:var(--mute);font-size:clamp(16px,1.5vw,19px);max-width:56ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid var(--acc)}
+.btn.pri{background:var(--acc);color:var(--accink)}
+.btn.sec{color:var(--ink);border-color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.tags li{padding:5px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--mute)}
+.tags li::before{content:"✓ ";color:var(--acc);font-weight:800}
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(24px,5vw,72px);align-items:center}
+.hero .art svg{width:100%;max-width:340px;display:block;margin-left:auto;border-radius:24%;border:1px solid var(--line)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+.card{background:var(--night2);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card .n{color:var(--acc);font-weight:800;font-size:14px;letter-spacing:1px}
+.card .lead{font-weight:700;margin-bottom:6px}
+.card p:last-child{margin:0;color:var(--mute)}
+.sub{color:var(--mute);margin-bottom:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+ul.chk{list-style:none;padding:0;margin:0}
+ul.chk li{padding:9px 0 9px 30px;position:relative;border-top:1px solid var(--line)}
+ul.chk li:first-child{border-top:0;padding-top:0}
+ul.chk li::before{content:"";position:absolute;left:4px;top:15px;width:12px;height:7px;border-left:3px solid var(--acc);border-bottom:3px solid var(--acc);transform:rotate(-45deg)}
+ul.chk li:first-child::before{top:6px}
+ol{margin:0;padding-left:1.3em} ol li{margin-bottom:6px}
+.note{font-size:14px;color:var(--mute);margin:14px 0 0}
+.sm{font-size:14px;color:var(--mute);margin:0}
+.mail{color:var(--acc);font-weight:700;text-decoration:none;border:1px solid var(--acc);border-radius:8px;padding:0 7px;white-space:nowrap}
+footer{border-top:1px solid var(--line);padding-block:10px;font-size:13px;color:var(--mute)}
+footer p{margin:0}
+@media (max-width:860px){
+ nav.top{display:none}
+ header{padding-bottom:10px}
+ .brand{font-size:20px} .brand svg{width:34px;height:34px}
+ nav.bot{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:var(--night);padding-bottom:env(safe-area-inset-bottom,0px)}
+ nav.bot a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 8px;text-decoration:none;font-size:11.5px;font-weight:600;color:var(--mute);border-top:3px solid transparent;margin-top:-1px}
+ nav.bot svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ nav.bot a[aria-current=page]{color:var(--ink);border-top-color:var(--acc)}
+ main{align-items:flex-start;padding-block:16px}
+ .hero{grid-template-columns:1fr} .hero .art{display:none}
+ .grid4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+ .two{grid-template-columns:1fr;gap:10px;margin-top:12px}
+ .card{padding:12px 13px;border-radius:14px}
+ .card p:last-child{font-size:14px;line-height:1.4}
+ footer{padding-block:6px;font-size:12px}
+ h2{font-size:23px} .sub{font-size:15px;line-height:1.4}
+ ul.chk li{padding-block:6px;font-size:15px;line-height:1.4} ul.chk li::before{top:11px} ul.chk li:first-child::before{top:5px}
+ ol li{font-size:15px;line-height:1.4;margin-bottom:4px} .note{font-size:13.5px;margin-top:10px;line-height:1.4}
+ .card h3{font-size:17px} #apropos .card p{font-size:15px;line-height:1.4} #apropos .card p.sm{font-size:13px}
 }
-
-/* noter */
-.grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
-@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
-.ask{font-size:20px;font-weight:700;margin:0 0 12px}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:100px;padding:12px 6px;background:var(--panel);border:2px solid transparent;border-radius:18px;font-weight:700;font-size:15px;text-align:center;line-height:1.2}
-.tile svg{width:38px;height:38px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.tile[aria-pressed=true]{border-color:var(--acc);background:light-dark(#f1f8e8,#26331c)}
-.step{margin-top:16px;padding:16px;border-radius:18px;background:var(--panel)}
-.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}
-.lvl{display:flex;flex-direction:column;align-items:center;justify-content:end;gap:6px;min-height:108px;padding:10px 2px 8px;border-radius:14px;border:0;color:#1a1200;font-weight:700}
-.lvl b{font-size:26px;line-height:1}
-.lvl span{font-size:13px;font-weight:400;line-height:1.15}
-.lvl[data-v="1"]{background:var(--i1)}.lvl[data-v="2"]{background:var(--i2)}.lvl[data-v="3"]{background:var(--i3)}
-.lvl[data-v="4"]{background:var(--i4);color:#fff}.lvl[data-v="5"]{background:var(--i5);color:#fff}
-.lvl .bar{width:60%;border-radius:4px;background:currentColor;opacity:.35}
-.saved{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
-.saved strong{font-size:20px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
-.chip{min-height:40px;padding:4px 12px;border-radius:20px;font-size:15px}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.noterow{display:flex;gap:8px;align-items:stretch}
-.noterow textarea{flex:1}
-.mic{width:56px;display:flex;align-items:center;justify-content:center;padding:0}
-.mic svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
-.mic.on{background:var(--acc);border-color:var(--acc);color:var(--accink)}
-.closed{padding:18px;border-radius:18px;border:2px dashed var(--line);margin-bottom:16px}
-.ctxq{font-weight:700;font-size:15px;margin:4px 0 0}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:8px}
-.seg button{border:0;border-radius:0;min-width:110px}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-
-/* carnet */
-.day{margin:0 0 16px}
-.day h3{font-size:15px;color:var(--mute);margin:0 0 4px}
-.day .cx{font-size:14px;color:var(--mute);margin:0 0 4px}
-ul.ents{list-style:none;margin:0;padding:0}
-.ent{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-.ent time{font-variant-numeric:tabular-nums;color:var(--mute);font-size:15px}
-.ent .nm{font-weight:700}
-.ent .nt{grid-column:2/4;font-size:15px;color:var(--mute);overflow-wrap:anywhere}
-.dots{display:inline-flex;gap:3px;margin-left:8px;vertical-align:middle}
-.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
-.ent button{min-height:40px;min-width:40px;padding:2px 10px;font-size:14px}
-.tag{font-size:13px;padding:1px 8px;border-radius:10px;background:var(--panel);color:var(--mute);margin-left:6px;white-space:nowrap}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-
-/* relevé */
-.rgrid{display:grid;grid-template-columns:minmax(0,210mm) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:start}
-@media(max-width:1100px){.rgrid{grid-template-columns:minmax(0,1fr)}}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
-.bar .lbl{font-size:14px;color:var(--mute);margin-right:4px}
-.sheetwrap{background:light-dark(#dfe6e6,#0d1416);padding:clamp(8px,2vw,20px);border-radius:18px}
-.rules{padding-left:1.1em;margin:0 0 14px;display:grid;gap:8px}
-.rules b{color:light-dark(#0b5d63,#7cc4c9)}
-
-/* réglages */
-.sets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
-@media(max-width:760px){.sets{grid-template-columns:minmax(0,1fr)}}
-.sets section{padding:18px;border-radius:18px;background:var(--panel)}
-.sets label{display:block;margin:6px 0 4px}
-.danger{border-color:light-dark(#b42318,#ff9b8a);color:light-dark(#b42318,#ff9b8a)}
-footer.band{background:var(--band);color:#dfe3fa;font-size:15px}
-
-/* à propos */
-#v-apropos{padding-block:14px 16px}
-#v-apropos h2{font-size:22px;margin:0 0 8px}
-.ab-hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px 32px;align-items:center;background:var(--band);color:var(--bandink);border:1px solid #33407a;border-radius:18px;padding:clamp(14px,1.6vw,18px) clamp(16px,2.2vw,24px)}
-.ab-hero b.brand{font:400 24px/1.1 Georgia,"Times New Roman",serif;display:block;margin-bottom:4px}
-.ab-hero .motto{font-size:18px;font-weight:700;line-height:1.3;margin:0}
-.ab-hero .motto em{font-style:normal;color:var(--acc)}
-.ab-hero p.txt{margin:0;color:#dfe3fa;font-size:15px;border-left:3px solid var(--acc);padding-left:16px}
-.ab-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:10px 0}
-.ab-card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
-.ab-card .n{float:right;font:400 22px/1 Georgia,"Times New Roman",serif;color:var(--line)}
-.ab-card h3{margin:0 0 2px;font-size:17px}
-.ab-card .lead{font-weight:700;font-size:15px;margin:0 0 4px}
-.ab-card p{font-size:14px;line-height:1.45;color:var(--mute);margin:0}
-.ab-low{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px}
-.ab-box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
-.ab-box h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px}
-.ab-box p{font-size:14px;line-height:1.45;margin:0 0 6px}
-.ab-box p.mute{font-size:13px;margin:6px 0 0}
-.qrs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
-.qrb{display:flex;align-items:center;gap:12px;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px 10px 6px 6px;min-height:0}
-.qrb img{width:48px;height:48px;flex:none;background:#fff;border-radius:4px;image-rendering:auto}
-.qrb b{display:block;font-size:15px}.qrb span{display:block;font-size:13px;color:var(--mute);line-height:1.3}
-#dlgQr{text-align:center;max-width:min(400px,calc(100% - 32px))}
-#dlgQr form{position:relative}
-#dlgQr h3{margin:0 0 12px}
-#dlgQr img{display:block;width:min(320px,100%);height:auto;margin:0 auto 10px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px}
-#dlgQr .x{position:absolute;top:-10px;right:-10px;min-height:44px;width:44px;padding:0;border:0;background:transparent;font-size:26px;line-height:1}
-#dlgQr p{margin:0;color:var(--mute);font-size:14px}
-@media(max-width:1000px){.ab-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:761px) and (max-height:880px){
- #v-apropos{padding-block:8px}
- #v-apropos h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
- .ab-hero{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);padding:10px 20px}
- .ab-hero b.brand{font-size:21px}.ab-hero .motto{font-size:16px}
- .ab-hero p.txt{font-size:13px;line-height:1.4}
- .ab-cards{margin:8px 0;gap:8px}.ab-low{gap:8px;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
- .ab-card{padding:8px 12px}.ab-card h3{font-size:16px}.ab-card .lead{font-size:14px;margin-bottom:2px}.ab-card p{font-size:13px;line-height:1.38}
- .ab-box{padding:8px 14px}.ab-box h3{margin-bottom:4px}.ab-box p{font-size:13px;line-height:1.38;margin-bottom:3px}.ab-box p.mute{margin-top:4px}
- .qrs{margin-top:6px}.qrb{padding:4px 10px 4px 4px}.qrb img{width:40px;height:40px}}
-@media(max-width:760px){.ab-hero,.ab-low{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.ab-cards,.qrs{grid-template-columns:minmax(0,1fr)}}
-
-/* toast + dialogues */
-#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:14px;display:none;gap:12px;align-items:center;max-width:calc(100% - 32px);z-index:9}
-@media(min-width:761px){#toast{bottom:24px}}
-#toast.show{display:flex}
-#toast button{background:transparent;color:var(--bg);border-color:transparent;text-decoration:underline;font-weight:700}
-dialog{border:0;border-radius:18px;padding:22px;max-width:min(460px,calc(100% - 32px));background:var(--bg);color:var(--ink)}
-dialog::backdrop{background:rgba(10,14,40,.55)}
-dialog label{display:block;margin:8px 0 4px}
-#dlgInst{max-width:min(720px,calc(100% - 32px))}
-#dlgInst h3{margin:0 0 4px}
-.inst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
-.inst section{border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.inst h4{margin:0 0 6px;font-size:16px}
-.inst ol{margin:0;padding-left:1.25em;display:grid;gap:4px;font-size:15px}
-#dlgInst p.mute{margin:0 0 8px}
-@media(max-width:600px){.inst{grid-template-columns:minmax(0,1fr)}#dlgInst{padding:18px}.inst ol,#dlgInst p.mute{font-size:14px}.inst{gap:8px;margin:8px 0}.inst section{padding:10px 12px}}
-@media(max-width:600px) and (max-height:780px){#dlgInst{padding:14px 16px}.inst ol,#dlgInst p.mute{font-size:13px;line-height:1.38}.inst h4{font-size:15px;margin-bottom:4px}.inst ol{gap:2px}#dlgInst .acts{margin-top:4px}}
-@media(prefers-reduced-motion:no-preference){.step{animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
-</style>
-<style id="sheetCss">
-.sheet{color-scheme:light;background:#fff;color:#14161a;padding:13mm 14mm 11mm;box-shadow:0 2px 24px rgba(0,0,0,.18);font:13px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;gap:5mm;min-height:297mm;max-width:210mm;margin:0 auto}
-@media(max-width:820px){.sheet{min-height:0;padding:22px 18px}}
-.sheet *{box-sizing:border-box;min-width:0}
-.sheet h1{font:400 28px/1.05 Georgia,"Times New Roman",serif;margin:0;color:#14161a}
-.sheet h2{font:700 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 0 2mm;color:#0b5d63}
-.sheet p{margin:0}
-.sheet .head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:3px solid #14161a;padding-top:3mm}
-.sheet .meta{color:#4a5258;font-size:13px}
-.sheet .meta b{color:#14161a}
-.sheet .fict{background:#ffd84a;color:#1a1600;padding:5px 10px;font-size:13px;font-weight:700;border-radius:3px;align-self:start}
-.sheet .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid #c9d1d2}
-.sheet .figs div{padding:2.5mm 3mm 2.5mm 0}
-.sheet .figs div+div{border-left:1px solid #c9d1d2;padding-left:3mm}
-.sheet .figs b{display:block;font:400 26px/1.1 Georgia,"Times New Roman",serif}
-.sheet .figs small{font-size:13px;color:#4a5258;display:block}
-@media(max-width:600px){.sheet .figs{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet .figs div:nth-child(3){border-left:0;padding-left:0}}
-.sheet svg.chart{width:100%;height:180px;display:block}
-.sheet .cap,.sheet .warn{font-size:13px;color:#4a5258}
-.sheet .co{display:grid;gap:2.5mm}
-.sheet .row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:3mm 6mm;align-items:center;padding-bottom:2.5mm;border-bottom:1px solid #e3e8e8}
-@media(max-width:600px){.sheet .row{grid-template-columns:minmax(0,1fr)}}
-.sheet .meter{display:grid;grid-template-columns:auto minmax(0,1fr) 3.2em;gap:2px 6px;align-items:center;font-size:13px;color:#4a5258}
-.sheet .meter span{white-space:nowrap}
-.sheet .tr{height:9px;background:#eef2f2;border-radius:0 4px 4px 0}
-.sheet .fill{height:100%;border-radius:0 4px 4px 0}
-.sheet .ep{background:#0b5d63}.sheet .base{background:#9fb3b5}
-.sheet .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6mm}
-@media(max-width:600px){.sheet .cols{grid-template-columns:minmax(0,1fr)}}
-.sheet ol{margin:0;padding-left:1.3em;display:grid;gap:1.5mm}
-.sheet ul.notes{list-style:none;padding:0;margin:0;display:grid;gap:1mm;color:#4a5258}
-.sheet .blank{display:block;border-bottom:1px solid #14161a;height:7mm}
-.sheet .foot{margin-top:auto;border-top:1px solid #14161a;padding-top:2mm;font-size:13px;color:#4a5258;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@page{size:A4;margin:0}
-@media print{body.app{padding:0}body.app>#app>*:not(main),body.app nav.tabs,body.app #toast,main>section:not(#v-releve),#v-releve .bar,#v-releve aside,#v-releve .acts,#rMsg{display:none!important}#v-releve,.rgrid,.sheetwrap{padding:0!important;margin:0!important;background:#fff!important;display:block!important}}
-@media print{html,body{background:#fff;margin:0}.sheet{box-shadow:none;width:210mm;height:297mm;min-height:0;overflow:hidden}.sheet .fict,.sheet .ep,.sheet .tr,.sheet .base{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (max-width:860px) and (max-height:760px){
+ .card .n{display:none} .card h3{font-size:16px} .card .lead{margin-bottom:3px;font-size:15px}
+ .card{padding:10px 12px} .card p:last-child{font-size:13.5px} .grid4{gap:8px}
+ .sub{font-size:14px} h2{font-size:21px} main{padding-block:12px}
+ ul.chk li{padding-block:5px;font-size:14px} ol li{margin-bottom:3px;font-size:14px}
+ #apropos .card p{font-size:14px;margin-bottom:6px} #apropos .card p.sm{font-size:12.5px;margin:0} .note{margin-top:8px;font-size:13px} .two{gap:8px;margin-top:10px}
+}
 </style>
 </head>
 <body>
+<header><div class="wrap"><a class="brand" href="#accueil"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="115" fill="#1b2556"/><rect x="144" y="128" width="64" height="256" fill="#fff"/><rect x="304" y="128" width="64" height="256" fill="#fff"/><path d="M144 128h64l160 256h-64z" fill="#76b82a"/></svg><span>Notenca</span></a><nav class="top" aria-label="Sections"><a href="#accueil" data-v="accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Accueil</span></a><a href="#fonctionnement" data-v="fonctionnement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/></svg><span>Comment ça marche</span></a><a href="#donnees" data-v="donnees"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Vos données</span></a><a href="#installer" data-v="installer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M12 7v7M9 11l3 3 3-3"/></svg><span>Installer</span></a><a href="#apropos" data-v="apropos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span>À propos</span></a></nav></div></header>
+<main><div class="wrap">
 
-<!-- Verrou -->
-<section class="gate band" id="lock" hidden>
- <div class="wrap">
-  <h1>Carnet verrouillé</h1>
-  <p style="color:#c9cff0">Vos notes sont chiffrées sur cet appareil. Entrez votre code pour les ouvrir.</p>
-  <form class="box" id="fLock">
-   <label for="lockPass">Code</label>
-   <input type="password" id="lockPass" autocomplete="current-password" required>
-   <p class="err" id="lockErr" hidden>Code incorrect.</p>
-   <div class="acts"><button class="pri" id="lockGo">Ouvrir</button><button type="button" class="ghost" id="lockLost">J'ai oublié mon code</button></div>
-  </form>
- </div>
-</section>
-
-<!-- Accord explicite -->
-<section class="gate band" id="consent" hidden>
- <div class="wrap">
-  <h1>Noticito</h1>
-  <form class="box" id="fConsent">
-   <blockquote>Carnet personnel pour noter vos observations et en remettre un relevé à votre médecin. L'application n'analyse pas votre état de santé et ne pose aucun diagnostic.</blockquote>
-   <ul>
-    <li>Vos notes restent sur cet appareil, dans ce navigateur. Rien n'est envoyé.</li>
-    <li>Le carnet ne produit ni alerte ni score : il garde ce que vous notez et en fait un relevé.</li>
-    <li>Vous pouvez tout exporter, tout effacer ou retirer votre accord à tout moment, dans Réglages.</li>
-   </ul>
-   <div class="names"><div><label for="cFirst">Prénom</label><input type="text" id="cFirst" maxlength="40" autocomplete="given-name"></div><div><label for="cLast">Nom</label><input type="text" id="cLast" maxlength="40" autocomplete="family-name"></div></div>
-   <small style="display:block;margin:4px 0 14px">Ils figurent en tête du relevé remis à votre médecin et restent sur cet appareil.</small>
-   <label class="chk"><input type="checkbox" id="cOk"><span>J'accepte que ce carnet enregistre, sur cet appareil, les observations de santé que j'y note, pour préparer un relevé destiné à mon médecin.</span></label>
-   <label class="chk"><input type="checkbox" id="cCtx"><span><b>Facultatif.</b> Noter aussi le contexte de mes journées (durée de la nuit, repas sauté, alcool, médicament contre la douleur), pour le faire figurer dans le relevé.</span></label>
-   <div class="acts"><button class="pri" id="cGo" disabled>Ouvrir mon carnet</button><button type="button" id="cDemo" disabled>Voir d'abord un exemple</button></div>
-   <small style="display:block;margin-top:10px">L'exemple utilise des données fictives, que vous effacez d'une touche ; prénom et nom ne sont pas nécessaires pour le voir.</small>
-  </form>
- </div>
-</section>
-
-<!-- Application -->
-<div id="app" hidden>
-<div class="demo" id="demoBar" hidden><span>Exemple : données fictives. Votre première note les efface.</span><button type="button" id="demoClear">Effacer l'exemple</button></div>
-<header class="band">
- <div class="wrap top">
+<section id="accueil" data-view>
+ <div class="hero">
   <div>
-   <h1>Noticito</h1>
-   <p>Deux touches, c'est noté. Rien ne quitte cet appareil.</p>
+   <h1>Noter sans effort. Se souvenir sans peine. <em>En parler simplement.</em></h1>
+   <p class="lede">Entre deux rendez-vous, les détails s'estompent. Notenca les recueille au fil des jours, en deux touches, puis les rassemble en une page claire pour votre médecin.</p>
+   <div class="btns"><a class="btn pri" href="https://mailtomehome-stack.github.io/notenca/">Ouvrir Notenca</a><a class="btn sec" href="#installer">L'installer sur mon téléphone</a></div>
+   <ul class="tags"><li>Gratuit, sans publicité</li><li>Sans compte ni serveur</li><li>Aucun diagnostic</li></ul>
   </div>
-  <div class="period">
-   <div class="row"><span id="pLabel"></span><span id="pLeft"></span></div>
-   <div class="track"><i id="pBar" style="width:0"></i></div>
-   <div class="row"><span id="pDates"></span><button type="button" id="pEdit">Modifier</button></div>
-  </div>
+  <div class="art"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="115" fill="#1b2556"/><rect x="144" y="128" width="64" height="256" fill="#fff"/><rect x="304" y="128" width="64" height="256" fill="#fff"/><path d="M144 128h64l160 256h-64z" fill="#76b82a"/></svg></div>
  </div>
-</header>
+</section>
 
-<nav class="tabs" aria-label="Sections">
- <a href="#noter" data-v="noter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>Noter</a>
- <a href="#carnet" data-v="carnet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Carnet</a>
- <a href="#releve" data-v="releve"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 17v-3M12 17v-6M15 17v-4"/></svg>Relevé</a>
- <a href="#reglages" data-v="reglages"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Réglages</a>
- <a href="#apropos" data-v="apropos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>À propos</a>
-</nav>
-
-<main>
- <!-- NOTER -->
- <section class="band" id="v-noter" data-view>
-  <div class="wrap grid2">
-   <div>
-    <p class="ask" id="ask">Que ressentez-vous ?</p>
-    <div class="closed" id="closed" hidden>
-     <h3>Période du carnet terminée</h3>
-     <p>Le carnet se met en pause pour ne pas devenir une surveillance sans fin. Les notes restent dans l'onglet Carnet, et le relevé de cette période reste disponible dans l'onglet Relevé.</p>
-     <p class="mute">En cas de besoin, vous pouvez forcer une note isolée : elle sera marquée « hors période » et restera hors du relevé.</p>
-     <div class="acts"><button type="button" class="pri" id="newP">Noter un nouveau rendez-vous</button><button type="button" id="extend">Prolonger de 7 jours</button><button type="button" id="force">Forcer une note</button></div>
-    </div>
-    <div class="tiles" id="tiles" role="group" aria-label="Ressenti"></div>
-
-    <div class="step" id="stepScale" hidden aria-live="polite">
-     <h3 id="scaleQ">Intensité</h3>
-     <div class="scale" id="scale"></div>
-    </div>
-
-    <div class="step" id="stepSaved" hidden aria-live="polite">
-     <div class="saved"><strong id="svTitle"></strong><span class="mute" id="svMeta"></span></div>
-     <p class="mute" style="margin-top:6px">C'est noté. Le reste est facultatif.</p>
-     <div class="chips" id="when" role="group" aria-label="Moment"></div>
-     <label for="note" class="mute">Remarque (facultatif)</label>
-     <div class="noterow">
-      <textarea id="note" placeholder="Ex. : au réveil, après le repas…"></textarea>
-      <button type="button" class="mic" id="mic" hidden aria-label="Dicter la remarque"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-     </div>
-     <small id="micMsg" hidden></small>
-     <div class="acts"><button type="button" class="pri" id="done">Terminé</button><button type="button" class="ghost" id="undo1">Annuler cette note</button></div>
-    </div>
-
-   </div>
-
-   <aside>
-    <div class="card" id="ctxCard">
-     <h3>Ma journée <small>(facultatif)</small></h3>
-     <div class="seg" role="group" aria-label="Jour"><button type="button" id="dToday" aria-pressed="true">Aujourd'hui</button><button type="button" id="dYest" aria-pressed="false">Hier</button></div>
-     <div id="ctx"></div>
-    </div>
-    <div class="card" id="ctxOff" hidden><p class="mute" style="margin:0">Le contexte de la journée n'est pas noté. Vous pouvez l'activer dans Réglages.</p></div>
-    <h2>Aujourd'hui</h2>
-    <div id="todayList"></div>
-   </aside>
-  </div>
- </section>
-
- <!-- CARNET -->
- <section class="band" id="v-carnet" data-view hidden>
-  <div class="wrap">
-   <h2>Toutes mes notes</h2>
-   <div class="filters" id="filters" role="group" aria-label="Filtrer"></div>
-   <div id="list"></div>
-   <button type="button" id="more" hidden>Afficher plus</button>
-  </div>
- </section>
-
- <!-- RELEVÉ -->
- <section class="band" id="v-releve" data-view hidden>
-  <div class="wrap rgrid">
-   <div>
-    <div class="bar" role="group" aria-label="Ressenti du relevé"><span class="lbl">Ressenti</span><span id="rSyms" style="display:contents"></span></div>
-    <div class="bar" role="group" aria-label="Période du relevé"><span class="lbl">Période</span><span id="rWins" style="display:contents"></span></div>
-    <div class="bar" role="group" aria-label="Rendez-vous passés" id="rArcBar" hidden><span class="lbl">Rendez-vous passés</span><span id="rArcs" style="display:contents"></span></div>
-    <div class="card" id="rNames" hidden><p style="margin:0 0 8px"><b>Ajoutez vos prénom et nom</b> : ils figurent en tête du relevé.</p><div class="names"><div><label for="rFirst">Prénom</label><input type="text" id="rFirst" maxlength="40" autocomplete="given-name"></div><div><label for="rLast">Nom</label><input type="text" id="rLast" maxlength="40" autocomplete="family-name"></div></div></div>
-    <div class="sheetwrap" id="sheetWrap"></div>
-    <div class="acts"><button type="button" class="pri" id="rDl">Télécharger le relevé</button><button type="button" id="rPrint">Imprimer</button><button type="button" id="rCopy">Copier en texte</button></div>
-    <small id="rMsg"></small>
-   </div>
-   <aside>
-    <h2>Mes questions</h2>
-    <p class="mute">Une question par ligne, pour ce ressenti. Elles figurent telles quelles sur le relevé.</p>
-    <textarea id="rQs" rows="6" placeholder="Ex. : Faut-il continuer ce carnet, et combien de temps ?"></textarea>
-    <h3 style="margin-top:22px">Comment le relevé est établi</h3>
-    <ul class="rules">
-     <li><b>Validé.</b> Prénom et nom du patient en tête du relevé.</li>
-     <li><b>Validé.</b> Un seul ressenti par relevé.</li>
-     <li><b>Validé.</b> Les coïncidences ne s'affichent qu'à partir de 5 jours concernés, avec la mention « effectif faible » sous 10.</li>
-     <li><b>Validé.</b> Seuils : nuit de moins de 6 h, repas sauté le jour même, alcool la veille.</li>
-     <li><b>Validé.</b> Les notes forcées hors période restent hors du relevé.</li>
-     <li><b>Hypothèse.</b> Chaque coïncidence figure à côté de sa fréquence sur tous les jours renseignés.</li>
-     <li><b>Hypothèse.</b> Le médicament contre la douleur figure en simple décompte de jours.</li>
-     <li><b>Hypothèse.</b> « Période du carnet » couvre les jours avant le rendez-vous jusqu'à aujourd'hui ; 15, 30, 60 ou 90 jours finissent aujourd'hui ; un rendez-vous passé garde le relevé de sa période. Le relevé compte les jours plutôt que les notes.</li>
-    </ul>
-   </aside>
-  </div>
- </section>
-
- <!-- RÉGLAGES -->
- <section class="band" id="v-reglages" data-view hidden>
-  <div class="wrap">
-   <h2>Réglages</h2>
-   <div class="sets">
-    <section>
-     <h3>Ce que fait ce carnet</h3>
-     <p>Carnet personnel pour noter vos observations et en remettre un relevé à votre médecin. L'application n'analyse pas votre état de santé et ne pose aucun diagnostic.</p>
-     <p class="mute" id="consentInfo"></p>
-     <p class="mute">Version 1.4.0. <span id="swInfo"></span></p>
-     <div class="acts" id="instRow"><button type="button" id="instBtn">Installer Noticito sur l'écran d'accueil</button></div>
-    </section>
-    <section>
-     <h3>Contexte de la journée</h3>
-     <label class="chk" style="background:var(--bg)"><input type="checkbox" id="sCtx"><span>Noter la durée de la nuit, un repas sauté, l'alcool et le médicament contre la douleur.</span></label>
-     <p class="mute">Désactiver masque la carte « Ma journée » ; ce qui est déjà noté reste dans le carnet jusqu'à ce que vous l'effaciez.</p>
-     <button type="button" id="sCtxWipe">Effacer le contexte déjà noté</button>
-    </section>
-    <section>
-     <h3>Rendez-vous</h3>
-     <p id="rdvInfo"></p>
-     <div class="acts"><button type="button" id="sRdv">Noter un nouveau rendez-vous</button></div>
-     <div id="arcList"></div>
-    </section>
-    <section>
-     <h3>Patient</h3>
-     <p class="mute">Ils figurent en tête de chaque relevé remis au médecin.</p>
-     <label for="sFirst">Prénom</label>
-     <input type="text" id="sFirst" maxlength="40" autocomplete="given-name">
-     <label for="sLast">Nom</label>
-     <input type="text" id="sLast" maxlength="40" autocomplete="family-name">
-    </section>
-    <section>
-     <h3>Verrouillage par code</h3>
-     <p id="lockInfo"></p>
-     <div class="acts"><button type="button" id="sLock">Choisir un code</button><button type="button" id="sUnlock" hidden>Retirer le code</button><button type="button" id="sRelock" hidden>Verrouiller maintenant</button></div>
-    </section>
-    <section>
-     <h3>Mes données</h3>
-     <p>Les notes sont gardées dans le stockage de ce navigateur, sur cet appareil seulement. Le navigateur peut l'effacer (nettoyage, navigation privée) : exportez régulièrement.</p>
-     <p class="err" id="storeMsg"></p>
-     <div class="acts"><button type="button" id="exCsv">Exporter en CSV</button><button type="button" id="exJson">Sauvegarder (JSON)</button><button type="button" id="cpCsv">Copier le CSV</button></div>
-     <div class="acts"><label for="imp" class="mute" style="margin:0">Restaurer une sauvegarde JSON :</label><input type="file" id="imp" accept=".json,application/json"></div>
-     <small id="exMsg"></small>
-    </section>
-    <section>
-     <h3>Tout effacer</h3>
-     <p>Supprime toutes les notes, le contexte, les questions et la période de cet appareil. Retirer votre accord fait la même chose et vous ramène à l'écran d'accueil.</p>
-     <div class="acts"><button type="button" class="danger" id="wipe">Supprimer toutes mes données</button><button type="button" class="danger" id="revoke">Retirer mon accord</button></div>
-    </section>
-   </div>
-  </div>
- </section>
- <!-- À PROPOS -->
- <section class="band" id="v-apropos" data-view hidden>
-  <div class="wrap">
-   <h2>À propos</h2>
-   <div class="ab-hero">
-    <div><b class="brand">Noticito</b><p class="motto">Noter sans effort. Se souvenir sans peine. <em>En parler simplement.</em></p></div>
-    <p class="txt">Entre deux rendez-vous, les détails s'estompent : quel jour, quelle intensité, après quoi. Ce carnet les recueille au fil des jours, à votre rythme, puis les rassemble en une page pour votre médecin. Il ne pose aucun diagnostic et ne donne ni alerte ni score : il garde ce que vous choisissez de noter, et rien d'autre.</p>
-   </div>
-   <div class="ab-cards">
-    <div class="ab-card"><span class="n">01</span><h3>Noter</h3><p class="lead">Deux touches, c'est noté.</p><p>Une icône, puis une intensité de 1 à 5. Une remarque si vous le souhaitez, au clavier ou à la voix.</p></div>
-    <div class="ab-card"><span class="n">02</span><h3>Garder</h3><p class="lead">Vos notes restent chez vous.</p><p>Sans compte ni serveur, tout demeure sur cet appareil, chiffré par un code si vous le voulez. Exporter, effacer : vous gardez la main.</p></div>
-    <div class="ab-card"><span class="n">03</span><h3>Remettre</h3><p class="lead">Une page pour votre médecin.</p><p>Le relevé réunit les jours, les intensités et vos questions. Il prépare l'échange, sans jamais remplacer l'avis de votre médecin.</p></div>
-    <div class="ab-card"><span class="n">04</span><h3>S'arrêter</h3><p class="lead">Un suivi qui a une fin.</p><p>Il couvre la période qui précède votre rendez-vous, puis se met en pause : on observe pour en parler, non pour s'inquiéter.</p></div>
-   </div>
-   <div class="ab-low">
-    <div class="ab-box">
-     <h3>Un merci pour le concepteur</h3>
-     <p>Noticito est gratuit. S'il vous rend service et que l'envie vous vient de remercier celui qui l'a conçu, vous le pouvez ici, librement. Ce geste n'est jamais attendu : le carnet reste entier, sans publicité ni fonction réservée, que vous donniez ou non.</p>
-     <div class="qrs">
-      <button type="button" class="qrb" data-qr="wero"><img alt="" src="data:image/png;base64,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"><span><b>Avec Wero</b><span>Scannez avec l'appli de votre banque.</span></span></button>
-      <button type="button" class="qrb" data-qr="paypal"><img alt="" src="data:image/png;base64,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"><span><b>Avec PayPal</b><span>Scannez avec l'appli PayPal ou l'appareil photo.</span></span></button>
-     </div>
-     <p class="mute">Le paiement se fait chez le prestataire choisi : le carnet ne reçoit ni ne conserve aucune donnée bancaire.</p>
-    </div>
-    <div class="ab-box">
-     <h3>Droits et contact</h3>
-     <p>© 2026 Dominique Casoni. Noticito, ses textes, ses images et son logiciel sont protégés par le droit d'auteur. Tous droits réservés sur les éléments dont l'auteur est titulaire.</p>
-     <p>Logiciel conçu et développé par son auteur. Distribution gratuite sous licence d'utilisation. La gratuité de l'utilisation n'emporte aucune cession des droits de propriété intellectuelle.</p>
-    </div>
-   </div>
-  </div>
- </section>
-</main>
-
-<footer class="band">
- <div class="wrap">
-  <p>Ce carnet ne pose aucun diagnostic. Urgence en France : 15 (SAMU) ou 112 (numéro d'urgence européen).</p>
+<section id="fonctionnement" data-view hidden>
+ <h2>Comment ça marche</h2>
+ <p class="sub">Un carnet personnel, pensé pour le temps qui précède un rendez-vous.</p>
+ <div class="grid4">
+  <div class="card"><span class="n">01</span><h3>Noter</h3><p class="lead">Deux touches, c'est noté.</p><p>Une icône, puis une intensité de 1 à 5. Une remarque si vous le souhaitez, au clavier ou à la voix.</p></div>
+  <div class="card"><span class="n">02</span><h3>Garder</h3><p class="lead">Vos notes restent chez vous.</p><p>Tout demeure sur votre téléphone, chiffré par un code si vous le voulez.</p></div>
+  <div class="card"><span class="n">03</span><h3>Remettre</h3><p class="lead">Une page pour votre médecin.</p><p>Les jours, les intensités et vos questions, réunis pour préparer l'échange, sans remplacer son avis.</p></div>
+  <div class="card"><span class="n">04</span><h3>S'arrêter</h3><p class="lead">Un suivi qui a une fin.</p><p>Le carnet se met en pause après le rendez-vous : on observe pour en parler, non pour s'inquiéter.</p></div>
  </div>
-</footer>
-</div>
+</section>
 
-<div id="toast" role="status"><span id="tMsg"></span><button type="button" id="tUndo">Annuler</button></div>
+<section id="donnees" data-view hidden>
+ <h2>Vos données restent les vôtres</h2>
+ <p class="sub">Ni compte, ni serveur : Notenca n'envoie vos notes nulle part.</p>
+ <div class="two">
+  <div class="card"><h3>Dans l'appli</h3><ul class="chk">
+   <li>Vos notes restent sur votre appareil, nulle part ailleurs.</li>
+   <li>Un code facultatif les chiffre sur place.</li>
+   <li>Sauvegarder, exporter, effacer : quand vous le décidez.</li></ul></div>
+  <div class="card"><h3>Sur ce site</h3><ul class="chk">
+   <li>Ni cookie, ni mesure d'audience, ni publicité.</li>
+   <li>Aucun service tiers appelé.</li>
+   <li>L'hébergeur, GitHub, enregistre l'adresse IP des visiteurs pour sa sécurité.</li></ul></div>
+ </div>
+ <p class="note">Effacer les données du navigateur efface aussi les notes : sauvegardez-les de temps en temps.</p>
+</section>
 
-<dialog id="dlgP">
- <form method="dialog" id="fP">
-  <h3 id="pTitle">Période du carnet</h3>
-  <label for="pEnd">Date du rendez-vous</label>
-  <input type="date" id="pEnd" required>
-  <label for="pDays">Durée (jours avant le rendez-vous)</label>
-  <div class="chips" id="pPre" role="group" aria-label="Durées proposées" style="margin:4px 0">
-   <button type="button" class="chip" data-d="15">15 j</button><button type="button" class="chip" data-d="30">30 j</button><button type="button" class="chip" data-d="60">60 j</button><button type="button" class="chip" data-d="90">90 j</button>
-  </div>
-  <input type="number" id="pDays" min="3" max="90" step="1" required aria-label="Autre durée, en jours">
-  <p class="mute" id="pArcNote" hidden>Le rendez-vous précédent est passé : sa période sera archivée, avec son relevé, dans l'onglet Relevé.</p>
-  <div class="acts"><button class="pri" value="ok">Enregistrer</button><button value="cancel" formnovalidate>Annuler</button></div>
- </form>
-</dialog>
+<section id="installer" data-view hidden>
+ <h2>L'installer sur votre téléphone</h2>
+ <p class="sub">Installée, Notenca s'ouvre depuis l'écran d'accueil comme une appli, même sans connexion.</p>
+ <div class="two">
+  <div class="card"><h3>Android, avec Chrome</h3><ol>
+   <li><a href="https://mailtomehome-stack.github.io/notenca/">Ouvrez Notenca</a> dans Chrome.</li>
+   <li>Touchez le menu <b>⋮</b>, en haut à droite.</li>
+   <li>Touchez <b>Ajouter à l'écran d'accueil</b> ou <b>Installer l'appli</b>, puis confirmez.</li></ol></div>
+  <div class="card"><h3>iPhone, avec Safari</h3><ol>
+   <li><a href="https://mailtomehome-stack.github.io/notenca/">Ouvrez Notenca</a> dans Safari.</li>
+   <li>Touchez <b>Partager</b>, puis <b>Sur l'écran d'accueil</b>.</li>
+   <li>Touchez <b>Ajouter</b>.</li></ol></div>
+ </div>
+ <p class="note">Sur iPhone, l'appli installée garde ses notes à part de celles de Safari : installez-la avant de commencer.</p>
+</section>
 
-<dialog id="dlgQr" aria-labelledby="qrT">
- <form method="dialog">
-  <button class="x" value="close" aria-label="Fermer">×</button>
-  <h3 id="qrT"></h3>
-  <img id="qrImg" alt="">
-  <p id="qrP"></p>
- </form>
-</dialog>
+<section id="apropos" data-view hidden>
+ <h2>À propos</h2>
+ <div class="two">
+  <div class="card"><h3>Un merci pour le concepteur</h3>
+   <p>Notenca est gratuit, sans publicité ni fonction réservée.</p>
+   <p>S'il vous rend service et que l'envie vous vient de remercier son concepteur, l'appli vous en offre le moyen, dans sa page À propos. Ce geste n'est jamais attendu.</p></div>
+  <div class="card"><h3>Mentions légales</h3>
+   <p>Éditeur : Dominique Casoni. Contact : <a class="mail" href="#apropos" role="button">Écrire à l'éditeur</a>.<br>Hébergement : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+   <p class="sm">© 2026 Dominique Casoni. Textes, images et logiciel protégés par le droit d'auteur ; distribution gratuite sous licence d'utilisation.</p></div>
+ </div>
+</section>
 
-<dialog id="dlgInst" aria-labelledby="instT">
- <form method="dialog">
-  <h3 id="instT">Installer Noticito</h3>
-  <p class="mute">Installée, Noticito s'ouvre depuis l'écran d'accueil comme une appli, même sans connexion.</p>
-  <div class="inst">
-   <section>
-    <h4>Android, avec Chrome</h4>
-    <ol><li>Touchez le menu <b>⋮</b>, en haut à droite.</li>
-    <li>Touchez <b>Ajouter à l'écran d'accueil</b> ou <b>Installer l'appli</b>, selon la version de Chrome.</li>
-    <li>Choisissez <b>Installer</b> si on vous le propose, puis confirmez.</li></ol>
-   </section>
-   <section>
-    <h4>iPhone, avec Safari</h4>
-    <ol><li>Touchez <b>Partager</b>, ou le bouton <b>Menu de la page</b> puis <b>Partager</b>.</li>
-    <li>Touchez <b>Sur l'écran d'accueil</b>. Absent ? Tout en bas, <b>Modifier les actions</b>.</li>
-    <li>Touchez <b>Ajouter</b>.</li></ol>
-   </section>
-  </div>
-  <p class="mute">Sur iPhone, l'appli installée garde ses notes à part de celles de Safari : installez-la avant de commencer, ou faites passer vos notes par « Sauvegarder (JSON) » puis « Restaurer ».</p>
-  <p class="mute">Dans un autre navigateur, comme Samsung Internet ou Firefox, les menus portent d'autres noms.</p>
-  <div class="acts"><button class="pri" value="ok">Compris</button></div>
- </form>
-</dialog>
-
-<dialog id="dlgAsk">
- <form method="dialog">
-  <h3 id="askT"></h3>
-  <p id="askP"></p>
-  <div class="acts"><button class="pri" value="ok" id="askOk"></button><button value="cancel">Garder</button></div>
- </form>
-</dialog>
-
-<dialog id="dlgCode">
- <form method="dialog" id="fCode">
-  <h3>Choisir un code</h3>
-  <p class="mute">Le carnet sera chiffré sur cet appareil (AES-GCM, clé tirée du code). Sans le code, personne, pas même vous, ne pourra le rouvrir : notez-le en lieu sûr.</p>
-  <label for="code1">Code (6 caractères au moins)</label>
-  <input type="password" id="code1" autocomplete="new-password" minlength="6">
-  <label for="code2">Le même, une seconde fois</label>
-  <input type="password" id="code2" autocomplete="new-password" minlength="6">
-  <p class="err" id="codeErr" hidden></p>
-  <div class="acts"><button class="pri" value="ok" id="codeOk">Chiffrer</button><button value="cancel" formnovalidate>Annuler</button></div>
- </form>
-</dialog>
-
+</div></main>
+<footer><div class="wrap"><p>Notenca ne pose aucun diagnostic et ne remplace pas l'avis d'un médecin. Urgence : 15 (SAMU) ou 112.</p></div></footer>
+<nav class="bot" aria-label="Sections"><a href="#accueil" data-v="accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Accueil</span></a><a href="#fonctionnement" data-v="fonctionnement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/></svg><span>Principe</span></a><a href="#donnees" data-v="donnees"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Vos données</span></a><a href="#installer" data-v="installer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M12 7v7M9 11l3 3 3-3"/></svg><span>Installer</span></a><a href="#apropos" data-v="apropos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span>À propos</span></a></nav>
 <script>
-{
-const $=id=>document.getElementById(id);
-const KEY='carnet.v1',OLD='symjournal.v1',ITER=600000;
-const LV=['Très léger','Léger','Modéré','Fort','Très fort'];
-const IC={
- douleur:'<path d="M13 2 5 14h6l-1 8 8-12h-6z"/>',
- tete:'<path d="M7 20v-3a7 7 0 1 1 10-6l2 4h-2v3a2 2 0 0 1-2 2h-2v1"/><path d="M10 8l2 2-2 2"/>',
- fatigue:'<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M6 10v4"/>',
- digestion:'<path d="M9 3v4c0 2-3 3-3 7a6 6 0 0 0 12 0c0-3-3-3-5-3s-2-2-2-4V3"/>',
- sommeil:'<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>',
- souffle:'<path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/>',
- vertige:'<path d="M12 12a1 1 0 1 1 1 1 3 3 0 1 1-3-3 5 5 0 1 1-5 5 7 7 0 1 1 7 7"/>',
- anxiete:'<path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/><path d="M9 21l1-2M14 21l1-2"/>',
- autre:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'};
-const BASE=[['douleur','Douleur'],['tete','Mal de tête'],['fatigue','Fatigue'],['digestion','Digestion'],['sommeil','Sommeil'],['souffle','Souffle'],['vertige','Vertiges'],['anxiete','Anxiété'],['autre','Autre…']];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
-const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
-const t0=()=>{const t=new Date();t.setHours(0,0,0,0);return t};
-const hm=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
-const dLong=d=>d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
-const dShort=d=>d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
-const dNum=d=>d.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'});
-const nm=k=>(BASE.find(b=>b[0]===k)||[k,k])[1];
-const fr=n=>String(n).replace('.',',');
-const fullName=()=>[S.first,(S.last||'').toUpperCase()].filter(Boolean).join(' ');
-
-/* ================= stockage local, chiffré si un code est choisi ================= */
-let S=null,CK=null,SALT=null,canStore=true,wq=Promise.resolve();
-const fresh=()=>({v:1,consent:null,entries:[],days:{},custom:[],per:{end:ymd(addD(t0(),29)),days:30},qs:{},first:'',last:'',demo:false,archives:[]});
-const norm=o=>Object.assign(fresh(),o,(o.name&&!o.first&&!o.last)?{last:o.name}:{},{entries:Array.isArray(o.entries)?o.entries:[],days:o.days||{},custom:o.custom||[],qs:o.qs||{},archives:Array.isArray(o.archives)?o.archives:[]});
-function b64(buf){const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)}
-const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-const hasCrypto=!!(window.crypto&&crypto.subtle);
-async function derive(pass,salt){
- const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
- return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:ITER,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
-async function seal(){
- const iv=crypto.getRandomValues(new Uint8Array(12));
- const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},CK,new TextEncoder().encode(JSON.stringify(S)));
- return JSON.stringify({enc:1,kdf:'PBKDF2-SHA256',iter:ITER,salt:b64(SALT),iv:b64(iv),ct:b64(ct)})}
-function persist(){
- const plain=CK?null:JSON.stringify(S);
- wq=wq.then(async()=>{localStorage.setItem(KEY,CK?await seal():plain);canStore=true})
-  .catch(()=>{canStore=false})
-  .finally(()=>{$('storeMsg').textContent=canStore?'':"Le stockage de ce navigateur n'est pas disponible : les notes seront perdues à la fermeture. Exportez-les."});
- return wq}
-
-function boot(){
- let raw=null;
- try{raw=localStorage.getItem(KEY)}catch(e){canStore=false}
- if(raw){try{const o=JSON.parse(raw);if(o&&o.enc){showLock(o);return}S=norm(o)}catch(e){S=fresh()}}
- else{
-  S=fresh();
-  try{const old=JSON.parse(localStorage.getItem(OLD)||'null');
-   if(old&&Array.isArray(old.entries)){S.entries=old.entries.filter(e=>!e.ex);S.custom=old.custom||[];if(old.per)S.per=old.per}}catch(e){}
- }
- start()}
-function start(){
- $('lock').hidden=true;
- if(!S.consent){$('app').hidden=true;$('consent').hidden=false;document.body.classList.remove('app');return}
- $('consent').hidden=true;$('app').hidden=false;document.body.classList.add('app');
- route();drawAll()}
-
-/* ---- verrou ---- */
-let lockObj=null;
-function showLock(o){lockObj=o;$('app').hidden=true;$('consent').hidden=true;$('lock').hidden=false;$('lockErr').hidden=true;$('lockPass').value='';setTimeout(()=>$('lockPass').focus(),50)}
-$('fLock').addEventListener('submit',async e=>{
- e.preventDefault();if(!hasCrypto)return;
- const b=$('lockGo');b.disabled=true;b.textContent='Ouverture…';
- try{const salt=unb64(lockObj.salt),k=await derive($('lockPass').value,salt);
-  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(lockObj.iv)},k,unb64(lockObj.ct));
-  S=norm(JSON.parse(new TextDecoder().decode(pt)));CK=k;SALT=salt;$('lockPass').value='';start()}
- catch(err){$('lockErr').hidden=false}
- finally{b.disabled=false;b.textContent='Ouvrir'}});
-$('lockLost').addEventListener('click',()=>ask('Code oublié','Le carnet est chiffré avec ce code : sans lui, il ne peut pas être rouvert. Vous pouvez seulement tout effacer et recommencer (une sauvegarde JSON faite avant reste utilisable).','Tout effacer',()=>{try{localStorage.removeItem(KEY)}catch(e){}CK=null;SALT=null;S=fresh();start()}));
-
-/* ---- accord explicite ---- */
-const cCheck=()=>{const n=$('cFirst').value.trim()&&$('cLast').value.trim();$('cGo').disabled=!($('cOk').checked&&n);$('cDemo').disabled=!$('cOk').checked};
-for(const id of['cOk','cFirst','cLast'])$(id).addEventListener('input',cCheck);$('cOk').addEventListener('change',cCheck);
-function giveConsent(){S.first=$('cFirst').value.trim();S.last=$('cLast').value.trim();S.consent={at:Date.now(),ctx:$('cCtx').checked,text:'Carnet personnel pour noter vos observations et en remettre un relevé à votre médecin.'}}
-$('fConsent').addEventListener('submit',e=>{e.preventDefault();if($('cGo').disabled)return;giveConsent();persist();location.hash='noter';start()});
-$('cDemo').addEventListener('click',()=>{if(!$('cOk').checked)return;giveConsent();S.consent.ctx=true;loadDemo();persist();location.hash='noter';start()});
-
-/* ---- exemple fictif (graine fixe) ---- */
-function loadDemo(){
- let s=20261219;
- const rnd=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
- const g=()=>Math.sqrt(-2*Math.log(1-rnd()))*Math.cos(2*Math.PI*rnd());
- const cl=v=>Math.max(1,Math.min(5,Math.round(v)));
- const NOTES=['Au réveil','Fin de journée devant écran','Après le déjeuner','','','',''];
- const now=Date.now(),E=[],D={};let id=1,prevAlc=false;
- const put=(d,k,i)=>{const dt=new Date(d);dt.setHours(7+Math.floor(rnd()*15),Math.floor(rnd()*60),0,0);if(dt.getTime()<now)E.push({id:'ex'+id++,s:k,i,t:dt.getTime(),n:NOTES[Math.floor(rnd()*NOTES.length)],ex:1})};
- for(let i=74;i>=0;i--){
-  const d=addD(t0(),-i),sl=Math.max(4,Math.min(9,Math.round(6.8+g()))),rep=rnd()<.15,alc=rnd()<.15,known=rnd()>.08;
-  const p=.16+(sl<6?.35:0)+(rep?.15:0)+(prevAlc?.05:0)+(i<30?.06:0);
-  let med=false;
-  if(rnd()<p){put(d,'tete',cl(2.4+(sl<6?.8:0)+g()*.9));med=rnd()<.55}
-  if(rnd()<.12)put(d,'fatigue',cl(2.6+g()));
-  if(rnd()<.08)put(d,'digestion',cl(2.2+g()));
-  if(known)D[ymd(d)]={sl,rep,alc,med,ex:1};
-  prevAlc=alc}
- S.entries=E;S.days=D;S.demo=true;S.per={end:ymd(addD(t0(),10)),days:30};
- S.archives=[{start:ymd(addD(t0(),-66)),end:ymd(addD(t0(),-36)),days:30,at:Date.now(),ex:1}];
- S.qs={tete:'Faut-il continuer ce carnet, et combien de temps ?'}}
-function clearDemo(quiet){
- if(!S.demo)return;
- S.entries=S.entries.filter(e=>!e.ex);
- for(const k in S.days)if(S.days[k].ex)delete S.days[k];
- S.qs={};S.archives=S.archives.filter(a=>!a.ex);S.demo=false;S.per={end:ymd(addD(t0(),29)),days:30};
- persist();drawAll();if(!quiet)toast("Exemple effacé. Le carnet est vide.")}
-$('demoClear').addEventListener('click',()=>clearDemo());
-
-/* ================= navigation ================= */
-const VIEWS=['noter','carnet','releve','reglages','apropos'];
-function route(){
- const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'noter';
- document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.id!=='v-'+v);
- document.querySelectorAll('nav.tabs a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- if(v==='releve')drawRel();
- if(v==='carnet')drawList();
- if(v==='reglages')drawSets()}
-addEventListener('hashchange',()=>{if(S&&S.consent)route()});
-document.querySelectorAll('.qrb').forEach(b=>b.addEventListener('click',()=>{
- $('qrT').textContent=b.querySelector('b').textContent;$('qrP').textContent=b.querySelector('span span').textContent;
- $('qrImg').src=b.querySelector('img').src;$('qrImg').alt='QR code '+b.querySelector('b').textContent;$('dlgQr').showModal()}));
-$('dlgQr').addEventListener('click',e=>{if(e.target===$('dlgQr'))$('dlgQr').close()});
-
-/* ================= période bornée ================= */
-const per=()=>{const end=pd(S.per.end);return{start:addD(end,-(S.per.days-1)),end}};
-const inPer=t=>{const{start,end}=per();return t>=start.getTime()&&t<addD(end,1).getTime()};
-const over=()=>Date.now()>=addD(pd(S.per.end),1).getTime();
-const forced=e=>e.f&&!inPer(e.t);
-let force=false;
-function drawPer(){
- const{start,end}=per(),today=t0(),total=S.per.days;
- const done=Math.min(total,Math.max(0,Math.round((today-start)/864e5)+1)),left=Math.round((end-today)/864e5);
- $('pLabel').textContent=left<0?'Rendez-vous du '+dShort(end)+' passé':'Carnet de '+total+' jours avant le rendez-vous';
- $('pLeft').textContent=left>1?'J-'+left:left===1?'Demain':left===0?"Aujourd'hui":'Terminé';
- $('pBar').style.width=(100*done/total)+'%';
- $('pDates').textContent=dShort(start)+' → '+dShort(end);
- const o=over()&&!force;
- $('closed').hidden=!o;
- document.querySelectorAll('.tile').forEach(b=>b.disabled=o);
- $('ask').textContent=o?'Carnet en pause':force?'Note exceptionnelle, hors période : que ressentez-vous ?':'Que ressentez-vous ?';
- if(o)$('stepScale').hidden=true;
- $('demoBar').hidden=!S.demo}
-
-/* ================= noter ================= */
-let pick=null,tStart=0,last=null;
-const syms=()=>BASE.slice(0,8).concat(S.custom.map(c=>[c,c])).concat([BASE[8]]);
-function drawTiles(){
- $('tiles').innerHTML=syms().map(([k,l])=>'<button type="button" class="tile" data-k="'+esc(k)+'" aria-pressed="'+(pick===k)+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+(IC[k]||'<circle cx="12" cy="12" r="4"/>')+'</svg>'+esc(l)+'</button>').join('');
- drawPer()}
-$('scale').innerHTML=LV.map((l,i)=>'<button type="button" class="lvl" data-v="'+(i+1)+'"><i class="bar" style="height:'+(8+i*9)+'px"></i><b>'+(i+1)+'</b><span>'+l+'</span></button>').join('');
-$('tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b||b.disabled)return;if(b.dataset.k==='autre'){openOther();return}choose(b.dataset.k)});
-function choose(k){
- pick=k;tStart=performance.now();
- $('scaleQ').textContent=nm(k)+' : quelle intensité ?';
- $('stepScale').hidden=false;$('stepSaved').hidden=true;drawTiles();
- $('scale').querySelector('.lvl').focus({preventScroll:true});
- $('stepScale').scrollIntoView({block:'nearest',behavior:'smooth'})}
-$('scale').addEventListener('click',e=>{
- const b=e.target.closest('.lvl');if(!b||!pick)return;
- const secs=(performance.now()-tStart)/1000;
- if(S.demo)clearDemo(true);
- const en={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),s:pick,i:+b.dataset.v,t:Date.now(),n:''};
- if(force){en.f=1;force=false}
- S.entries.push(en);persist();last=en;pick=null;
- $('stepScale').hidden=true;
- $('svTitle').textContent=nm(en.s)+' · '+en.i+'/5';
- $('svMeta').textContent=hm(en.t)+' · intensité choisie en '+fr(secs.toFixed(1))+' s';
- $('note').value='';drawWhen(0);$('stepSaved').hidden=false;
- drawTiles();drawToday()});
-const WHEN=[[0,'Maintenant'],[30,'Il y a 30 min'],[60,'Il y a 1 h'],[180,'Il y a 3 h']];
-function drawWhen(sel){$('when').innerHTML=WHEN.map(([m,l])=>'<button type="button" class="chip" data-m="'+m+'" aria-pressed="'+(m===sel)+'">'+l+'</button>').join('')}
-$('when').addEventListener('click',e=>{
- const b=e.target.closest('.chip');if(!b||!last)return;
- const m=+b.dataset.m;if(last.t0==null)last.t0=last.t;last.t=last.t0-m*6e4;
- persist();drawWhen(m);$('svMeta').textContent=hm(last.t)+(m?' (moment corrigé)':'');drawToday()});
-$('note').addEventListener('input',()=>{if(!last)return;last.n=$('note').value;persist();drawToday()});
-$('done').addEventListener('click',()=>{stopMic();$('stepSaved').hidden=true;last=null;$('tiles').querySelector('.tile')?.focus()});
-$('undo1').addEventListener('click',()=>{if(!last)return;stopMic();remove(last.id);$('stepSaved').hidden=true;last=null});
-function openOther(){
- const d=document.createElement('dialog');
- d.innerHTML='<form method="dialog"><h3>Autre ressenti</h3><label for="oName">Nom court</label><input type="text" id="oName" maxlength="28" required placeholder="Ex. : Palpitations"><div class="acts"><button class="pri" value="ok">Ajouter</button><button value="cancel" formnovalidate>Annuler</button></div></form>';
- document.body.append(d);d.showModal();
- d.addEventListener('close',()=>{const v=d.querySelector('#oName').value.trim();
-  if(d.returnValue==='ok'&&v){if(!S.custom.includes(v)&&!BASE.some(b=>b[1]===v)){S.custom.push(v);persist()}choose(v)}d.remove()})}
-
-/* ---- contexte de la journée ---- */
-let ctxDay=0;
-const CTX=[
- ['sl','Durée de la nuit dernière',[[4,'Moins de 5 h'],[5,'5 h'],[6,'6 h'],[7,'7 h'],[8,'8 h'],[9,'9 h ou plus']]],
- ['rep','Repas sauté',[[true,'Oui'],[false,'Non']]],
- ['alc','Alcool ce jour-là',[[true,'Oui'],[false,'Non']]],
- ['med','Médicament contre la douleur',[[true,'Oui'],[false,'Non']]]];
-function drawCtx(){
- const on=!!S.consent?.ctx;$('ctxCard').hidden=!on;$('ctxOff').hidden=on;if(!on)return;
- const key=ymd(addD(t0(),-ctxDay)),c=S.days[key]||{};
- $('dToday').setAttribute('aria-pressed',ctxDay===0);$('dYest').setAttribute('aria-pressed',ctxDay===1);
- $('ctx').innerHTML=CTX.map(([f,q,opts])=>'<p class="ctxq">'+q+'</p><div class="chips" role="group" aria-label="'+q+'">'+opts.map(([v,l])=>'<button type="button" class="chip" data-f="'+f+'" data-v="'+v+'" aria-pressed="'+(c[f]===v)+'">'+l+'</button>').join('')+'</div>').join('')+'<small>Touchez de nouveau un choix pour l\'effacer.</small>'}
-$('dToday').addEventListener('click',()=>{ctxDay=0;drawCtx()});
-$('dYest').addEventListener('click',()=>{ctxDay=1;drawCtx()});
-$('ctx').addEventListener('click',e=>{
- const b=e.target.closest('.chip');if(!b)return;
- if(S.demo)clearDemo(true);
- const key=ymd(addD(t0(),-ctxDay)),f=b.dataset.f,raw=b.dataset.v,v=raw==='true'?true:raw==='false'?false:+raw;
- const c=S.days[key]||(S.days[key]={});
- if(c[f]===v)delete c[f];else c[f]=v;
- if(!Object.keys(c).length)delete S.days[key];
- persist();drawCtx();drawToday()});
-
-/* ---- dictée (capacité de la plateforme) ---- */
-let dic=null,listening=false,dBase='';
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(SR){dic=new SR();dic.lang='fr-FR';dic.interimResults=true;dic.continuous=false;$('mic').hidden=false;
- dic.onresult=ev=>{let fin='',part='';for(let i=ev.resultIndex;i<ev.results.length;i++){const t=ev.results[i][0].transcript;if(ev.results[i].isFinal)fin+=t;else part+=t}
-  if(fin){dBase=(dBase+' '+fin).trim();$('note').value=dBase;if(last){last.n=dBase;persist();drawToday()}}else $('note').value=(dBase+' '+part).trim()};
- dic.onstart=()=>{listening=true;$('mic').classList.add('on');$('mic').setAttribute('aria-label','Arrêter la dictée')};
- dic.onend=()=>{listening=false;$('mic').classList.remove('on');$('mic').setAttribute('aria-label','Dicter la remarque')};
- dic.onerror=ev=>{$('micMsg').textContent=/not-allowed|service-not-allowed/.test(ev.error)?'Micro refusé : utilisez le micro du clavier ou tapez la remarque.':'Dictée indisponible : utilisez le micro du clavier.';$('micMsg').hidden=false}}
-$('mic').addEventListener('click',()=>{if(!dic)return;if(listening){stopMic();return}dBase=$('note').value.trim();$('micMsg').hidden=true;try{dic.start()}catch(e){}});
-function stopMic(){if(dic&&listening)try{dic.stop()}catch(e){}}
-
-/* ================= carnet ================= */
-const ctxLine=c=>{if(!c)return'';const p=[];
- if(c.sl!=null)p.push('nuit '+(c.sl<=4?'< 5 h':c.sl>=9?'≥ 9 h':c.sl+' h'));
- if(c.rep!=null)p.push(c.rep?'repas sauté':'pas de repas sauté');
- if(c.alc!=null)p.push(c.alc?'alcool':'pas d\'alcool');
- if(c.med!=null)p.push(c.med?'médicament pris':'pas de médicament');
- return p.join(' · ')};
-const entHTML=e=>'<li class="ent"><time>'+hm(e.t)+'</time><span><span class="nm">'+esc(nm(e.s))+'</span><span class="dots" aria-label="Intensité '+e.i+' sur 5">'+
- [1,2,3,4,5].map(n=>'<i style="background:'+(n<=e.i?'var(--i'+e.i+')':'')+'"></i>').join('')+'</span>'+(e.ex?'<span class="tag">exemple</span>':'')+(forced(e)?'<span class="tag">hors période</span>':'')+
- '</span><button type="button" class="ghost" data-del="'+esc(e.id)+'" aria-label="Supprimer cette note">Suppr.</button>'+(e.n?'<span class="nt">'+esc(e.n)+'</span>':'')+'</li>';
-function drawToday(){
- const k=ymd(new Date()),es=S.entries.filter(e=>ymd(new Date(e.t))===k).sort((a,b)=>b.t-a.t);
- const cl=S.consent?.ctx?ctxLine(S.days[k]):'';
- $('todayList').innerHTML=(cl?'<p class="mute">'+esc(cl)+'</p>':'')+(es.length?'<ul class="ents">'+es.map(entHTML).join('')+'</ul>':'<p class="mute">Rien de noté aujourd\'hui.</p>')}
-let filt='',shown=30;
-function drawList(){
- const used=[...new Set(S.entries.map(e=>e.s))];
- if(filt&&!used.includes(filt))filt='';
- $('filters').innerHTML=used.length>1?['',...used].map(k=>'<button type="button" class="chip" data-k="'+esc(k)+'" aria-pressed="'+(filt===k)+'">'+(k?esc(nm(k)):'Tout')+'</button>').join(''):'';
- const es=S.entries.filter(e=>!filt||e.s===filt).sort((a,b)=>b.t-a.t);
- const g=new Map();es.forEach(e=>{const k=ymd(new Date(e.t));if(!g.has(k))g.set(k,[]);g.get(k).push(e)});
- if(S.consent?.ctx&&!filt)for(const k of Object.keys(S.days))if(!g.has(k))g.set(k,[]);
- const keys=[...g.keys()].sort().reverse();
- if(!keys.length){$('list').innerHTML='<p class="mute">Le carnet est vide. Touchez un ressenti dans « Noter » pour commencer.</p>';$('more').hidden=true;return}
- const today=ymd(new Date()),yest=ymd(addD(new Date(),-1));
- $('list').innerHTML=keys.slice(0,shown).map(k=>{const cl=S.consent?.ctx?ctxLine(S.days[k]):'';const l=g.get(k);
-  return'<div class="day"><h3>'+(k===today?"Aujourd'hui":k===yest?'Hier':esc(dLong(pd(k))))+'</h3>'+(cl?'<p class="cx">'+esc(cl)+'</p>':'')+(l.length?'<ul class="ents">'+l.map(entHTML).join('')+'</ul>':'<p class="cx">Aucune note ce jour-là.</p>')+'</div>'}).join('');
- $('more').hidden=keys.length<=shown}
-$('filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;filt=b.dataset.k;shown=30;drawList()});
-$('more').addEventListener('click',()=>{shown+=30;drawList()});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b)remove(b.dataset.del)});
-
-let undoFn=null,tt=0;
-function toast(msg,fn){$('tMsg').textContent=msg;undoFn=fn;$('tUndo').hidden=!fn;$('toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('show'),7000)}
-$('tUndo').addEventListener('click',()=>{undoFn?.();undoFn=null;$('toast').classList.remove('show')});
-function remove(id){
- const i=S.entries.findIndex(x=>x.id===id);if(i<0)return;
- const[en]=S.entries.splice(i,1);persist();drawAll();
- toast('Note supprimée.',()=>{S.entries.splice(i,0,en);persist();drawAll()})}
-
-/* ================= relevé ================= */
-let rSym=null,rWin='per';
-const median=a=>{const b=[...a].sort((x,y)=>x-y),m=b.length>>1;return b.length?(b.length%2?b[m]:(b[m-1]+b[m])/2):null};
-const pct=(a,b)=>b?Math.round(100*a/b):0;
-const FACT=[
- {ph:'après une nuit de moins de 6 h',known:(c)=>c?.sl!=null,test:(c)=>c.sl<6},
- {ph:'un jour de repas sauté',known:(c)=>c?.rep!=null,test:(c)=>c.rep===true},
- {ph:'le lendemain d\u2019une prise d\u2019alcool',known:(c,p)=>p?.alc!=null,test:(c,p)=>p.alc===true}];
-function win(){
- if(rWin==='per'){const{end}=per(),start=per().start>t0()?t0():per().start,e=end<t0()?end:t0();return{W:Math.max(1,Math.round((e-start)/864e5)+1),end:e,lbl:'Période du carnet'}}
- if(String(rWin).startsWith('a')){const a=S.archives[+rWin.slice(1)];if(a){const s=pd(a.start),e=pd(a.end);return{W:Math.round((e-s)/864e5)+1,end:e,lbl:'Rendez-vous du '+dNum(e)}}rWin='per';return win()}
- return{W:+rWin,end:t0(),lbl:rWin+' jours'}}
-function compute(k,W,end){
- const start=addD(end,-(W-1));
- const es=S.entries.filter(e=>e.s===k&&!forced(e));
- const byDay=new Map();es.forEach(e=>{const d=ymd(new Date(e.t));if(!byDay.has(d))byDay.set(d,[]);byDay.get(d).push(e)});
- const days=[];
- for(let i=0;i<W;i++){const d=addD(start,i),key=ymd(d),l=byDay.get(key)||[];
-  days.push({d,key,n:l.length,max:l.length?Math.max(...l.map(e=>e.i)):0,c:S.days[key],p:S.days[ymd(addD(d,-1))]})}
- const epD=days.filter(x=>x.n),ents=epD.flatMap(x=>byDay.get(x.key));
- const prevCount=(a,w)=>{let n=0;for(let i=1;i<=w;i++)if(byDay.has(ymd(addD(a,-i))))n++;return n};
- const recent=days.slice(-30).filter(x=>x.n).length,cmp=W<=31;
- const medK=days.filter(x=>x.c?.med!=null),medY=medK.filter(x=>x.c.med).length;
- const rows=FACT.map(f=>{const kn=days.filter(x=>f.known(x.c,x.p)),ek=kn.filter(x=>x.n);
-  return{f,a:ek.filter(x=>f.test(x.c,x.p)).length,n:ek.length,b:kn.filter(x=>f.test(x.c,x.p)).length,m:kn.length}}).filter(r=>r.a>=5);
- const ctxDays=days.filter(x=>x.c&&Object.keys(x.c).some(f=>f!=='ex')).length;
- return{start,end,days,epD,ents,second:cmp?[prevCount(start,W),'sur les '+W+' jours d\u2019avant']:[recent,'dont les 30 derniers jours'],
-  med:median(ents.map(e=>e.i)),medK:medK.length,medY,rows,ctxDays,strong:epD.filter(x=>x.max>=4).length}}
-function chartSVG(R,W){const shade=W>31;
- const w=Math.max(320,$('sheetWrap').clientWidth-60||700),H=180,L=22,Rr=4,T=8,B=22,iw=w-L-Rr,ih=H-T-B;
- const step=iw/R.days.length,bw=Math.max(2,Math.min(step-2,14)),y=v=>T+ih-ih*v/5;
- let g='',lastX=-1e9;
- if(shade)g+='<rect x="'+(L+(W-30)*step)+'" y="'+T+'" width="'+(30*step)+'" height="'+ih+'" fill="#e6f0f0"/>';
- for(let v=1;v<=5;v++)g+='<line x1="'+L+'" x2="'+(w-Rr)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#dbe2e2"/><text x="'+(L-6)+'" y="'+(y(v)+4)+'" font-size="11" text-anchor="end" fill="#4a5258">'+v+'</text>';
- g+='<line x1="'+L+'" x2="'+(w-Rr)+'" y1="'+y(0)+'" y2="'+y(0)+'" stroke="#14161a"/>';
- R.days.forEach((x,i)=>{const cx=L+i*step+step/2;
-  if(x.n){const top=y(x.max);g+='<rect x="'+(cx-bw/2)+'" y="'+top+'" width="'+bw+'" height="'+(y(0)-top)+'" rx="2" fill="#0b5d63"><title>'+dNum(x.d)+' : '+x.n+' note(s), intensité max '+x.max+'</title></rect>'}
-  if((i===0||x.d.getDate()===1||(W<=31&&x.d.getDay()===1))&&cx-lastX>52){lastX=cx;g+='<line x1="'+cx+'" x2="'+cx+'" y1="'+y(0)+'" y2="'+(y(0)+4)+'" stroke="#14161a"/><text x="'+cx+'" y="'+(H-6)+'" font-size="11" fill="#4a5258" text-anchor="'+(i===0?'start':'middle')+'">'+esc(dShort(x.d))+'</text>'}});
- return'<svg class="chart" viewBox="0 0 '+w+' '+H+'" role="img" aria-label="Intensité la plus forte notée chaque jour">'+g+'</svg>'}
-function qList(k){return(S.qs[k]||'').split('\n').map(s=>s.trim()).filter(Boolean).slice(0,6)}
-function sheetHTML(k){
- const{W,end,lbl}=win(),R=compute(k,W,end),sym=nm(k);
- const figs=[[R.epD.length,'jours avec une note, sur '+W],[R.second[0],R.second[1]],[R.med==null?'–':fr(R.med),'intensité médiane notée, sur 5'],[S.consent?.ctx&&R.medK?R.medY:'–',S.consent?.ctx&&R.medK?'jours avec médicament noté, sur '+R.medK+' renseignés':'médicament non renseigné']];
- const co=!S.consent?.ctx&&!R.ctxDays?'<p class="warn">Contexte de la journée non noté : aucune coïncidence à afficher.</p>':
-  R.rows.length?R.rows.map(r=>'<div class="row"><p><b>'+r.a+' jours sur '+r.n+'</b> avec une note ont eu lieu '+r.f.ph+'.'+(r.a<10?' <span style="color:#4a5258">Effectif faible.</span>':'')+'</p><div class="meter"><span>Jours avec note</span><div class="tr"><div class="fill ep" style="width:'+pct(r.a,r.n)+'%"></div></div><span>'+pct(r.a,r.n)+' %</span><span>Tous les jours</span><div class="tr"><div class="fill base" style="width:'+pct(r.b,r.m)+'%"></div></div><span>'+pct(r.b,r.m)+' %</span></div></div>').join(''):
-  '<p class="warn">Pas assez de jours concernés sur cette période pour afficher une coïncidence (5 au minimum).</p>';
- const qs=qList(k);
- return'<article class="sheet" aria-label="Relevé imprimable">'+
- '<div class="head"><div><h1>Relevé : '+esc(sym.toLowerCase())+'</h1><div class="meta">Patient : '+(fullName()?'<b>'+esc(fullName())+'</b>':'<span style="display:inline-block;min-width:14em;border-bottom:1px solid #14161a">&nbsp;</span>')+'<br>Période : <b>'+dNum(R.start)+' – '+dNum(R.end)+' ('+W+' j)</b>'+(String(rWin).startsWith('a')?' · '+esc(lbl):'')+' · Édité le '+dNum(new Date())+'</div></div>'+(S.demo?'<span class="fict">Données fictives, exemple</span>':'')+'</div>'+
- '<section class="figs">'+figs.map(([v,l])=>'<div><b>'+esc(v)+'</b><small>'+esc(l)+'</small></div>').join('')+'</section>'+
- '<section><h2>Jours avec une note et intensité la plus forte</h2>'+chartSVG(R,W)+'<p class="cap">Une barre par jour avec au moins une note ; sa hauteur donne l\u2019intensité la plus forte notée ce jour-là. '+R.ents.length+' note'+(R.ents.length>1?'s':'')+' au total, '+R.strong+' jour'+(R.strong>1?'s':'')+' à 4 ou 5.'+(W>31?' La zone teintée couvre les 30 derniers jours.':'')+'</p></section>'+
- '<section><h2>Coïncidences notées dans le carnet</h2><div class="co">'+co+'</div><p class="warn" style="margin-top:2mm">Simple décompte de coïncidences dans le temps, sans test statistique. Une coïncidence n\u2019établit aucun lien de cause.</p></section>'+
- '<div class="cols"><section><h2>Questions à aborder</h2>'+(qs.length?'<ol>'+qs.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ol>':'<span class="blank"></span><span class="blank"></span><span class="blank"></span>')+'</section>'+
- '<section><h2>Comment lire ces chiffres</h2><ul class="notes"><li>Notes prises par la personne elle-même, intensité de 1 (très léger) à 5 (très fort).</li><li>'+(S.consent?.ctx||R.ctxDays?'Contexte renseigné '+R.ctxDays+' jours sur '+W+'. Les jours sans contexte sont exclus des coïncidences.':'Contexte de la journée non noté.')+'</li><li>Les notes forcées après la fin de la période du carnet n\u2019y figurent pas.</li></ul></section></div>'+
- '<div class="foot"><span>Noticito, carnet personnel d\u2019observations. L\u2019application n\u2019analyse pas l\u2019état de santé et ne pose aucun diagnostic.</span><span>Page 1 / 1</span></div></article>'}
-function relSyms(){return[...new Set(S.entries.filter(e=>!forced(e)).map(e=>e.s))]}
-function drawRel(){
- const ks=relSyms();
- if(!ks.length){$('rSyms').innerHTML='';$('sheetWrap').innerHTML='<p style="padding:20px">Aucune note pour l\'instant : le relevé se remplira avec votre carnet.</p>';$('rDl').disabled=$('rCopy').disabled=true;$('rQs').disabled=true;return}
- if(!ks.includes(rSym)){const cnt=k=>S.entries.filter(e=>e.s===k).length;rSym=ks.sort((a,b)=>cnt(b)-cnt(a))[0]}
- $('rSyms').innerHTML=ks.map(k=>'<button type="button" class="chip" data-k="'+esc(k)+'" aria-pressed="'+(k===rSym)+'">'+esc(nm(k))+'</button>').join('');
- const wins=[['per','Période du carnet'],['15','15 jours'],['30','30 jours'],['60','60 jours'],['90','90 jours']];
- $('rWins').innerHTML=wins.map(([v,l])=>'<button type="button" class="chip" data-w="'+v+'" aria-pressed="'+(String(rWin)===v)+'">'+l+'</button>').join('');
- $('rArcBar').hidden=!S.archives.length;
- $('rArcs').innerHTML=S.archives.map((a,i)=>'<button type="button" class="chip" data-w="a'+i+'" aria-pressed="'+(rWin==='a'+i)+'">'+esc(dShort(pd(a.end)))+(a.ex?' (exemple)':'')+'</button>').join('');
- $('rDl').disabled=$('rCopy').disabled=$('rQs').disabled=false;
- if(!$('rNames').contains(document.activeElement)){$('rNames').hidden=!!(S.first&&S.last);$('rFirst').value=S.first||'';$('rLast').value=S.last||''}
- if(document.activeElement!==$('rQs'))$('rQs').value=S.qs[rSym]||'';
- $('sheetWrap').innerHTML=sheetHTML(rSym)}
-$('rSyms').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;rSym=b.dataset.k;$('rQs').value=S.qs[rSym]||'';drawRel()});
-for(const id of['rWins','rArcs'])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;rWin=b.dataset.w;drawRel()});
-let qT=0;$('rQs').addEventListener('input',()=>{if(!rSym)return;S.qs[rSym]=$('rQs').value;persist();clearTimeout(qT);qT=setTimeout(()=>{$('sheetWrap').innerHTML=sheetHTML(rSym)},300)});
-let rsT=0;const ro=new ResizeObserver(()=>{clearTimeout(rsT);rsT=setTimeout(()=>{if(!$('v-releve').hidden&&rSym)$('sheetWrap').innerHTML=sheetHTML(rSym)},150)});ro.observe($('sheetWrap'));
-function relText(k){
- const{W,end}=win(),R=compute(k,W,end),L=[];
- L.push('Relevé : '+nm(k),'Patient : '+(fullName()||'________________'),'Période : '+dNum(R.start)+' – '+dNum(R.end)+' ('+W+' jours)'+(S.demo?' · DONNÉES FICTIVES':''),'');
- L.push('Jours avec une note : '+R.epD.length+' sur '+W+' ('+R.ents.length+' notes)',R.second[1].replace(/^./,c=>c.toUpperCase())+' : '+R.second[0],'Intensité médiane notée : '+(R.med==null?'–':fr(R.med))+' sur 5');
- if(R.medK)L.push('Jours avec médicament noté : '+R.medY+' sur '+R.medK+' renseignés');
- L.push('','Jours avec une note (intensité la plus forte) :');
- R.epD.forEach(x=>L.push('  '+dNum(x.d)+' : '+x.max+'/5'+(x.n>1?' ('+x.n+' notes)':'')));
- if(R.rows.length){L.push('','Coïncidences notées (simple décompte, aucun lien de cause établi) :');R.rows.forEach(r=>L.push('  '+r.a+' jours sur '+r.n+' avec une note ont eu lieu '+r.f.ph+(r.a<10?' (effectif faible)':'')+' ; sur tous les jours renseignés : '+pct(r.b,r.m)+' %.'))}
- const qs=qList(k);if(qs.length){L.push('','Questions à aborder :');qs.forEach((q,i)=>L.push('  '+(i+1)+'. '+q))}
- L.push('','Noticito, carnet personnel d\u2019observations. L\u2019application n\u2019analyse pas l\u2019état de santé et ne pose aucun diagnostic.');
- return L.join('\n')}
-$('rCopy').addEventListener('click',()=>{navigator.clipboard.writeText(relText(rSym)).then(()=>$('rMsg').textContent='Relevé copié en texte.',()=>$('rMsg').textContent='Copie refusée par le navigateur.')});
-
-/* ================= téléchargements ================= */
-async function save(name,data,msgEl){
- try{const type=/\.json$/.test(name)?'application/json':/\.csv$/.test(name)?'text/csv':'text/html';
-  const blob=new Blob([data],{type:type+';charset=utf-8'});
-  const file=typeof File==='function'?new File([blob],name,{type:blob.type}):null;
-  if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&/iPhone|iPad|Android/.test(navigator.userAgent)){await navigator.share({files:[file],title:name});msgEl.textContent='Fichier prêt : choisissez où l\'enregistrer.';return}
-  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msgEl.textContent='Fichier enregistré.'}
- catch(err){msgEl.textContent=err?.name==='AbortError'?'Enregistrement annulé.':'Enregistrement impossible : utilisez la copie.'}}
-const stamp=()=>ymd(new Date());
-$('rDl').addEventListener('click',()=>{
- const html='<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Relevé '+esc(nm(rSym))+' '+stamp()+'</title><style>body{margin:0;background:#dfe6e6;padding:16px}@media print{body{padding:0;background:#fff}}'+$('sheetCss').textContent+'</style></head><body>'+sheetHTML(rSym)+'</body></html>';
- save('releve-'+(rSym.normalize('NFD').replace(/[^\w]+/g,'-').toLowerCase())+'-'+stamp()+'.html',html,$('rMsg'))});
-
-function csv(){
- const q=v=>'"'+String(v).replace(/"/g,'""')+'"',D=S.consent?.ctx;
- const ctxCols=c=>c?[c.sl??'',c.rep==null?'':c.rep?'oui':'non',c.alc==null?'':c.alc?'oui':'non',c.med==null?'':c.med?'oui':'non']:['','','',''];
- return['date;heure;ressenti;intensite_1_5;remarque;hors_periode'+(D?';nuit_h;repas_saute;alcool_ce_jour;medicament':'')].concat(
-  S.entries.filter(e=>!e.ex).sort((a,b)=>a.t-b.t).map(e=>{const d=new Date(e.t),k=ymd(d);return[k,hm(e.t),q(nm(e.s)),e.i,q(e.n||''),forced(e)?'oui':''].concat(D?ctxCols(S.days[k]):[]).join(';')})).join('\r\n')}
-function backup(){
- return JSON.stringify({format:'carnet-observations',version:1,exporte_le:new Date().toISOString(),periode:S.per,prenom:S.first,nom:S.last,symptomes_perso:S.custom,questions:S.qs,rendez_vous_passes:S.archives.filter(a=>!a.ex),
-  contexte_jours:Object.fromEntries(Object.entries(S.days).filter(([,c])=>!c.ex)),
-  entrees:S.entries.filter(e=>!e.ex).map(e=>({id:e.id,horodatage:new Date(e.t).toISOString(),ressenti_cle:e.s,ressenti:nm(e.s),intensite:e.i,remarque:e.n||'',hors_periode:!!forced(e),forcee:!!e.f}))},null,2)}
-const real=()=>S.entries.some(e=>!e.ex)||Object.values(S.days).some(c=>!c.ex);
-$('exCsv').addEventListener('click',()=>{if(!real()){$('exMsg').textContent='Rien à exporter (l\'exemple n\'est pas exporté).';return}save('noticito-observations-'+stamp()+'.csv','\ufeff'+csv(),$('exMsg'))});
-$('exJson').addEventListener('click',()=>{if(!real()){$('exMsg').textContent='Rien à sauvegarder (l\'exemple n\'est pas exporté).';return}save('noticito-observations-'+stamp()+'.json',backup(),$('exMsg'))});
-$('cpCsv').addEventListener('click',()=>{navigator.clipboard.writeText(csv()).then(()=>$('exMsg').textContent='CSV copié.',()=>$('exMsg').textContent='Copie refusée par le navigateur.')});
-$('imp').addEventListener('change',async()=>{
- const f=$('imp').files[0];if(!f)return;
- try{const o=JSON.parse(await f.text());
-  if(o.format!=='carnet-observations'||!Array.isArray(o.entrees))throw 0;
-  ask('Restaurer cette sauvegarde ?','Elle contient '+o.entrees.length+' notes. Elle remplace tout le contenu actuel du carnet.','Restaurer',()=>{
-   S.entries=o.entrees.map(e=>{const x={id:String(e.id),s:String(e.ressenti_cle),i:Math.max(1,Math.min(5,+e.intensite|0)),t:Date.parse(e.horodatage),n:String(e.remarque||'')};if(e.forcee)x.f=1;return x}).filter(e=>!isNaN(e.t));
-   S.days=o.contexte_jours||{};S.custom=Array.isArray(o.symptomes_perso)?o.symptomes_perso.map(String):[];S.qs=o.questions||{};if(o.periode?.end)S.per=o.periode;S.first=String(o.prenom||'');S.last=String(o.nom||'');S.archives=Array.isArray(o.rendez_vous_passes)?o.rendez_vous_passes:[];S.demo=false;
-   persist();drawAll();$('exMsg').textContent='Sauvegarde restaurée : '+S.entries.length+' notes.'})}
- catch(e){$('exMsg').textContent='Ce fichier n\'est pas une sauvegarde de ce carnet.'}
- $('imp').value=''});
-
-/* ================= réglages ================= */
-function drawSets(){
- $('sCtx').checked=!!S.consent?.ctx;
- for(const[id,f]of[['sFirst','first'],['sLast','last']])if(document.activeElement!==$(id))$(id).value=S[f]||'';
- $('consentInfo').textContent=S.consent?'Accord donné le '+dNum(new Date(S.consent.at))+' à '+hm(S.consent.at)+'.':'';
- $('lockInfo').textContent=!hasCrypto?'Le chiffrement n\'est pas disponible dans ce navigateur.':CK?'Le carnet est chiffré sur cet appareil. Le code est demandé à chaque ouverture.':'Le carnet n\'est pas chiffré. Un code le chiffre sur cet appareil et le demande à chaque ouverture.';
- $('sLock').hidden=!hasCrypto;$('sLock').textContent=CK?'Changer le code':'Choisir un code';
- $('sUnlock').hidden=$('sRelock').hidden=!CK;
- const{start,end}=per();
- $('rdvInfo').textContent=(over()?'Rendez-vous du '+dNum(end)+' passé.':'Prochain rendez-vous : '+dNum(end)+'.')+' Carnet ouvert depuis le '+dNum(start)+' ('+S.per.days+' jours).';
- $('arcList').innerHTML=S.archives.length?'<p class="mute" style="margin-top:12px">Rendez-vous passés (relevé dans l\'onglet Relevé) :</p><ul class="ents">'+S.archives.map((a,i)=>'<li class="ent" style="grid-template-columns:minmax(0,1fr) auto"><span>'+esc(dNum(pd(a.end)))+' · '+a.days+' jours'+(a.ex?' <span class="tag">exemple</span>':'')+'</span><button type="button" class="ghost" data-arc="'+i+'" aria-label="Retirer ce rendez-vous de la liste">Retirer</button></li>').join('')+'</ul>':''}
-$('arcList').addEventListener('click',e=>{const b=e.target.closest('[data-arc]');if(!b)return;const i=+b.dataset.arc,[a]=S.archives.splice(i,1);persist();drawSets();toast('Rendez-vous retiré de la liste. Les notes restent.',()=>{S.archives.splice(i,0,a);persist();drawSets()})});
-$('sRdv').addEventListener('click',()=>openP(true));
-$('sCtx').addEventListener('change',()=>{S.consent.ctx=$('sCtx').checked;persist();drawAll()});
-$('sCtxWipe').addEventListener('click',()=>ask('Effacer le contexte noté ?','Durée de nuit, repas, alcool et médicament seront supprimés pour tous les jours. Les notes de ressenti restent.','Effacer',()=>{S.days={};persist();drawAll();toast('Contexte effacé.')}));
-for(const[id,f]of[['sFirst','first'],['sLast','last'],['rFirst','first'],['rLast','last']])$(id).addEventListener('input',()=>{S[f]=$(id).value.trim();persist();if(id[0]==='r'){clearTimeout(qT);qT=setTimeout(()=>{$('sheetWrap').innerHTML=sheetHTML(rSym)},300)}});
-$('sLock').addEventListener('click',()=>{$('code1').value=$('code2').value='';$('codeErr').hidden=true;$('dlgCode').showModal()});
-$('fCode').addEventListener('submit',async e=>{
- if(e.submitter?.value!=='ok')return;
- e.preventDefault();
- const a=$('code1').value,b=$('code2').value;
- if(a.length<6){$('codeErr').textContent='6 caractères au moins.';$('codeErr').hidden=false;return}
- if(a!==b){$('codeErr').textContent='Les deux saisies diffèrent.';$('codeErr').hidden=false;return}
- $('codeOk').disabled=true;$('codeOk').textContent='Chiffrement…';
- try{SALT=crypto.getRandomValues(new Uint8Array(16));CK=await derive(a,SALT);await persist();$('dlgCode').close();toast(canStore?'Carnet chiffré sur cet appareil.':'Chiffré, mais le stockage est indisponible.')}
- catch(err){CK=null;$('codeErr').textContent='Chiffrement impossible ici.';$('codeErr').hidden=false}
- finally{$('code1').value=$('code2').value='';$('codeOk').disabled=false;$('codeOk').textContent='Chiffrer';drawSets()}});
-$('sUnlock').addEventListener('click',()=>ask('Retirer le code ?','Le carnet sera de nouveau gardé en clair dans ce navigateur.','Retirer',()=>{CK=null;SALT=null;persist();drawSets();toast('Code retiré.')}));
-$('sRelock').addEventListener('click',()=>{wq.then(()=>{let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(o&&o.enc){S=null;CK=null;SALT=null;showLock(o)}})});
-
-function wipeAll(){
- try{localStorage.removeItem(KEY);localStorage.removeItem(OLD)}catch(e){}
- CK=null;SALT=null;last=null;pick=null;S=fresh();$('stepSaved').hidden=true;$('stepScale').hidden=true}
-$('wipe').addEventListener('click',()=>ask('Supprimer toutes les données ?','Cette action est définitive. Les fichiers déjà téléchargés ne sont pas touchés. Votre accord reste enregistré.','Supprimer',()=>{const c=S.consent;wipeAll();S.consent=c;persist();drawAll();toast('Toutes les données ont été supprimées.')}));
-$('revoke').addEventListener('click',()=>ask('Retirer votre accord ?','Toutes les données du carnet sont supprimées de cet appareil, et l\'écran d\'accueil revient.','Retirer et effacer',()=>{wipeAll();$('cOk').checked=$('cCtx').checked=false;$('cFirst').value=$('cLast').value='';$('cGo').disabled=$('cDemo').disabled=true;start()}));
-
-/* ---- période ---- */
-function archive(){const{start}=per();if(S.archives.some(a=>a.end===S.per.end))return;S.archives.unshift({start:ymd(start),end:S.per.end,days:S.per.days,at:Date.now()})}
-const markPre=()=>document.querySelectorAll('#pPre .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===String($('pDays').value)));
-function openP(isNew){
- $('pTitle').textContent=isNew?'Nouveau rendez-vous':'Période du carnet';
- $('pEnd').value=isNew?ymd(addD(new Date(),29)):S.per.end;$('pDays').value=isNew?30:S.per.days;
- $('pArcNote').hidden=!over();markPre();$('dlgP').showModal()}
-$('pPre').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;$('pDays').value=b.dataset.d;markPre()});
-$('pDays').addEventListener('input',markPre);
-$('pEdit').addEventListener('click',()=>openP(over()));
-$('fP').addEventListener('submit',e=>{
- if(e.submitter?.value!=='ok')return;
- const end=$('pEnd').value,days=Math.round(+$('pDays').value);
- if(!end||!(days>=3&&days<=90)){e.preventDefault();return}
- if(over()&&end!==S.per.end)archive();
- S.per={end,days};force=false;persist();drawAll();if(!$('v-reglages').hidden)drawSets()});
-$('force').addEventListener('click',()=>{force=true;drawPer();$('tiles').querySelector('.tile')?.focus()});
-$('extend').addEventListener('click',()=>{const end=addD(t0(),7);S.per={end:ymd(end),days:Math.round((end-per().start)/864e5)+1};persist();drawAll()});
-$('newP').addEventListener('click',()=>openP(true));
-
-/* ---- dialogue de confirmation ---- */
-let askFn=null;
-function ask(t,p,ok,fn){$('askT').textContent=t;$('askP').textContent=p;$('askOk').textContent=ok;askFn=fn;$('dlgAsk').showModal()}
-$('dlgAsk').addEventListener('close',()=>{const f=askFn;askFn=null;if($('dlgAsk').returnValue==='ok'&&f)f()});
-
-
-function drawAll(){if(!S||!S.consent)return;drawTiles();drawCtx();drawToday();if(!$('v-carnet').hidden)drawList();if(!$('v-releve').hidden)drawRel();if(!$('v-reglages').hidden)drawSets()}
-$('rPrint').addEventListener('click',()=>{try{window.print()}catch(e){$('rMsg').textContent='Impression indisponible : téléchargez le relevé.'}});
-if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('instRow').hidden=true;
-$('instBtn').addEventListener('click',()=>$('dlgInst').showModal());
-navigator.storage?.persist?.().then(ok=>{window.__persist=ok}).catch(()=>{});
-if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').then(()=>{const i=document.getElementById('swInfo');if(i)i.textContent='Disponible hors ligne.'}).catch(()=>{});
-boot();
-}
+const V=[...document.querySelectorAll('[data-view]')].map(s=>s.id);
+function route(){const v=V.includes(location.hash.slice(1))?location.hash.slice(1):'accueil';
+ document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.id!==v);
+ document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.title=(v==='accueil'?'Notenca, le carnet qui prépare votre rendez-vous':document.querySelector('#'+v+' h2').textContent+' · Notenca');}
+addEventListener('hashchange',route);route();
+document.querySelector('.mail').addEventListener('click',function(){this.href='mai'+'lto:'+String.fromCharCode(...[121,109,53,121,109,122,71,112,116,118,107,115,112,104,116].reverse().map(c=>c-7))});
 </script>
 </body>
 </html>
