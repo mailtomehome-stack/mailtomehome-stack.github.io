@@ -45,11 +45,19 @@ summary img,summary svg{width:34px;height:34px;border-radius:9px;flex:none}
 .texte{padding:0 0 clamp(12px,2.2vh,26px) 48px}
 .texte p{max-width:50ch;text-wrap:pretty}
 .texte .bon{margin-top:6px;font-size:15px;line-height:1.4;opacity:.85}
-.liens{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin-top:14px}
+.liens{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin-top:14px}
 .liens a{display:inline-flex;align-items:center;min-height:46px;text-underline-offset:5px}
 .liens .ouvrir{padding:0 22px;border-radius:8px;background:var(--b);color:#fff;font-weight:600;text-decoration:none;transition:background .15s}
 .liens .ouvrir:hover{background:var(--bh)}
-a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.info{width:44px;height:44px;margin-left:-8px;padding:0;border:0;background:none;color:inherit;font:600 15px/1 Bodoni,serif;cursor:pointer;display:grid;place-items:center;position:relative}
+.info::before{content:"";position:absolute;inset:9px;border:1.5px solid;border-radius:50%}
+.info[aria-expanded=true]::before,.info:hover::before{border-width:2.5px}
+.bulle{position:absolute;z-index:5;left:0;bottom:calc(100% + 10px);width:min(350px,100%);padding:13px 16px;border-radius:10px;background:var(--e);color:#fff;font-size:15px;line-height:1.42;box-shadow:0 14px 34px -12px #0008}
+.bulle::after{content:"";position:absolute;top:100%;left:var(--px,40px);border:8px solid transparent;border-top-color:var(--e);border-bottom:0;translate:-50% 0}
+.bulle::before{content:"";position:absolute;inset:100% 0 -12px}
+.bulle.sans::after{display:none}
+.bulle p+p{margin-top:8px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .scene{overflow:hidden;background:var(--s);isolation:isolate}
 #notenca{--s:radial-gradient(70% 60% at 85% 10%,#3a4b9b,transparent 75%),#1b2556}
 #coach{--s:radial-gradient(80% 60% at 90% 5%,#d43a62,transparent 75%),#7d0f39}
@@ -84,6 +92,8 @@ a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-off
  .ordi{width:clamp(360px,72vw,620px);left:26%;top:34px}
  #aponos .av{left:20px;width:clamp(116px,20vw,170px);top:62px}
 }
+@media (max-width:480px){.liens{column-gap:14px}.liens .ouvrir{padding:0 18px}}
+@media (max-width:340px){.nom{font-size:17px}.appli summary{gap:10px}}
 @media (prefers-reduced-motion:no-preference){
  .appli[open] .scene{animation:fondu .45s ease-out}
  .appli[open] :is(.tel,.ordi){animation:monte .6s cubic-bezier(.2,.7,.2,1) backwards}
@@ -103,22 +113,22 @@ a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-off
 <main class="applis">
 <details class="appli" name="applis" id="notenca" open>
  <summary><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#1b2556"/><path fill="#fff" d="M144 128h64v256h-64zM304 128h64v256h-64z"/><path d="M144 128h64l160 256h-64z" fill="#76b82a"/></svg><span class="nom">Notenca</span><span class="mot">Ressentis</span></summary>
- <div class="texte"><p>Un carnet personnel : vos ressentis et leur intensité, au fil des jours, réunis en un relevé à remettre à votre médecin.</p><p class="bon">Gratuit, sans compte. Aucun diagnostic.</p><div class="liens"><a class="ouvrir" href="notenca/">Ouvrir Notenca</a><a href="presentation-notenca/">Découvrir</a></div></div>
+ <div class="texte"><p>Un carnet personnel : vos ressentis et leur intensité, au fil des jours, réunis en un relevé à remettre à votre médecin.</p><p class="bon">Gratuit, sans compte. Aucun diagnostic.</p><div class="liens"><a class="ouvrir" href="notenca/" aria-describedby="b-notenca-0">Ouvrir Notenca</a><a href="presentation-notenca/" aria-describedby="b-notenca-1">Découvrir</a><button class="info" type="button" aria-expanded="false" aria-label="Où mènent les boutons de Notenca">i</button><div class="bulle" hidden><p id="b-notenca-0"><b>Ouvrir</b> lance l'appli dans votre navigateur, sans rien installer.</p><p id="b-notenca-1"><b>Découvrir</b> mène à la présentation : usages, principe, données, installation.</p></div></div></div>
  <div class="scene"><div class="tel ar"><img src="images/notenca-carnet.webp" width="600" height="1231" alt="Notenca, le carnet des jours passés"></div><div class="tel av"><img src="images/notenca-noter.webp" width="600" height="1231" alt="Notenca, écran pour noter un ressenti"></div></div>
 </details>
 <details class="appli" name="applis" id="coach">
  <summary><img src="images/coach-des-fetes.png" alt=""><span class="nom">Coach des fêtes</span><span class="mot">Fêtes</span></summary>
- <div class="texte"><p>Un anniversaire, une soirée, un mariage : l'appli vous guide étape par étape, des préparatifs au jour J.</p><p class="bon">Gratuit, sans compte.</p><div class="liens"><a class="ouvrir" href="coach-des-fetes/">Ouvrir Coach des fêtes</a></div></div>
+ <div class="texte"><p>Un anniversaire, une soirée, un mariage : l'appli vous guide étape par étape, des préparatifs au jour J.</p><p class="bon">Gratuit, sans compte.</p><div class="liens"><a class="ouvrir" href="coach-des-fetes/" aria-describedby="b-coach-0">Ouvrir Coach des fêtes</a><a href="presentation-coach-des-fetes/" aria-describedby="b-coach-1">Découvrir</a><button class="info" type="button" aria-expanded="false" aria-label="Où mènent les boutons de Coach des fêtes">i</button><div class="bulle" hidden><p id="b-coach-0"><b>Ouvrir</b> lance l'appli dans votre navigateur, sans rien installer.</p><p id="b-coach-1"><b>Découvrir</b> mène à la présentation en images : les étapes d'une fête, écran par écran.</p></div></div></div>
  <div class="scene"><div class="tel ar"><img src="images/coach-adultes.webp" width="600" height="1231" alt="Coach des fêtes, parcours adultes"></div><div class="tel av"><img src="images/coach-accueil.webp" width="600" height="1231" alt="Coach des fêtes, accueil"></div></div>
 </details>
 <details class="appli" name="applis" id="aponos">
  <summary><img src="images/aponos.png" alt=""><span class="nom">Aponos</span><span class="mot">Papiers</span></summary>
- <div class="texte"><p>Le secrétaire du foyer : rangez vos papiers, suivez ressources et dépenses, préparez courriers et CV.</p><p class="bon">Gratuit, pour Windows, avec une copie en lecture sur Android. Version de test, licence à demander.</p><div class="liens"><a class="ouvrir" href="aponos/">Découvrir Aponos</a></div></div>
+ <div class="texte"><p>Le secrétaire du foyer : rangez vos papiers, suivez ressources et dépenses, préparez courriers et CV.</p><p class="bon">Gratuit, pour Windows, avec une copie en lecture sur Android. Version de test, licence à demander.</p><div class="liens"><a class="ouvrir" href="aponos/" aria-describedby="b-aponos-0">Découvrir Aponos</a><button class="info" type="button" aria-expanded="false" aria-label="Où mènent les boutons de Aponos">i</button><div class="bulle" hidden><p id="b-aponos-0"><b>Découvrir</b> mène au site d'Aponos : présentation, puis téléchargement pour Windows.</p></div></div></div>
  <div class="scene"><div class="ordi"><img src="images/aponos-ordinateur.webp" width="1400" height="876" alt="Aponos sur ordinateur"></div><div class="tel av"><img src="images/aponos-telephone.webp" width="600" height="1231" alt="Aponos sur téléphone"></div></div>
 </details>
 <details class="appli" name="applis" id="reglages">
  <summary><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#4a3a6b"/><g stroke-linecap="round" stroke-width="34"><path stroke="#a898d0" d="M136 176h240M136 256h240M136 336h240"/><path stroke="#fff" stroke-width="76" d="M310 176h.1M200 256h.1M286 336h.1"/></g></svg><span class="nom">Réglages mobile</span><span class="mot">Téléphone</span></summary>
- <div class="texte"><p>Un guide pas à pas vous montre où regarder dans vos réglages, sur iPhone et Android, sans rien changer.</p><p class="bon">Gratuit, sans compte. Rien n'est enregistré.</p><div class="liens"><a class="ouvrir" href="reglages-mobile/">Ouvrir le guide</a></div></div>
+ <div class="texte"><p>Un guide pas à pas vous montre où regarder dans vos réglages, sur iPhone et Android, sans rien changer.</p><p class="bon">Gratuit, sans compte. Rien n'est enregistré.</p><div class="liens"><a class="ouvrir" href="reglages-mobile/" aria-describedby="b-reglages-0">Ouvrir le guide</a><button class="info" type="button" aria-expanded="false" aria-label="Où mènent les boutons de Réglages mobile">i</button><div class="bulle" hidden><p id="b-reglages-0"><b>Ouvrir le guide</b> affiche le guide dans votre navigateur, dont l'historique garde l'adresse.</p></div></div></div>
  <div class="scene"><div class="tel av"><svg viewBox="0 0 390 800" aria-hidden="true"><rect width="390" height="800" fill="#ebe5f8"/><rect x="32" y="72" width="170" height="22" rx="11" fill="#4a3a6b"/><rect x="32" y="112" width="250" height="12" rx="6" fill="#b9aadb"/><path d="M32 245h326" stroke="#cfc3ea" stroke-width="2"/><rect x="32" y="170" width="40" height="40" rx="10" fill="#cfc3ea"/><rect x="90" y="184" width="120" height="12" rx="6" fill="#8f7dbd"/><rect x="300" y="174" width="58" height="32" rx="16" fill="#4a3a6b"/><circle cx="342" cy="190" r="11" fill="#fff"/><path d="M32 355h326" stroke="#cfc3ea" stroke-width="2"/><rect x="32" y="280" width="40" height="40" rx="10" fill="#cfc3ea"/><rect x="90" y="294" width="150" height="12" rx="6" fill="#8f7dbd"/><rect x="300" y="284" width="58" height="32" rx="16" fill="#cfc3ea"/><circle cx="316" cy="300" r="11" fill="#fff"/><path d="M32 465h326" stroke="#cfc3ea" stroke-width="2"/><rect x="32" y="390" width="40" height="40" rx="10" fill="#cfc3ea"/><rect x="90" y="404" width="96" height="12" rx="6" fill="#8f7dbd"/><rect x="300" y="394" width="58" height="32" rx="16" fill="#4a3a6b"/><circle cx="342" cy="410" r="11" fill="#fff"/><path d="M32 575h326" stroke="#cfc3ea" stroke-width="2"/><rect x="32" y="500" width="40" height="40" rx="10" fill="#cfc3ea"/><rect x="90" y="514" width="140" height="12" rx="6" fill="#8f7dbd"/><rect x="300" y="504" width="58" height="32" rx="16" fill="#4a3a6b"/><circle cx="342" cy="520" r="11" fill="#fff"/><path d="M32 685h326" stroke="#cfc3ea" stroke-width="2"/><rect x="32" y="610" width="40" height="40" rx="10" fill="#cfc3ea"/><rect x="90" y="624" width="110" height="12" rx="6" fill="#8f7dbd"/><rect x="300" y="614" width="58" height="32" rx="16" fill="#cfc3ea"/><circle cx="316" cy="630" r="11" fill="#fff"/><path d="M32 795h326" stroke="#cfc3ea" stroke-width="2"/><rect x="32" y="720" width="40" height="40" rx="10" fill="#cfc3ea"/><rect x="90" y="734" width="130" height="12" rx="6" fill="#8f7dbd"/><rect x="300" y="724" width="58" height="32" rx="16" fill="#4a3a6b"/><circle cx="342" cy="740" r="11" fill="#fff"/></svg></div></div>
 </details>
 </main>
@@ -134,6 +144,17 @@ document.querySelector('.mail').addEventListener('click',function(){this.href='m
 const L=[...document.querySelectorAll('.appli')];
 L.forEach(d=>d.querySelector('summary').addEventListener('click',e=>{e.preventDefault();if(!d.open){L.forEach(x=>x.open=x===d);
  const y=d.getBoundingClientRect().top;if(y<0)d.scrollIntoView({block:'start'})}}));
+
+/* Bulles d'info : au survol et au clavier pour chaque lien, au toucher par le bouton « i ». Échap les ferme. */
+document.querySelectorAll('.liens').forEach(z=>{const b=z.querySelector('.bulle'),i=z.querySelector('.info'),P=[...b.children];let t;
+ const voir=(e,k)=>{clearTimeout(t);P.forEach((p,n)=>p.hidden=k!==undefined&&n!==k);b.hidden=false;
+  const x=e.offsetLeft+Math.min(e.offsetWidth/2,60);b.style.left=Math.max(0,Math.min(x-40,z.offsetWidth-b.offsetWidth))+'px';b.style.setProperty('--px',x-b.offsetLeft+'px');b.style.bottom=z.offsetHeight+10+'px';b.classList.toggle('sans',e.offsetTop>20)};
+ const cacher=()=>{clearTimeout(t);b.hidden=true;i.setAttribute('aria-expanded',false)},bientot=()=>{t=setTimeout(()=>{if(i.getAttribute('aria-expanded')!=='true')cacher()},160)};
+ z.querySelectorAll('a').forEach((a,k)=>{a.onpointerenter=e=>{if(e.pointerType==='mouse'){i.setAttribute('aria-expanded',false);voir(a,k)}};a.onpointerleave=bientot;a.onfocus=()=>{if(a.matches(':focus-visible'))voir(a,k)};a.onblur=bientot});
+ b.onpointerenter=()=>clearTimeout(t);b.onpointerleave=bientot;
+ i.onclick=()=>{if(i.getAttribute('aria-expanded')==='true')cacher();else{voir(i);i.setAttribute('aria-expanded',true)}};
+ addEventListener('keydown',e=>{if(e.key==='Escape')cacher()});addEventListener('pointerdown',e=>{if(!z.contains(e.target))cacher()});
+});
 </script>
 </body>
 </html>

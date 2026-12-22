@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e6cdd6">
+<title>Coach des fêtes, la présentation</title>
+<meta name="description" content="Coach des fêtes guide l'organisation d'un anniversaire, d'une soirée ou d'un mariage, du premier choix au bilan. Gratuit, sans compte.">
+<link rel="icon" type="image/png" href="../images/coach-des-fetes.png">
+<style>
+@font-face{font-family:Hanken;font-weight:400;font-display:swap;src:url(../polices/hanken-grotesk-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Hanken;font-weight:600;font-display:swap;src:url(../polices/hanken-grotesk-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Bodoni;font-weight:500;font-display:swap;src:url(../polices/bodoni-moda-latin-500-normal.woff2) format('woff2')}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{--e:#3a0f1e;--r:#a3134b;--x:max(20px,min(6vw,calc(50vw - 600px)));margin:0;color:var(--e);background:radial-gradient(60% 700px at 100% 0,#e2bfe0,transparent),radial-gradient(50% 700px at 0 620px,#efc4bd,transparent),#e6cdd6;font:400 18px/1.5 Hanken,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}h1,h2,h3,p,ul{margin:0}img{display:block}
+h1,h2,h3{font-family:Bodoni,serif;font-weight:500;letter-spacing:-.015em;text-wrap:balance}
+header{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px var(--x);font-size:17px}
+header a{display:inline-flex;align-items:center;gap:12px;min-height:44px}
+.marque{font-weight:600;text-decoration:none}.marque img{width:36px;height:36px;border-radius:9px}
+header a:last-child,.second{text-underline-offset:5px;text-decoration-thickness:1px}
+.hero{position:relative;padding:clamp(150px,31vh,300px) var(--x) clamp(36px,7vh,72px)}
+.ruban{position:absolute;left:0;top:-40px;width:100%;height:clamp(170px,38vh,340px);pointer-events:none}
+h1{font-size:clamp(46px,8.4vw,124px);line-height:.98;letter-spacing:-.025em}
+.bas{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 60px;margin-top:clamp(14px,2.6vh,26px)}
+.bas p{max-width:44ch;font-size:clamp(17px,1.5vw,21px);line-height:1.42;text-wrap:pretty}
+.liens{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.ouvrir{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:8px;background:var(--r);color:#fff;font-weight:600;text-decoration:none;transition:background .15s}.ouvrir:hover{background:#850c3b}
+a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+section h2{font-size:clamp(32px,4.2vw,60px);line-height:1.04}
+/* Cinq temps : la liste à gauche, l'écran correspondant à droite */
+.temps{position:relative;padding:clamp(36px,7vh,72px) var(--x);background:radial-gradient(50% 80% at 90% 0,#c4305a,transparent),#650a2e;color:#fff}
+.etapes{margin-top:clamp(18px,3.4vh,36px)}
+.etape{border-top:1px solid #ffffff4d}.etape:last-of-type{border-bottom:1px solid #ffffff4d}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+.etape summary{display:flex;align-items:center;justify-content:space-between;min-height:58px;font-size:21px;font-weight:600}
+.etape summary::after{content:"";width:9px;height:9px;margin:-5px 3px 0 0;border:solid;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .25s}
+.etape[open] summary::after{transform:translateY(5px) rotate(-135deg)}
+.etape:not([open]) summary:hover,.ml summary{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.dit{padding-bottom:22px}.dit h3{font-size:clamp(25px,2.4vw,34px);line-height:1.12}.dit p{margin-top:8px;max-width:50ch;text-wrap:pretty}
+.tel{box-sizing:content-box;aspect-ratio:600/1231;border:7px solid #17060d;border-radius:36px;overflow:hidden;background:#17060d;box-shadow:0 30px 60px -18px #000a}.tel img{width:100%;height:100%;object-fit:cover}
+.ages{padding:clamp(40px,8vh,84px) var(--x)}
+.ages ul{list-style:none;padding:0;margin-top:clamp(18px,3.4vh,34px);display:grid;grid-template-columns:repeat(6,1fr)}
+.ages li{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;min-height:210px;padding:18px 16px;color:#fff;background:radial-gradient(110% 80% at 100% 0,color-mix(in oklab,var(--c),#fff 24%),transparent 70%),var(--c)}
+.ages b{font:500 clamp(22px,1.9vw,28px)/1.08 Bodoni,serif}.ages span{font-size:15.5px;line-height:1.35}
+.clair{display:grid;grid-template-columns:repeat(3,1fr);gap:28px clamp(28px,4vw,64px);padding:0 var(--x) clamp(36px,7vh,72px)}
+.clair h3{font-size:27px;line-height:1.12;padding-top:18px;border-top:1px solid #3a0f1e59}.clair p{margin-top:8px;font-size:17px;text-wrap:pretty}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:12px 40px;padding:18px var(--x) 20px;border-top:1px solid #3a0f1e40;font-size:15px}
+.ml{flex:1 1 300px}.ml summary{min-height:44px;display:inline-flex;align-items:center}.ml p{max-width:76ch;padding-bottom:10px}
+@media (min-width:861px){
+ .temps{min-height:min(860px,100vh)}.temps>h2,.etapes{width:min(52%,620px)}
+ .etape .tel{position:absolute;right:max(7vw,calc(50vw - 480px));top:50%;translate:0 -50%;height:min(84%,700px)}
+}
+@media (max-width:1100px){.ages ul{grid-template-columns:repeat(3,1fr)}.ages li{min-height:150px}}
+@media (max-width:860px){
+ body{font-size:16.5px}header{font-size:16px}
+ .hero{padding-top:150px}.ruban{height:190px;top:-26px}
+ h1{font-size:clamp(42px,13.6vw,96px)}
+ .etape .tel{width:min(250px,64vw);margin:0 auto 26px}
+ .clair{grid-template-columns:1fr;gap:22px}
+}
+@media (max-width:520px){.ages ul{grid-template-columns:1fr 1fr}.ages li{min-height:128px;padding:14px}}
+@media (prefers-reduced-motion:no-preference){.etape[open] .tel{animation:monte .55s cubic-bezier(.2,.7,.2,1)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@keyframes monte{from{transform:translateY(28px);opacity:0}}
+</style>
+</head>
+<body>
+<header><a class="marque" href="../coach-des-fetes/"><img src="../images/coach-des-fetes.png" alt="">Coach des fêtes</a><a href="../">Toutes les applis</a></header>
+<main>
+<div class="hero">
+ <img class="ruban" src="images/ruban.svg" alt="">
+ <h1>À chacun sa fête</h1>
+ <div class="bas"><p>Un anniversaire, une soirée, un mariage : le coach ordonne les étapes, tu gardes la main. Du premier choix jusqu'au bilan.</p>
+ <div class="liens"><a class="ouvrir" href="../coach-des-fetes/">Ouvrir Coach des fêtes</a><a class="second" href="#garder">L'installer</a></div></div>
+</div>
+<section class="temps">
+ <h2>Ta fête en cinq temps</h2>
+ <div class="etapes">
+<details class="etape" name="etapes" open>
+ <summary>Organiser</summary>
+ <div class="dit"><h3>Un plan qui avance avec toi</h3><p>Le coach t'indique la prochaine étape et la manière de t'y prendre. Budget, activités et matériel ont chacun leur page ; pour un mariage, prestataires et plan de table s'y ajoutent.</p></div>
+ <div class="tel"><img src="images/plan-mariage.webp" width="600" height="1231" alt="Le plan d'un mariage, écran de l'appli"></div>
+</details>
+<details class="etape" name="etapes">
+ <summary>Inviter</summary>
+ <div class="dit"><h3>Des invités bien accueillis</h3><p>Note les réponses, les allergies et les besoins alimentaires. Le coach rédige invitations et relances ; tu les envoies toi-même, par WhatsApp, SMS ou e-mail.</p></div>
+ <div class="tel"><img src="images/invites.webp" width="600" height="1231" alt="La liste des invités, écran de l'appli"></div>
+</details>
+<details class="etape" name="etapes">
+ <summary>Régaler</summary>
+ <div class="dit"><h3>Des menus prêts à cuisiner</h3><p>Le coach compose trois propositions avec les produits du mois. Dès que tu en choisis une, la liste de courses se remplit, quantités comprises. Les allergies restent à vérifier par toi.</p></div>
+ <div class="tel"><img src="images/menus.webp" width="600" height="1231" alt="Les menus proposés, écran de l'appli"></div>
+</details>
+<details class="etape" name="etapes">
+ <summary>Fêter</summary>
+ <div class="dit"><h3>Le jour J, sous la main</h3><p>Le déroulé défile heure par heure, à suivre en direct. Un imprévu ? Une page lui est consacrée.</p></div>
+ <div class="tel"><img src="images/jour-j.webp" width="600" height="1231" alt="Le déroulé du jour J, écran de l'appli"></div>
+</details>
+<details class="etape" name="etapes">
+ <summary>Retenir</summary>
+ <div class="dit"><h3>Un bilan qui sert la prochaine fois</h3><p>Dix questions, trois minutes. Tes réponses corrigent le plan de la fête suivante : durée, quantités, activités, budget.</p></div>
+ <div class="tel"><img src="images/bilan.webp" width="600" height="1231" alt="Les réglages repris du bilan, écran de l'appli"></div>
+</details>
+ </div>
+</section>
+<section class="ages">
+ <h2>Six univers, chacun ses idées</h2>
+ <ul><li style="--c:#00594a"><b>Enfants</b><span>De 3 à 12 ans</span></li><li style="--c:#3b2a96"><b>Ados</b><span>De 13 à 17 ans</span></li><li style="--c:#80440c"><b>Jeunes adultes</b><span>De 18 à 29 ans</span></li><li style="--c:#6d0a1b"><b>Adultes</b><span>De 30 à 64 ans</span></li><li style="--c:#12437f"><b>Seniors</b><span>Dès 65 ans</span></li><li style="--c:#581572"><b>Grands évènements</b><span>Mariage, baptême, Noël…</span></li></ul>
+</section>
+<section class="clair" id="garder">
+ <div><h3>Gratuit, sans compte</h3><p>Ouvre l'appli et commence. Un exemple fictif te montre d'abord une fête déjà préparée.</p></div>
+ <div><h3>Tes fêtes restent chez toi</h3><p>Elles sont enregistrées dans ton navigateur, sur ton appareil. Garde une copie dans un fichier : effacer les données du navigateur les effacerait aussi.</p></div>
+ <div><h3>Sur ton écran d'accueil</h3><p>iPhone : Partager, puis « Sur l'écran d'accueil ». Android : menu du navigateur, puis « Installer l'application ». Fais-le avant de créer ta première fête.</p></div>
+</section>
+</main>
+<footer><details class="ml"><summary>Mentions légales</summary>
+ <p>Éditeur : Dominique Casoni, particulier, éditeur non professionnel. Contact : <a class="mail" href="#" role="button">écrire à l'éditeur</a>. Hébergement : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Mentions prévues par l'article 1-1, II, de la loi n° 2004-575 du 21 juin 2004 (LCEN).</p>
+ <p>Les écrans présentés contiennent des données fictives. Cette page ne dépose aucun cookie et ne mesure pas l'audience. GitHub enregistre l'adresse IP des visiteurs pour sa sécurité.</p></details><p>Âges, quantités et durées sont des repères proposés par le coach.</p></footer>
+<script>
+document.querySelector('.mail').addEventListener('click',function(){this.href='mai'+'lto:'+String.fromCharCode(...[121,109,53,121,109,122,71,112,116,118,107,115,112,104,116].reverse().map(c=>c-7))});
+const L=[...document.querySelectorAll('.etape')];
+L.forEach(d=>d.querySelector('summary').addEventListener('click',e=>{e.preventDefault();if(!d.open){L.forEach(x=>x.open=x===d);if(d.getBoundingClientRect().top<0)d.scrollIntoView({block:'start'})}}));
+</script>
+</body>
+</html>
