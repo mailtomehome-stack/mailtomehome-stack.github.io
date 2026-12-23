@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1f24">
+<title>Détecteur, version d'essai</title>
+<meta name="description" content="Repérer un reflet suspect avec le flash de votre téléphone Android. Version d'essai, gratuite, sans publicité.">
+<style>
+@font-face{font-family:Hanken;font-weight:400;font-display:swap;src:url(../polices/hanken-grotesk-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Hanken;font-weight:600;font-display:swap;src:url(../polices/hanken-grotesk-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Bodoni;font-weight:500;font-display:swap;src:url(../polices/bodoni-moda-latin-500-normal.woff2) format('woff2')}
+*{box-sizing:border-box}
+body{margin:0;background:#0f1f24;color:#e8f1f2;font:400 18px/1.5 Hanken,system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:40px 24px 56px}
+h1{font:500 clamp(44px,12vw,72px)/1 Bodoni,serif;margin:0 0 16px}
+h2{font-size:21px;font-weight:600;margin:40px 0 8px}
+p,ol{margin:0 0 14px}ol{padding-left:24px}li{margin-bottom:8px}
+#etat{font-weight:600;color:#ffc857}
+.bouton{display:block;padding:16px;border-radius:12px;background:#ffc857;color:#1a1a1a;font-weight:600;text-align:center;text-decoration:none}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible{outline:3px solid #e8f1f2;outline-offset:3px}
+img{display:block;width:220px;height:220px;border-radius:8px}
+.petit{font-size:15px}code{font-size:13px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<h1>Détecteur</h1>
+<p>Votre téléphone Android fait clignoter son flash et signale les reflets qui méritent un coup d'œil, dans une chambre d'hôtel ou une location.</p>
+<p id="etat" role="status">Version 0.6, pour Android 8 et au-delà.</p>
+<p><a class="bouton" id="telecharger" href="detecteur-0.6.apk" download>Télécharger la version 0.6</a></p>
+
+<h2>Installer ou mettre à jour</h2>
+<ol>
+<li>Touchez « Télécharger », puis ouvrez le fichier.</li>
+<li>Si Android le demande, autorisez votre navigateur à installer des applis.</li>
+<li>Pour une mise à jour, <b>ne désinstallez rien</b> : la nouvelle version remplace l'ancienne et conserve vos mesures.</li>
+</ol>
+
+<h2>Ce qu'elle ne promet pas</h2>
+<p>C'est une version d'essai. Elle peut manquer une caméra et s'alerter pour une vis. Elle ne garantit jamais qu'un lieu est sûr. Le flash clignote jusqu'à 3 fois par seconde : abstenez-vous si vous êtes photosensible.</p>
+
+<h2>Partager</h2>
+<img src="qr-installer.png" width="220" height="220" alt="QR code menant à cette page">
+
+<h2>Vos données</h2>
+<p>L'appli n'a pas accès à Internet et n'enregistre aucune image. Cette page ne contient aucun outil de mesure d'audience ; son hébergeur, GitHub, reçoit les données de connexion habituelles.</p>
+<p class="petit">Empreinte SHA-256 du fichier : <code>038a10b127cef9c2a1c6287059392dd8ce8ef226be5d4033bdd89d9de7c0ffec</code></p>
+<p class="petit">© 2026 Dominique Casoni. <a href="../presentation-notenca/#apropos">Mentions légales et contact</a></p>
+</main>
+<script>
+/* L'appli ouvre cette page avec ?v=numéro ; la comparaison se fait ici, dans le navigateur. */
+const DERNIERE=6, installee=Number(new URLSearchParams(location.search).get('v'));
+if(installee>=DERNIERE){
+  document.getElementById('etat').textContent='Vous avez déjà la dernière version. Rien à faire.';
+  document.getElementById('telecharger').textContent='Télécharger à nouveau la version 0.6';
+}else if(installee>0){
+  document.getElementById('etat').textContent='Une version plus récente vous attend : la 0.6.';
+}
+</script>
+</body>
+</html>
