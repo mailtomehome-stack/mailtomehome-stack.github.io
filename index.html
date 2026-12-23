@@ -9,9 +9,9 @@ if(/^#(accueil|usages|fonctionnement|donnees|installer|apropos)(\/|$)/.test(loca
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#dce2f6">
 <title>Utiles et gratuites, quatre applis pour le quotidien</title>
-<meta name="description" content="Quatre applis au service du quotidien : ressentis, fêtes, foyer, réglages du téléphone. Sans compte, vos données restent chez vous.">
+<meta name="description" content="Quatre applis pour lâcher du lest : ressentis, fêtes, foyer, réglages du téléphone. Sans compte, vos données restent chez vous.">
 <meta property="og:title" content="Utiles et gratuites, quatre applis pour le quotidien">
-<meta property="og:description" content="Quatre applis au service du quotidien : ressentis, fêtes, foyer, réglages du téléphone. Sans compte, vos données restent chez vous.">
+<meta property="og:description" content="Quatre applis pour lâcher du lest : ressentis, fêtes, foyer, réglages du téléphone. Sans compte, vos données restent chez vous.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mailtomehome-stack.github.io/">
 <link rel="icon" href="images/icone-48.png?v=3" sizes="48x48" type="image/png">
@@ -82,9 +82,9 @@ body:not(:has(.appli[open])) :is(.retour,.applis){display:none}
 body:not(:has(.appli[open])) .page{width:auto;padding:0}
 body:not(:has(.appli[open])) header{flex:1;display:grid;align-content:center;padding:clamp(18px,4vh,44px) clamp(28px,4vw,72px)}
 body:not(:has(.appli[open])) h1 span{display:inline}
-body:not(:has(.appli[open])) h1{font-size:clamp(52px,min(8.6vw,19vh),150px)}
+body:not(:has(.appli[open])) h1{font-size:clamp(46px,min(7.5vw,16.5vh),130px)}
 body:not(:has(.appli[open])) .pitch{margin:clamp(16px,2.6vw,30px) 0 0;max-width:46ch}
-body:not(:has(.appli[open])) .trefle{display:block;position:absolute;right:clamp(28px,5vw,90px);top:25vh;translate:0 -50%;height:min(36vh,20vw);rotate:12deg}
+body:not(:has(.appli[open])) .trefle{display:block;position:absolute;right:clamp(28px,5vw,90px);top:23vh;translate:0 -50%;height:min(33vh,19vw);rotate:12deg}
 body:not(:has(.appli[open])) .carres{display:grid;grid-template-columns:repeat(4,1fr);height:max(50dvh,300px)}
 body:not(:has(.appli[open])) .ml-zone{margin:0;padding:2px clamp(28px,4vw,72px)}
 .carre{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:clamp(16px,1.8vw,30px);background:var(--s);color:#fff;text-decoration:none}
@@ -107,7 +107,7 @@ body:not(:has(.appli[open])) .ml-zone{margin:0;padding:2px clamp(28px,4vw,72px)}
  body{font-size:16px}
  .retour{margin:-14px 0 2px}
  body:not(:has(.appli[open])) header{padding:20px}
- body:not(:has(.appli[open])) h1{font-size:clamp(54px,18.5vw,120px);line-height:.95}body:not(:has(.appli[open])) h1 span{display:block}
+ body:not(:has(.appli[open])) h1{font-size:clamp(47px,16vw,104px);line-height:.95}body:not(:has(.appli[open])) h1 span{display:block}
  body:not(:has(.appli[open])) .trefle{right:22px;top:20px;translate:none;height:min(23vw,170px)}
  body:not(:has(.appli[open])) .carres{grid-template-columns:1fr 1fr;grid-auto-rows:1fr;height:max(54dvh,340px)}
  body:not(:has(.appli[open])) .ml-zone{padding-inline:20px}
@@ -135,7 +135,7 @@ body:not(:has(.appli[open])) .ml-zone{margin:0;padding:2px clamp(28px,4vw,72px)}
 }
 @media (max-width:370px){
  body:not(:has(.appli[open])) header{padding:14px 20px}
- body:not(:has(.appli[open])) h1{font-size:17.4vw}body:not(:has(.appli[open])) .pitch{font-size:15.5px;line-height:1.35}
+ body:not(:has(.appli[open])) h1{font-size:15.2vw}body:not(:has(.appli[open])) .pitch{font-size:15.5px;line-height:1.35}
  body:not(:has(.appli[open])) .trefle{top:8px;height:19vw}
  body:not(:has(.appli[open])) .carres{height:max(50dvh,316px)}
 }
@@ -156,7 +156,7 @@ body:not(:has(.appli[open])) .ml-zone{margin:0;padding:2px clamp(28px,4vw,72px)}
  <a class="retour" href="./">Accueil</a>
  <img class="trefle" src="images/icone.svg?v=3" alt="">
  <h1><span>Utiles </span><span>et gratuites</span></h1>
- <p class="pitch">Quatre applis au service du quotidien : ressentis, fêtes, foyer, réglages du téléphone. <b>Sans compte, vos données restent chez vous.</b></p>
+ <p class="pitch">Quatre applis pour lâcher du lest : ressentis, fêtes, foyer, réglages du téléphone. <b>Sans compte, vos données restent chez vous.</b></p>
 </header>
 <!-- Une appli = un carré, un bloc <details class="appli"> et ses teintes dans le style.
      Aucune appli ouverte : accueil. Une appli ouverte (#notenca, #coach…) : sa vue. -->
