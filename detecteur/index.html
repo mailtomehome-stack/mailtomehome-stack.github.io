@@ -43,8 +43,8 @@ a:focus-visible{outline:3px solid #fff8e6;outline-offset:3px}
 <p class="marque"><img src="logo.svg" width="64" height="64" alt="">Détecteur</p>
 <h1>Repérer les objets suspects</h1>
 <p>Votre téléphone Android vous guide dans une chambre d'hôtel ou une location, objet par objet, et signale ceux qui méritent un coup d'œil.</p>
-<p id="etat" role="status">Version 0.9, pour Android 8 et au-delà.</p>
-<p><a class="bouton" id="telecharger" href="detecteur-0.9.apk" download>Télécharger la version 0.9</a></p>
+<p id="etat" role="status">Version 0.9.1, pour Android 8 et au-delà.</p>
+<p><a class="bouton" id="telecharger" href="detecteur-0.9.1.apk" download>Télécharger la version 0.9.1</a></p>
 
 <h2>Deux recherches, pas à pas</h2>
 <p><b>Par la lumière.</b> Le flash clignote et l'appli guette l'éclat que renvoie l'objectif d'une caméra, à un mètre environ.</p>
@@ -66,17 +66,17 @@ a:focus-visible{outline:3px solid #fff8e6;outline-offset:3px}
 
 <h2>Vos données</h2>
 <p>L'appli n'a pas accès à Internet et n'enregistre aucune image. Cette page ne contient aucun outil de mesure d'audience ; son hébergeur, GitHub, reçoit les données de connexion habituelles.</p>
-<p class="petit">Empreinte SHA-256 du fichier : <code>12f8e30f26d788fa2b62c3aa568eec5c292eb5fd40f842eaf5cdd818d60b0a64</code></p>
+<p class="petit">Empreinte SHA-256 du fichier : <code>8fc3c4ca5df97850158fcc2c0dfe431d7dc3c30221d51f4bde6b67f0ebdca571</code></p>
 <p class="petit">© 2026 Dominique Casoni. <a href="../presentation-notenca/#apropos">Mentions légales et contact</a></p>
 </main>
 <script>
 /* L'appli ouvre cette page avec ?v=numéro ; la comparaison se fait ici, dans le navigateur. */
-const DERNIERE=9, installee=Number(new URLSearchParams(location.search).get('v'));
+const DERNIERE=10, installee=Number(new URLSearchParams(location.search).get('v'));
 if(installee>=DERNIERE){
   document.getElementById('etat').textContent='Vous avez déjà la dernière version. Rien à faire.';
-  document.getElementById('telecharger').textContent='Télécharger à nouveau la version 0.9';
+  document.getElementById('telecharger').textContent='Télécharger à nouveau la version 0.9.1';
 }else if(installee>0){
-  document.getElementById('etat').textContent='Une version plus récente vous attend : la 0.9.';
+  document.getElementById('etat').textContent='Une version plus récente vous attend : la 0.9.1.';
 }
 </script>
 </body>
