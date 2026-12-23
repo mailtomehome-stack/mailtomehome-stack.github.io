@@ -6,15 +6,15 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1c1025">
 <title>Détecteur, version d'essai</title>
-<meta name="description" content="Repérer un reflet suspect avec le flash de votre téléphone Android. Version d'essai, gratuite, sans publicité.">
+<meta name="description" content="Inspecter une chambre, objet par objet, par la lumière et par le magnétisme, avec un téléphone Android. Version d'essai, gratuite, sans publicité.">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icone-180.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Détecteur">
-<meta property="og:description" content="Repérer un reflet suspect avec le flash de votre téléphone Android. Version d'essai gratuite.">
+<meta property="og:description" content="Inspecter une chambre, objet par objet, par la lumière et par le magnétisme, avec un téléphone Android. Version d'essai gratuite.">
 <meta property="og:url" content="https://mailtomehome-stack.github.io/detecteur/">
-<meta property="og:image" content="https://mailtomehome-stack.github.io/detecteur/partage.png">
+<meta property="og:image" content="https://mailtomehome-stack.github.io/detecteur/partage.png?2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -41,10 +41,15 @@ a:focus-visible{outline:3px solid #fff8e6;outline-offset:3px}
 <body>
 <main>
 <p class="marque"><img src="logo.svg" width="64" height="64" alt="">Détecteur</p>
-<h1>Repérer une caméra cachée</h1>
-<p>Votre téléphone Android fait clignoter son flash et signale les reflets qui méritent un coup d'œil, dans une chambre d'hôtel ou une location.</p>
-<p id="etat" role="status">Version 0.8, pour Android 8 et au-delà.</p>
-<p><a class="bouton" id="telecharger" href="detecteur-0.8.apk" download>Télécharger la version 0.8</a></p>
+<h1>Repérer les objets suspects</h1>
+<p>Votre téléphone Android vous guide dans une chambre d'hôtel ou une location, objet par objet, et signale ceux qui méritent un coup d'œil.</p>
+<p id="etat" role="status">Version 0.9, pour Android 8 et au-delà.</p>
+<p><a class="bouton" id="telecharger" href="detecteur-0.9.apk" download>Télécharger la version 0.9</a></p>
+
+<h2>Deux recherches, pas à pas</h2>
+<p><b>Par la lumière.</b> Le flash clignote et l'appli guette l'éclat que renvoie l'objectif d'une caméra, à un mètre environ.</p>
+<p><b>Par le magnétisme.</b> Vous passez le téléphone au plus près de l'objet. L'appli signale un aimant, de l'acier ou un courant tout proche, donc parfois un appareil dissimulé, sans pouvoir dire de quoi il s'agit. Il faut un téléphone muni d'un magnétomètre ; sinon, l'appli le dit et s'en tient à la lumière.</p>
+<p>Un bilan récapitule ensuite les endroits examinés, les objets à éclaircir et les bons gestes en cas de doute.</p>
 
 <h2>Installer ou mettre à jour</h2>
 <ol>
@@ -54,24 +59,24 @@ a:focus-visible{outline:3px solid #fff8e6;outline-offset:3px}
 </ol>
 
 <h2>Ce qu'elle ne promet pas</h2>
-<p>C'est une version d'essai. Elle peut manquer une caméra et s'alerter pour une vis. Elle ne garantit jamais qu'un lieu est sûr. Le flash clignote jusqu'à 3 fois par seconde : abstenez-vous si vous êtes photosensible.</p>
+<p>C'est une version d'essai. Elle peut manquer une caméra ou un micro, et s'alerter pour une vis ou un haut-parleur. Elle n'identifie pas un micro. Elle ne garantit jamais qu'un lieu est sûr. Le flash clignote jusqu'à 3 fois par seconde : abstenez-vous si vous êtes photosensible.</p>
 
 <h2>Partager</h2>
 <img class="qr" src="qr-installer.png" width="220" height="220" alt="QR code menant à cette page">
 
 <h2>Vos données</h2>
 <p>L'appli n'a pas accès à Internet et n'enregistre aucune image. Cette page ne contient aucun outil de mesure d'audience ; son hébergeur, GitHub, reçoit les données de connexion habituelles.</p>
-<p class="petit">Empreinte SHA-256 du fichier : <code>4c2774bfc3b30438ceb257673d92b06d4f15f04d05afbf5aa99aad02a0e69d0f</code></p>
+<p class="petit">Empreinte SHA-256 du fichier : <code>12f8e30f26d788fa2b62c3aa568eec5c292eb5fd40f842eaf5cdd818d60b0a64</code></p>
 <p class="petit">© 2026 Dominique Casoni. <a href="../presentation-notenca/#apropos">Mentions légales et contact</a></p>
 </main>
 <script>
 /* L'appli ouvre cette page avec ?v=numéro ; la comparaison se fait ici, dans le navigateur. */
-const DERNIERE=8, installee=Number(new URLSearchParams(location.search).get('v'));
+const DERNIERE=9, installee=Number(new URLSearchParams(location.search).get('v'));
 if(installee>=DERNIERE){
   document.getElementById('etat').textContent='Vous avez déjà la dernière version. Rien à faire.';
-  document.getElementById('telecharger').textContent='Télécharger à nouveau la version 0.8';
+  document.getElementById('telecharger').textContent='Télécharger à nouveau la version 0.9';
 }else if(installee>0){
-  document.getElementById('etat').textContent='Une version plus récente vous attend : la 0.8.';
+  document.getElementById('etat').textContent='Une version plus récente vous attend : la 0.9.';
 }
 </script>
 </body>
