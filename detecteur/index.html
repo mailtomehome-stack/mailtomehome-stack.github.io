@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1c1025">
-<title>Détecteur, version bêta</title>
+<title>Dans le doute, version bêta</title>
 <meta name="description" content="Inspecter une chambre, objet par objet, du regard puis au flash, avec un téléphone Android. Version bêta, gratuite, sans publicité.">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icone-180.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Détecteur">
+<meta property="og:title" content="Dans le doute">
 <meta property="og:description" content="Inspecter une chambre, objet par objet, du regard puis au flash, avec un téléphone Android. Version bêta gratuite.">
 <meta property="og:url" content="https://mailtomehome-stack.github.io/detecteur/">
-<meta property="og:image" content="https://mailtomehome-stack.github.io/detecteur/partage.png?4">
+<meta property="og:image" content="https://mailtomehome-stack.github.io/detecteur/partage.png?5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -41,14 +41,14 @@ a:focus-visible{outline:3px solid #fff8e6;outline-offset:3px}
 </head>
 <body>
 <main>
-<p class="marque"><img src="logo.svg" width="64" height="64" alt="">Détecteur <span class="beta">Version bêta</span></p>
-<h1>Repérer les objets suspects</h1>
-<p>Votre téléphone Android vous guide dans une chambre d'hôtel ou une location, objet par objet, et signale ceux qui méritent un coup d'œil.</p>
+<p class="marque"><img src="logo.svg" width="64" height="64" alt="">Dans le doute <span class="beta">Version bêta</span></p>
+<h1>Inspecter une chambre, pas à pas</h1>
+<p>Votre téléphone Android vous guide dans une chambre d'hôtel ou une location, objet par objet, et vous aide à examiner ceux qui vous intriguent.</p>
 <p>Elle est en cours d'essai : son efficacité n'est pas encore mesurée. Vos retours aideront à l'améliorer.</p>
-<p id="etat" role="status">Version bêta 0.11, pour Android 8 et au-delà.</p>
-<p><a class="bouton" id="telecharger" href="detecteur-0.11.apk" download>Télécharger la version 0.11</a></p>
+<p id="etat" role="status">Version bêta 0.12, pour Android 8 et au-delà.</p>
+<p><a class="bouton" id="telecharger" href="dans-le-doute-0.12.apk" download>Télécharger la version 0.12</a></p>
 
-<h2>Si elle vous voit, vous pouvez la voir</h2>
+<h2>Si elle vous voit, vous avez une chance de la voir</h2>
 <p>Pour filmer, une caméra a besoin d'une ouverture tournée vers vous. L'appli s'appuie sur cette faiblesse et guide chaque geste.</p>
 <ol>
 <li><b>Se placer</b> là où l'on pourrait vous filmer : au lit, à la douche, là où vous vous changez.</li>
@@ -62,7 +62,7 @@ a:focus-visible{outline:3px solid #fff8e6;outline-offset:3px}
 <ol>
 <li>Touchez « Télécharger », puis ouvrez le fichier.</li>
 <li>Si Android le demande, autorisez votre navigateur à installer des applis.</li>
-<li>Pour une mise à jour, <b>ne désinstallez rien</b> : la nouvelle version remplace l'ancienne et conserve vos mesures.</li>
+<li>Pour une mise à jour, <b>ne désinstallez rien</b> : la nouvelle version remplace l'ancienne et conserve vos mesures. Jusqu'à la version 0.11, l'appli s'appelait « Détecteur ».</li>
 </ol>
 
 <h2>Ce qu'elle ne promet pas</h2>
@@ -81,17 +81,17 @@ a:focus-visible{outline:3px solid #fff8e6;outline-offset:3px}
 
 <h2>Vos données</h2>
 <p>L'appli n'a pas accès à Internet et n'enregistre aucune image. Cette page ne contient aucun outil de mesure d'audience ; son hébergeur, GitHub, reçoit les données de connexion habituelles.</p>
-<p class="petit">Empreinte SHA-256 du fichier : <code>a5bd222b9e1949c2ab3ac101c7dec4a744f40463c4cf45df8286ad94407693fa</code></p>
+<p class="petit">Empreinte SHA-256 du fichier : <code>fad88ef0a4bb6c0a36932021f75544df97cddcd3db032306e54f591821b0cf81</code></p>
 <p class="petit">© 2026 Dominique Casoni. <a href="a-propos/">À propos</a> · <a href="a-propos/#mentions">Mentions légales et contact</a></p>
 </main>
 <script>
 /* L'appli ouvre cette page avec ?v=numéro ; la comparaison se fait ici, dans le navigateur. */
-const DERNIERE=12, installee=Number(new URLSearchParams(location.search).get('v'));
+const DERNIERE=13, installee=Number(new URLSearchParams(location.search).get('v'));
 if(installee>=DERNIERE){
   document.getElementById('etat').textContent='Vous avez déjà la dernière version. Rien à faire.';
-  document.getElementById('telecharger').textContent='Télécharger à nouveau la version 0.11';
+  document.getElementById('telecharger').textContent='Télécharger à nouveau la version 0.12';
 }else if(installee>0){
-  document.getElementById('etat').textContent='Une version plus récente vous attend : la 0.11.';
+  document.getElementById('etat').textContent='Une version plus récente vous attend : la 0.12.';
 }
 </script>
 </body>
