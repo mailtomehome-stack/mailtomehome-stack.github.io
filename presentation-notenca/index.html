@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b2556">
-<meta name="description" content="Notenca, carnet personnel et gratuit : notez vos ressentis et leur intensité au fil des jours, puis retrouvez-les réunis en un relevé clair. Sans compte, sans serveur, sans diagnostic.">
+<meta name="description" content="Notenca, carnet personnel et gratuit : notez vos ressentis et leur intensité au fil des jours, puis retrouvez-les réunis en un relevé clair. Sans compte, sans serveur, sans diagnostic.">
 <title>Notenca, le carnet de vos ressentis</title>
 <link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'><rect width='512' height='512' rx='115' fill='%231b2556'/><rect x='144' y='128' width='64' height='256' fill='%23fff'/><rect x='304' y='128' width='64' height='256' fill='%23fff'/><path d='M144 128h64l160 256h-64z' fill='%2376b82a'/></svg>">
 <style>
@@ -131,6 +131,72 @@ footer p{margin:0}
 ul.chk li::before{border-color:#76b82a}
 @media (min-width:861px){.up{background:#2c3a7c;border-color:#98a4e0;color:#ffffff} .ub[aria-current]{background:#36468f;border-color:#b4e67c} .ub[aria-current] small{color:#ffffff}}
 @media (max-width:860px){.up dl{background:#2c3a7c;border-color:#98a4e0;color:#ffffff} .ub[aria-current]{background:#2c3a7c;border-color:#98a4e0}}
+
+/* aération : le contenu s'étale sur la largeur et la hauteur disponibles */
+@media (min-width:861px){
+ body{font-size:clamp(16px,min(1.15vw,2vh),21px)}
+ .wrap{max-width:1720px;padding-inline:clamp(40px,6vw,120px)}
+ main{padding-block:clamp(20px,5vh,64px)}
+ main>.wrap{align-self:stretch;display:flex}
+ section{display:flex;flex-direction:column;justify-content:center}
+ h1{font-size:clamp(36px,min(4.3vw,7.6vh),80px);margin-bottom:.45em}
+ h2{font-size:clamp(28px,min(3vw,5vh),52px);margin-bottom:.3em}
+ .lede{font-size:1.2em;line-height:1.6;max-width:46ch}
+ .sub{font-size:1.1em}
+ .hero{gap:clamp(40px,7vw,130px)}
+ .btns{gap:16px;margin:clamp(20px,4vh,44px) 0 clamp(18px,3.4vh,36px)} .btn{min-height:54px;padding:12px 28px}
+ .tags{gap:12px} .tags li{font-size:.9em;padding:6px 16px}
+ .uses a{min-height:clamp(56px,9vh,92px);padding-inline:clamp(18px,1.8vw,32px);gap:18px} .uses .ut b{font-size:1.2em} .uses .ut span{font-size:.9em}
+ .grid4,.two,.us{margin-top:clamp(20px,4.4vh,52px)}
+ .grid4,.two{gap:clamp(18px,2vw,36px)}
+ .card{padding:clamp(20px,2vw,38px);border-radius:20px}
+ .card h3{font-size:1.3em;margin-bottom:.5em} .card .n{font-size:1em;display:block;margin-bottom:.8em} .card .lead{margin-bottom:.7em}
+ .grid4 .card{min-height:clamp(250px,42vh,470px)} .two .card{min-height:clamp(210px,34vh,380px)}
+ ul.chk li{padding-block:.8em .8em} ul.chk li::before{top:1.15em} ol li{margin-bottom:.8em}
+ .note{font-size:.95em;margin-top:clamp(16px,3.2vh,34px)} .sm{font-size:.86em} #apropos .card p{margin-bottom:.9em}
+ .us{column-gap:clamp(24px,3vw,56px);row-gap:clamp(8px,1.7vh,18px)} .ub{min-height:clamp(60px,9.6vh,100px);padding-inline:clamp(16px,1.5vw,28px);gap:18px} .ub small{font-size:.88em}
+ .up{padding:clamp(20px,2.6vw,48px);border-radius:20px} .up h3{font-size:1.5em;margin-bottom:.8em} .up dd{line-height:1.6;max-width:62ch;margin-bottom:1.1em}
+ .up dt{font-size:.88em} footer .wrap{padding-block:4px} footer p{font-size:clamp(13px,.8em,17px)}
+}
+@media (min-width:861px) and (max-height:740px){h1{font-size:min(3.9vw,48px)} .hero{gap:44px} .lede{font-size:1.1em;line-height:1.45;max-width:52ch} .btns{margin:18px 0;gap:12px} .btn{min-height:50px;padding-inline:20px} .up dd{line-height:1.45;margin-bottom:.7em}}
+@media (min-width:600px) and (max-width:860px) and (min-height:900px){
+ body{font-size:19px} .wrap{padding-inline:7vw}
+ main{align-items:center;padding-block:40px}
+ h1,#accueil h1{font-size:50px;margin-bottom:22px} h2{font-size:38px;margin-bottom:12px} .sub{font-size:20px} .lede,#accueil .lede{font-size:21px;line-height:1.55}
+ .hero,#accueil .hero{gap:48px} #accueil .btns{gap:14px;margin:30px 0} #accueil .btn{font-size:18px;min-height:56px;padding-inline:26px} .tags{gap:12px} .tags li{font-size:16px;padding:7px 16px}
+ .uses a{min-height:74px;padding-inline:24px;gap:18px}
+ .grid4,.two,.us{gap:22px;margin-top:34px} .us{row-gap:16px} .ub{min-height:86px;padding-inline:24px} .ub small{font-size:16px}
+ .card{padding:28px;border-radius:20px} .grid4 .card{min-height:290px} .card h3{font-size:23px;margin-bottom:10px} .card .lead{margin-bottom:12px} .card p:last-child{font-size:18px;line-height:1.55}
+ ul.chk li,ol li{font-size:19px;line-height:1.5} ul.chk li{padding-block:13px} ul.chk li::before{top:20px} ul.chk li:first-child::before{top:7px} ol li{margin-bottom:14px}
+ .note{font-size:17px;margin-top:28px} #apropos .card p{font-size:19px;line-height:1.55;margin-bottom:14px} #apropos .card p.sm{font-size:16px}
+ .up h3{font-size:34px;margin:14px 0 24px} .up dl{padding:30px} .up dd{line-height:1.6;margin-bottom:22px} .nx{margin-top:22px;min-height:84px;padding-inline:26px;font-size:16px} .nx b{font-size:20px}
+}
+@media (max-width:599px) and (min-height:800px){
+ main{padding-block:22px} .wrap{padding-inline:max(5.6vw,18px)}
+ .sub{line-height:1.5} .us{row-gap:11px;margin-top:20px} .ub{min-height:70px}
+ .grid4{gap:13px;margin-top:20px} .grid4 .card{padding:16px 14px}
+ .two{gap:14px;margin-top:20px} .two .card{padding:17px 16px} #apropos .two{margin-top:14px} .card h3{margin-bottom:8px}
+ #installer ol li{margin-bottom:10px} .note{margin-top:16px}
+ .up dl{padding:18px} .up dd{line-height:1.55} .nx{margin-top:16px;min-height:64px}
+}
+@media (max-width:599px) and (max-height:700px){
+ #fonctionnement .sub,#donnees .sub,#apropos h2{display:none} main{padding-block:8px}
+ #fonctionnement .card p:last-child,#donnees li,#donnees .note{font-size:13px;line-height:1.35} #apropos .card p{font-size:13.5px;line-height:1.35} #apropos .card p.sm{font-size:12px}
+}
+@media (max-width:599px) and (min-height:800px) and (max-height:899px){
+ main{padding-block:14px} .grid4{gap:10px;margin-top:14px} .grid4 .card{padding:13px} .two{gap:11px;margin-top:14px} .two .card{padding:14px 15px}
+ #donnees ul.chk li{padding-block:5px;font-size:14.5px} #donnees .note{margin-top:11px}
+}
+@media (max-width:599px) and (max-height:799px){
+ .up h3{font-size:20px;margin:0 0 8px} .up dl{padding:11px 14px} .up dd{font-size:14.5px;line-height:1.38;margin-bottom:7px} .nx{margin-top:9px;min-height:50px;padding-block:5px}
+ #donnees .sub{font-size:13.5px} #donnees li,#donnees .note{font-size:13.5px;line-height:1.35} #donnees .card{padding-block:9px}
+}
+@media (max-width:599px) and (max-height:700px){.up dd{font-size:14px;line-height:1.34;margin-bottom:5px} .bk{min-height:40px} #donnees li,#donnees .note{font-size:13px;line-height:1.3} #donnees .card{padding-block:7px} #donnees ul.chk li{padding-block:4px}}
+@media (min-width:600px) and (max-width:860px) and (min-height:900px){.hero,#accueil .hero{gap:32px} #accueil .btns{margin:24px 0} .uses a{min-height:68px}}
+@media (min-width:600px) and (max-width:860px) and (min-height:900px) and (max-height:1100px){
+ body{font-size:17px} main{padding-block:20px} h1,#accueil h1{font-size:42px;margin-bottom:14px} .lede,#accueil .lede{font-size:18px} .uses a{min-height:58px}
+ .card{padding:20px} .grid4 .card{min-height:240px} .grid4,.two,.us{margin-top:22px;gap:16px} ul.chk li,ol li,#apropos .card p{font-size:17px} .up dl{padding:22px}
+}
 </style>
 </head>
 <body>
@@ -141,7 +207,7 @@ ul.chk li::before{border-color:#76b82a}
  <div class="hero">
   <div>
    <h1>Noter sans effort. Se souvenir sans peine. <em>S'y retrouver simplement.</em></h1>
-   <p class="lede">D'un jour à l'autre, les détails s'estompent. Notenca recueille vos ressentis et leur intensité, en deux touches, puis les réunit en un relevé clair. Vous le gardez pour vous ou le montrez à qui vous voulez.</p>
+   <p class="lede">« C'était quand, déjà ? » La mémoire a ses caprices. Notenca retient pour vous vos ressentis et leur intensité, en deux touches, puis vous les rend en un relevé clair. À garder pour vous, ou à montrer à qui vous voulez.</p>
    <div class="btns"><a class="btn pri" href="https://mailtomehome-stack.github.io/notenca/">Ouvrir Notenca</a><a class="btn sec" href="https://mailtomehome-stack.github.io/notenca/?installer">Télécharger et installer</a></div>
    <ul class="tags"><li>Gratuit, sans publicité</li><li>Sans compte ni serveur</li><li>Aucun diagnostic</li></ul>
   </div>
@@ -152,51 +218,51 @@ ul.chk li::before{border-color:#76b82a}
 
 <section id="usages" data-view hidden>
  <h2>À quoi sert Notenca</h2>
- <p class="sub">Des ressentis notés le jour même, plutôt que des souvenirs approximatifs.</p>
+ <p class="sub">Un ressenti noté sur le moment vaut mieux qu'un souvenir un peu flou.</p>
  <div class="us">
   <a class="ub" id="u-ressentis" href="#usages/ressentis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span><b>Garder la trace de vos ressentis</b><small>Au jour le jour, en deux touches</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
-  <div class="up" id="p-ressentis" role="region" aria-labelledby="t-ressentis" hidden><a class="bk" href="#usages"><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Tous les usages</a><h3 id="t-ressentis">Garder la trace de vos ressentis</h3><dl><dt>Vous notez</dt><dd>Ce que vous ressentez et son intensité, de 1 à 5, avec une remarque si vous le souhaitez.</dd><dt>Vous obtenez</dt><dd>Une page datée : les jours concernés, l'intensité la plus forte de chacun et ce que vous voulez retenir.</dd><dt>À savoir</dt><dd>Le carnet couvre 30 jours par défaut, une durée que vous pouvez changer. Il se met ensuite en pause.</dd></dl><a class="nx" href="#usages/gene"><span>Usage suivant<b>Décrire une gêne qui va et vient</b></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
-  <a class="ub" id="u-gene" href="#usages/gene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span><b>Décrire une gêne qui va et vient</b><small>La noter sur le moment</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
-  <div class="up" id="p-gene" role="region" aria-labelledby="t-gene" hidden><a class="bk" href="#usages"><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Tous les usages</a><h3 id="t-gene">Décrire une gêne qui va et vient</h3><dl><dt>Vous notez</dt><dd>La gêne au moment où elle survient, avec son intensité de 1 à 5.</dd><dt>Vous obtenez</dt><dd>Le nombre de jours touchés et leur répartition, même une fois la gêne dissipée.</dd><dt>À savoir</dt><dd>Une gêne forte, inhabituelle ou inquiétante n'attend pas le relevé : appelez un médecin.</dd></dl><a class="nx" href="#usages/traitement"><span>Usage suivant<b>Faire le point pendant un traitement</b></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+  <div class="up" id="p-ressentis" role="region" aria-labelledby="t-ressentis" hidden><a class="bk" href="#usages"><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Tous les usages</a><h3 id="t-ressentis">Garder la trace de vos ressentis</h3><dl><dt>Vous notez</dt><dd>Ce que vous ressentez, et à quel point, de 1 à 5. Un mot à ajouter ? Une remarque suffit.</dd><dt>Vous obtenez</dt><dd>Un relevé daté, un ressenti à la fois : les jours concernés, l'intensité la plus forte de chacun et vos lignes « À retenir ».</dd><dt>À savoir</dt><dd>15, 30, 60 ou 90 jours, ou la date de votre choix : c'est vous qui décidez. Ensuite, le carnet se met en pause. Vos remarques y restent, hors du relevé.</dd></dl><a class="nx" href="#usages/gene"><span>Usage suivant<b>Décrire une gêne qui va et vient</b></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+  <a class="ub" id="u-gene" href="#usages/gene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span><b>Décrire une gêne qui va et vient</b><small>La saisir quand elle passe</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  <div class="up" id="p-gene" role="region" aria-labelledby="t-gene" hidden><a class="bk" href="#usages"><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Tous les usages</a><h3 id="t-gene">Décrire une gêne qui va et vient</h3><dl><dt>Vous notez</dt><dd>La gêne quand elle se manifeste, avec son intensité, de 1 à 5. Deux touches, et vous reprenez le fil de votre journée.</dd><dt>Vous obtenez</dt><dd>Le nombre de jours touchés et leur répartition, même quand la gêne, elle, a filé.</dd><dt>À savoir</dt><dd>Une gêne forte, inhabituelle ou inquiétante ? N'attendez pas le relevé : appelez un médecin.</dd></dl><a class="nx" href="#usages/traitement"><span>Usage suivant<b>Faire le point pendant un traitement</b></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
   <a class="ub" id="u-traitement" href="#usages/traitement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v4H8zM6 7h12v14H6zM12 11v6M9 14h6"/></svg><span><b>Faire le point pendant un traitement</b><small>Suivre vos ressentis au fil des jours</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
-  <div class="up" id="p-traitement" role="region" aria-labelledby="t-traitement" hidden><a class="bk" href="#usages"><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Tous les usages</a><h3 id="t-traitement">Faire le point pendant un traitement</h3><dl><dt>Vous notez</dt><dd>Vos ressentis, jour après jour, avant et après un changement.</dd><dt>Vous obtenez</dt><dd>Leur relevé, jour par jour.</dd><dt>À savoir</dt><dd>Notenca ne rappelle aucune prise et ne juge pas l'effet d'un traitement. Un traitement se modifie avec un médecin, jamais d'après le carnet.</dd></dl><a class="nx" href="#usages/journees"><span>Usage suivant<b>Garder le contexte de vos journées</b></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+  <div class="up" id="p-traitement" role="region" aria-labelledby="t-traitement" hidden><a class="bk" href="#usages"><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Tous les usages</a><h3 id="t-traitement">Faire le point pendant un traitement</h3><dl><dt>Vous notez</dt><dd>Ce que vous ressentez, jour après jour, avant et après un changement de traitement.</dd><dt>Vous obtenez</dt><dd>Un relevé pour chaque ressenti, où chaque jour noté retrouve sa place et son intensité.</dd><dt>À savoir</dt><dd>Notenca ne rappelle aucune prise et ne juge pas l'effet d'un traitement. Avant d'y changer quoi que ce soit, parlez-en à un médecin.</dd></dl><a class="nx" href="#usages/journees"><span>Usage suivant<b>Garder le contexte de vos journées</b></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
   <a class="ub" id="u-journees" href="#usages/journees"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/></svg><span><b>Garder le contexte de vos journées</b><small>Nuit, repas, alcool, médicament</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
-  <div class="up" id="p-journees" role="region" aria-labelledby="t-journees" hidden><a class="bk" href="#usages"><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Tous les usages</a><h3 id="t-journees">Garder le contexte de vos journées</h3><dl><dt>Vous notez</dt><dd>Si vous l'acceptez, la durée de la nuit, un repas sauté, l'alcool, un médicament contre la douleur.</dd><dt>Vous obtenez</dt><dd>Un simple décompte des jours où ces faits et vos ressentis coïncident, à partir de 5 jours.</dd><dt>À savoir</dt><dd>Une coïncidence n'établit aucun lien de cause.</dd></dl><a class="nx" href="#usages/releve"><span>Usage suivant<b>Réunir vos notes en un relevé</b></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+  <div class="up" id="p-journees" role="region" aria-labelledby="t-journees" hidden><a class="bk" href="#usages"><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Tous les usages</a><h3 id="t-journees">Garder le contexte de vos journées</h3><dl><dt>Vous notez</dt><dd>Dans « Ma journée », si vous l'activez : la durée de la nuit, un repas sauté, l'alcool, un médicament contre la douleur.</dd><dt>Vous obtenez</dt><dd>Un simple décompte des jours où un ressenti croise une nuit courte, un repas sauté ou l'alcool de la veille, à partir de 5 jours. Le médicament est compté à part.</dd><dt>À savoir</dt><dd>Le hasard a aussi sa part : une coïncidence n'établit aucun lien de cause.</dd></dl><a class="nx" href="#usages/releve"><span>Usage suivant<b>Réunir vos notes en un relevé</b></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
   <a class="ub" id="u-releve" href="#usages/releve"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg><span><b>Réunir vos notes en un relevé</b><small>Imprimer, partager ou copier</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
-  <div class="up" id="p-releve" role="region" aria-labelledby="t-releve" hidden><a class="bk" href="#usages"><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Tous les usages</a><h3 id="t-releve">Réunir vos notes en un relevé</h3><dl><dt>Vous notez</dt><dd>Ce que vous voulez retenir, si besoin ; puis vous relisez la page.</dd><dt>Vous obtenez</dt><dd>Un relevé à imprimer, à enregistrer, à partager ou à copier en texte.</dd><dt>À savoir</dt><dd>Notenca n'envoie rien : vous seul décidez de le transmettre ou non. Les relevés passés restent consultables.</dd></dl><a class="nx" href="#usages/ressentis"><span>Usage suivant<b>Garder la trace de vos ressentis</b></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+  <div class="up" id="p-releve" role="region" aria-labelledby="t-releve" hidden><a class="bk" href="#usages"><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Tous les usages</a><h3 id="t-releve">Réunir vos notes en un relevé</h3><dl><dt>Vous notez</dt><dd>Quelques lignes « À retenir », si vous le souhaitez : ces petites choses qu'on oublie si vite. Puis vous relisez la page.</dd><dt>Vous obtenez</dt><dd>Un relevé à imprimer, à enregistrer, à partager ou à copier en texte.</dd><dt>À savoir</dt><dd>En consultation, le temps est parfois compté : votre relevé peut vous aider à mieux décrire ce que vous vivez. Le montrer ou non ? À vous de voir, Notenca n'envoie rien. Les périodes passées gardent leur relevé.</dd></dl><a class="nx" href="#usages/ressentis"><span>Usage suivant<b>Garder la trace de vos ressentis</b></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
  </div>
 </section>
 
 <section id="fonctionnement" data-view hidden>
  <h2>Comment ça marche</h2>
- <p class="sub">Un carnet personnel, de la première note au relevé.</p>
+ <p class="sub">Un carnet qui avance à votre rythme, de la première note au relevé.</p>
  <div class="grid4">
-  <div class="card"><span class="n">01</span><h3>Noter</h3><p class="lead">Deux touches, c'est noté.</p><p>Une icône, puis une intensité de 1 à 5. Une remarque si vous le souhaitez, au clavier ou à la voix.</p></div>
-  <div class="card"><span class="n">02</span><h3>Garder</h3><p class="lead">Vos notes restent chez vous.</p><p>Tout demeure sur votre téléphone, chiffré par un code si vous le voulez.</p></div>
-  <div class="card"><span class="n">03</span><h3>Réunir</h3><p class="lead">Un relevé clair.</p><p>Les jours, les intensités et ce que vous voulez retenir, rassemblés pour être relus d'un regard.</p></div>
-  <div class="card"><span class="n">04</span><h3>S'arrêter</h3><p class="lead">Un suivi qui a une fin.</p><p>Le carnet se met en pause à son terme : on observe pour s'y retrouver, non pour s'inquiéter.</p></div>
+  <div class="card"><span class="n">01</span><h3>Noter</h3><p class="lead">Deux touches, c'est noté.</p><p>Une icône, puis une intensité de 1 à 5. Un mot à ajouter ? Au clavier ou à la voix.</p></div>
+  <div class="card"><span class="n">02</span><h3>Garder</h3><p class="lead">Vos notes restent chez vous.</p><p>Tout demeure sur votre appareil. Envie de plus de discrétion ? Un code chiffre le carnet.</p></div>
+  <div class="card"><span class="n">03</span><h3>Retrouver</h3><p class="lead">Vos ressentis, en une page.</p><p>Les jours, les intensités et ce que vous voulez retenir : tout se relit d'un regard.</p></div>
+  <div class="card"><span class="n">04</span><h3>S'arrêter</h3><p class="lead">Un suivi qui a une fin.</p><p>Il couvre la période que vous avez choisie, puis se met en pause. On note pour s'y retrouver, pas pour s'inquiéter.</p></div>
  </div>
 </section>
 
 <section id="donnees" data-view hidden>
  <h2>Vos données restent les vôtres</h2>
- <p class="sub">Ni compte, ni serveur : Notenca n'envoie vos notes nulle part.</p>
+ <p class="sub">Ce que vous confiez au carnet ne regarde que vous : ni compte, ni serveur.</p>
  <div class="two">
   <div class="card"><h3>Dans l'appli</h3><ul class="chk">
-   <li>Vos notes restent sur votre appareil, nulle part ailleurs.</li>
+   <li>Vos notes restent sur votre appareil. Si vous dictez une remarque, certains navigateurs envoient votre voix à un service de reconnaissance.</li>
    <li>Un code facultatif les chiffre sur place.</li>
-   <li>Sauvegarder, exporter, effacer : quand vous le décidez.</li></ul></div>
+   <li>Sauvegarder, exporter, effacer : c'est vous qui décidez.</li></ul></div>
   <div class="card"><h3>Sur ce site</h3><ul class="chk">
    <li>Ni cookie, ni mesure d'audience, ni publicité.</li>
    <li>Aucun service tiers appelé.</li>
    <li>L'hébergeur, GitHub, enregistre l'adresse IP des visiteurs pour sa sécurité.</li></ul></div>
  </div>
- <p class="note">Effacer les données du navigateur efface aussi les notes : sauvegardez-les de temps en temps.</p>
+ <p class="note">Effacer les données du navigateur emporte aussi vos notes : gardez-en une copie, avec « Sauvegarder mes notes ».</p>
 </section>
 
 <section id="installer" data-view hidden>
  <h2>L'installer sur votre téléphone</h2>
- <p class="sub">Installée, Notenca s'ouvre depuis l'écran d'accueil comme une appli, même sans connexion.</p>
+ <p class="sub">Installée, Notenca vous attend sur l'écran d'accueil, même sans connexion.</p>
  <div class="two">
   <div class="card"><h3>Android, avec Chrome</h3><ol>
    <li><a href="https://mailtomehome-stack.github.io/notenca/?installer">Ouvrez Notenca</a> dans Chrome.</li>
@@ -204,18 +270,18 @@ ul.chk li::before{border-color:#76b82a}
    <li>Touchez <b>Ajouter à l'écran d'accueil</b> ou <b>Installer l'appli</b>, puis confirmez.</li></ol></div>
   <div class="card"><h3>iPhone, avec Safari</h3><ol>
    <li><a href="https://mailtomehome-stack.github.io/notenca/?installer">Ouvrez Notenca</a> dans Safari.</li>
-   <li>Touchez <b>Partager</b>, puis <b>Sur l'écran d'accueil</b>.</li>
+   <li>Touchez <b>Partager</b>, ou <b>Menu de la page</b> puis <b>Partager</b>, puis <b>Sur l'écran d'accueil</b>.</li>
    <li>Touchez <b>Ajouter</b>.</li></ol></div>
  </div>
- <p class="note">Sur iPhone, l'appli installée garde ses notes à part de celles de Safari : installez-la avant de commencer.</p>
+ <p class="note">Sur iPhone, l'appli installée garde ses notes à part de celles de Safari : mieux vaut l'installer avant votre première note.</p>
 </section>
 
 <section id="apropos" data-view hidden>
  <h2>À propos</h2>
  <div class="two">
   <div class="card"><h3>Un merci pour le concepteur</h3>
-   <p>Notenca est gratuit, sans publicité ni fonction réservée.</p>
-   <p>S'il vous rend service et que l'envie vous vient de remercier son concepteur, l'appli vous en offre le moyen, dans sa page À propos. Ce geste n'est jamais attendu.</p></div>
+   <p>L'appli est gratuite, sans publicité ni fonction réservée.</p>
+   <p>Elle vous rend service et l'envie vous vient de remercier son concepteur ? Sa page À propos vous en offre le moyen. Ce geste n'est jamais attendu.</p></div>
   <div class="card"><h3>Mentions légales</h3>
    <p>Éditeur : Dominique Casoni, particulier, éditeur non professionnel. Contact : <a class="mail" href="#apropos" role="button">Écrire à l'éditeur</a>.<br>Hébergement : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
    <p class="sm">Mentions prévues par l'article 1-1, II, de la loi n° 2004-575 du 21 juin 2004 (LCEN). © 2026 Dominique Casoni. Textes, images et logiciel protégés par le droit d'auteur ; distribution gratuite sous licence d'utilisation.</p></div>
