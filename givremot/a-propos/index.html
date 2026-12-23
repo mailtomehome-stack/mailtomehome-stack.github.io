@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#efe2ff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#140c22" media="(prefers-color-scheme:dark)">
 <meta name="robots" content="noindex">
 <title>À propos de Givremot</title>
 <meta name="description" content="Le principe de Givremot, les droits, les mentions légales et le contact.">
@@ -11,21 +13,13 @@
 /* Page À propos, reprise du modèle de Notenca 1.10.3, sans les QR codes.
    Tout est limité à .apropos : le reste du site n'est pas touché. */
 .apropos{
-  --bg:light-dark(#ffffff,#0f1530);      /* fond */
-  --ink:light-dark(#131833,#eef0fa);     /* texte */
-  --mute:light-dark(#545a78,#cdd2e8);    /* texte secondaire */
-  --band:#1b2556;                        /* bandeau bleu nuit */
-  --bandink:#ffffff;                     /* texte du bandeau */
-  --bandline:#33407a;                    /* bordure du bandeau */
-  --panel:light-dark(#f2f3f9,#182042);   /* fond des encadrés */
-  --line:light-dark(#d9dcea,#2b3462);    /* bordures */
-  --acc:#76b82a;                         /* vert pomme */
-  --acclight:#a9e06c;                    /* vert clair sur le bandeau */
-  --accbg:light-dark(#f1f8e8,#26331c);   /* fond du volet choisi */
-  color-scheme:light dark;               /* suit l'appareil ; « light » ou « dark » pour forcer */
-  background:var(--bg);color:var(--ink);
-  font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  padding:14px max(5vw,16px) 16px;
+  --bg:light-dark(#efe2ff,#140c22);--ink:light-dark(#1d0f2e,#f7f0ff);--mute:light-dark(#463759,#c5b8d8);
+  --verre:light-dark(#ffffff8c,#ffffff14);--bord:light-dark(#ffffffd9,#ffffff38);  /* panneau givré, liseré */
+  --line:light-dark(#7d6c94,#8a7ba3);--plein:light-dark(#1d0f2e,#f7f0ff);--surplein:light-dark(#ffffff,#1d0f2e);
+  --a1:light-dark(#ffc0a6,#5e2338);--a3:light-dark(#a9deff,#123f63);               /* halos du fond */
+  --acc:var(--ink);--acclight:light-dark(#6a35c9,#d8c2ff);
+  color:var(--ink);font:400 16px/1.55 Outfit,system-ui,sans-serif;
+  padding:14px max(5vw,16px) 24px;
 }
 .apropos,.apropos *{box-sizing:border-box;min-width:0}
 .apropos .ap-wrap{max-width:1240px;margin:0 auto}
@@ -111,7 +105,31 @@
 .apropos .mail{color:inherit;font-weight:700;text-underline-offset:3px}
 .apropos a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
-:root{color-scheme:light dark}body{margin:0;background:light-dark(#ffffff,#0f1530)}
+
+/* Habillage « Givre », celui de l'application : halos, verre, orbe brûlant */
+@font-face{font-family:Outfit;font-weight:400;font-display:swap;src:url(../../polices/outfit-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Outfit;font-weight:500;font-display:swap;src:url(../../polices/outfit-latin-500-normal.woff2) format('woff2')}
+:root{color-scheme:light dark}
+body{margin:0;background:light-dark(#efe2ff,#140c22)}
+.apropos{min-height:100vh;background:radial-gradient(90% 50% at 100% 0,var(--a3),#0000),radial-gradient(100% 50% at 0 100%,var(--a1),#0000),var(--bg)}
+.apropos :is(h1,h2,b,.lead,.motto,.mail){font-weight:500}
+.apropos h1{font-size:32px;letter-spacing:-.02em}
+.apropos .ap-chip{border-color:var(--line);background:none;border-radius:999px}
+.apropos .ap-chip[aria-pressed=true]{background:var(--plein);color:var(--surplein);border-color:var(--plein);font-weight:500}
+.apropos :is(.ab-hero,.ab-card,.ab-box){background:var(--verre);border-color:var(--bord);color:var(--ink);border-radius:26px}
+.apropos .ab-hero{position:relative;grid-template-columns:112px minmax(0,.9fr) minmax(0,1.2fr);border-radius:32px}
+.apropos .ab-hero::before{content:"";width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#ffd9b8,#ff7350 34%,#ee3f86 62%,#7a5cff)}
+.apropos .ab-hero::after{content:"";position:absolute;left:clamp(52px,calc(2.2vw + 36px),60px);top:50%;width:88px;height:72px;border-radius:22px;translate:0 -18%;background:linear-gradient(150deg,light-dark(#ffffff96,#ffffff2e),light-dark(#ffffff40,#ffffff0f));-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);box-shadow:inset 0 0 0 1px var(--bord)}
+.apropos .ab-hero .brand{font:500 28px/1.1 Outfit,system-ui,sans-serif;letter-spacing:-.02em}
+.apropos .ab-hero .txt{color:var(--ink);border-left:1px solid var(--line)}
+.apropos .ab-card .n{font:400 24px/1 Outfit,system-ui,sans-serif;letter-spacing:-.03em}
+.apropos .ab-box h2{font-size:17px;line-height:1.3;letter-spacing:0;text-transform:none}
+@media(max-width:760px){
+  .apropos .ab-hero{grid-template-columns:84px minmax(0,1fr)}
+  .apropos .ab-hero::before{width:76px;height:76px}
+  .apropos .ab-hero::after{left:46px;top:62px;width:58px;height:48px;border-radius:16px;translate:none}
+  .apropos .ab-hero .txt{grid-column:1/-1;border-left:0;padding-left:0}
+}
 </style>
 <noscript><style>.apropos .ap-chips{display:none}.apropos[data-volet=""] .ab-low{display:grid}</style></noscript>
 </head>
