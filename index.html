@@ -8,10 +8,10 @@ if(/^#(accueil|usages|fonctionnement|donnees|installer|apropos)(\/|$)/.test(loca
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#dce2f6">
-<title>Utiles et gratuites, quatre applis pour le quotidien</title>
-<meta name="description" content="Quatre applis au service du quotidien, pour lâcher du lest : ressentis, fêtes, foyer, réglages du téléphone. Sans compte, vos données restent chez vous.">
-<meta property="og:title" content="Utiles et gratuites, quatre applis pour le quotidien">
-<meta property="og:description" content="Quatre applis au service du quotidien, pour lâcher du lest : ressentis, fêtes, foyer, réglages du téléphone. Sans compte, vos données restent chez vous.">
+<title>Utiles et gratuites, cinq applis pour le quotidien</title>
+<meta name="description" content="Cinq applis au service du quotidien, pour lâcher du lest : ressentis, fêtes, foyer, réglages du téléphone, caméras cachées. Sans compte, vos données restent chez vous.">
+<meta property="og:title" content="Utiles et gratuites, cinq applis pour le quotidien">
+<meta property="og:description" content="Cinq applis au service du quotidien, pour lâcher du lest : ressentis, fêtes, foyer, réglages du téléphone, caméras cachées. Sans compte, vos données restent chez vous.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mailtomehome-stack.github.io/">
 <link rel="icon" href="images/icone-48.png?v=3" sizes="48x48" type="image/png">
@@ -27,6 +27,7 @@ body{--f:#dce2f6;--e:#1b2556;--b:#4056c8;--bh:#3246ae;margin:0;background:var(--
 body:has(#coach[open]){--f:#f1dbe2;--e:#3f0f20;--b:#a3134b;--bh:#850c3b}
 body:has(#aponos[open]){--f:#d8e6f3;--e:#10295c;--b:#0f3f9c;--bh:#0b2f77}
 body:has(#reglages[open]){--f:#e4dcf4;--e:#2b1f4c;--b:#6d47b0;--bh:#5a3896}
+body:has(#detecteur[open]){--f:#d5ebea;--e:#0d3a42;--b:#0c7078;--bh:#095a61}
 a{color:inherit}h1,p{margin:0}img,svg{display:block}
 .page{position:relative;min-height:100dvh;display:flex;flex-direction:column;width:46%;padding:clamp(22px,5vh,64px) clamp(28px,4vw,72px) 8px}
 h1{font:500 clamp(52px,min(6.6vw,13vh),118px)/.94 Bodoni,serif;letter-spacing:-.025em;margin-left:-.04em}
@@ -65,6 +66,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid cur
 #coach,[data-appli=coach]{--s:radial-gradient(80% 60% at 90% 5%,#d43a62,transparent 75%),#7d0f39}
 #aponos,[data-appli=aponos]{--s:radial-gradient(80% 60% at 95% 0,#3f8df0,transparent 75%),radial-gradient(70% 45% at 5% 100%,#0a5f9e,transparent 75%),#0c2f86}
 #reglages,[data-appli=reglages]{--s:radial-gradient(80% 60% at 92% 0,#a877dc,transparent 75%),radial-gradient(70% 50% at 0 100%,#6a3f9e,transparent 75%),#3d2a6e}
+#detecteur,[data-appli=detecteur]{--s:radial-gradient(75% 55% at 95% 0,#e0a63a,transparent 72%),radial-gradient(70% 50% at 0 100%,#12908f,transparent 75%),#0a4d57}
 .tel{position:absolute;box-sizing:content-box;aspect-ratio:600/1231;border:clamp(5px,.55vw,9px) solid #0e0f1a;border-radius:clamp(22px,2.7vw,42px);overflow:hidden;background:#0e0f1a;box-shadow:0 30px 60px -18px #0009}
 .tel img,.tel svg{width:100%;height:100%;object-fit:cover}
 /* Motif de fond : intensités, curseurs. */
@@ -95,7 +97,7 @@ dialog .ouvrir{display:grid;place-items:center;min-height:46px;padding:0 14px;bo
  dl{grid-column:1/-1;grid-row:2}li:not(:has(dl)) .qui{grid-column:2}
 }
 @media (max-width:560px){dl{grid-template-columns:1fr 1fr}dialog h3{font-size:17px}dialog .ouvrir{min-height:44px;padding:0 12px;font-size:15px}}
-/* Accueil : titre en haut, quatre carrés en bas */
+/* Accueil : titre en haut, un carré par appli en bas */
 .carres,.trefle{display:none}
 .retour{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-weight:600;text-underline-offset:5px}
 .retour::before{content:"";width:9px;height:9px;border:solid;border-width:0 0 2px 2px;transform:rotate(45deg)}
@@ -107,7 +109,7 @@ body:not(:has(.appli[open])) h1 span{display:inline}
 body:not(:has(.appli[open])) h1{font-size:clamp(42px,min(6.7vw,14.7vh),116px)}
 body:not(:has(.appli[open])) .pitch{margin:clamp(16px,2.6vw,30px) 0 0;max-width:62ch}
 body:not(:has(.appli[open])) .trefle{display:block;position:absolute;right:clamp(28px,5vw,90px);top:23vh;translate:0 -50%;height:min(31vh,18vw);rotate:12deg}
-body:not(:has(.appli[open])) .carres{display:grid;grid-template-columns:repeat(4,1fr);height:max(50dvh,300px)}
+body:not(:has(.appli[open])) .carres{display:grid;grid-template-columns:repeat(5,1fr);height:max(50dvh,300px)}
 body:not(:has(.appli[open])) .ml-zone{margin:0;padding:4px clamp(28px,4vw,72px);display:flex;flex-wrap:wrap;align-items:center;gap:0 24px}
 body:not(:has(.appli[open])) .ml{order:-1}body:not(:has(.appli[open])) .ml[open]{flex-basis:100%}
 body:not(:has(.appli[open])) .b-app{display:block;min-height:44px;padding:0 16px;border:5px solid transparent;border-radius:14px;background:var(--b) padding-box;color:#fff;font:600 15px/1 Hanken,sans-serif;cursor:pointer;margin-left:auto}
@@ -129,13 +131,15 @@ body:not(:has(.appli[open])) .b-app:hover{background:var(--bh) padding-box}.b-ap
  .ordi{width:max(108%,104vh);left:9%;top:9vh}
  #aponos .av{height:min(66vh,40vw);left:auto;right:9%;top:auto;bottom:-7vh}
 }
+@media (min-width:961px) and (max-width:1300px){.tete{gap:10px}.tete>:is(svg,img){width:36px;height:36px}.tete b{font-size:18px}.carre{padding:16px 12px}.vue{top:112px}}
 @media (max-width:960px){
  body{font-size:16px}
  .retour{margin:-14px 0 2px}
  body:not(:has(.appli[open])) header{padding:20px}
  body:not(:has(.appli[open])) h1{font-size:clamp(42px,14.2vw,92px);line-height:.97}body:not(:has(.appli[open])) h1 span{display:block}
  body:not(:has(.appli[open])) .trefle{right:22px;top:20px;translate:none;height:min(21.5vw,155px)}
- body:not(:has(.appli[open])) .carres{grid-template-columns:1fr 1fr;grid-auto-rows:1fr;height:max(54dvh,340px)}
+ body:not(:has(.appli[open])) .carres{grid-template-columns:1fr 1fr;grid-template-rows:1.4fr 1.4fr 1fr;height:max(56dvh,400px)}
+ .carre:last-child:nth-child(odd){grid-column:1/-1;justify-content:center;padding-right:46%}.carre:last-child:nth-child(odd) .vue{left:auto;right:9%;top:16px;translate:none;width:min(32%,26vh)}.carre:last-child:nth-child(odd) .vue img{margin-top:-78%}
  body:not(:has(.appli[open])) .ml-zone{padding-inline:20px}
  .carre{padding:14px}.tete{gap:10px}.tete>:is(svg,img){width:36px;height:36px;border-radius:9px}
  .tete b{font-size:clamp(16px,4.6vw,24px)}.tete span span{display:block;font-size:14px;line-height:1.25}
@@ -164,7 +168,7 @@ body:not(:has(.appli[open])) .b-app:hover{background:var(--bh) padding-box}.b-ap
  body:not(:has(.appli[open])) header{padding:14px 20px}
  body:not(:has(.appli[open])) h1{font-size:13.5vw}body:not(:has(.appli[open])) .pitch{font-size:15.5px;line-height:1.35}
  body:not(:has(.appli[open])) .trefle{top:8px;height:19vw}
- body:not(:has(.appli[open])) .carres{height:max(50dvh,316px)}
+ body:not(:has(.appli[open])) .carres{height:max(54dvh,390px)}
 }
 @media (max-width:340px){body:not(:has(.appli[open])) .b-app{font-size:13px;padding:0 7px}.nom{font-size:17px}.appli summary{gap:10px}}
 @media (prefers-reduced-motion:no-preference){
@@ -183,15 +187,16 @@ body:not(:has(.appli[open])) .b-app:hover{background:var(--bh) padding-box}.b-ap
  <a class="retour" href="./">Accueil</a>
  <img class="trefle" src="images/icone.svg?v=3" alt="">
  <h1><span>Utiles </span><span>et gratuites</span></h1>
- <p class="pitch">Quatre applis au service du quotidien, pour lâcher du lest : <span>ressentis, fêtes, foyer, réglages du téléphone.</span> <b>Sans compte, vos données restent chez vous.</b></p>
+ <p class="pitch">Cinq applis au service du quotidien, pour lâcher du lest : <span>ressentis, fêtes, foyer, réglages du téléphone, caméras cachées.</span> <b>Sans compte, vos données restent chez vous.</b></p>
 </header>
 <!-- Une appli = un carré, un bloc <details class="appli"> et ses teintes dans le style.
      Aucune appli ouverte : accueil. Une appli ouverte (#notenca, #coach…) : sa vue. -->
-<nav class="carres" aria-label="Les quatre applis">
+<nav class="carres" aria-label="Les cinq applis">
  <a class="carre" data-appli="notenca" href="#notenca"><span class="tete"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#1b2556"/><path fill="#fff" d="M144 128h64v256h-64zM304 128h64v256h-64z"/><path d="M144 128h64l160 256h-64z" fill="#76b82a"/></svg><span><b>Notenca</b><span>Noter ses ressentis</span></span></span><span class="vue"><img src="images/notenca-intensite.webp?v=3" alt=""></span></a>
  <a class="carre" data-appli="coach" href="#coach"><span class="tete"><img src="images/coach-des-fetes.png" alt=""><span><b>Coach des fêtes</b><span>Préparer une fête</span></span></span><span class="vue"><img src="images/coach-accueil.webp?v=2" alt=""></span></a>
  <a class="carre" data-appli="aponos" href="#aponos"><span class="tete"><img src="images/aponos.png" alt=""><span><b>Aponos</b><span>Gérer son foyer</span></span></span><span class="vue"><img src="images/aponos-telephone.webp" alt=""></span></a>
  <a class="carre" data-appli="reglages" href="#reglages"><span class="tete"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#4a3a6b"/><g stroke-linecap="round" stroke-width="34"><path stroke="#a898d0" d="M136 176h240M136 256h240M136 336h240"/><path stroke="#fff" stroke-width="76" d="M310 176h.1M200 256h.1M286 336h.1"/></g></svg><span><b>Réglages mobile</b><span>Vérifier ses réglages</span></span></span><span class="vue"><img src="images/reglages-dessin.svg" alt=""></span></a>
+ <a class="carre" data-appli="detecteur" href="#detecteur"><span class="tete"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#17323a" d="M0 0h48v48H0z"/><circle cx="24" cy="24" r="12" fill="none" stroke="#e8f1f2" stroke-width="3"/><circle cx="24" cy="24" r="4" fill="#ffc857"/></svg><span><b>Détecteur</b><span>Repérer une caméra</span></span></span><span class="vue"><img src="images/detecteur-dessin.svg" alt=""></span></a>
 </nav>
 <main class="applis">
 <details class="appli" name="applis" id="notenca">
@@ -214,6 +219,11 @@ body:not(:has(.appli[open])) .b-app:hover{background:var(--bh) padding-box}.b-ap
  <div class="texte"><p>Un guide pas à pas vous montre où regarder dans vos réglages, sur iPhone et Android, sans rien changer.</p><p class="bon">Gratuit, sans compte. Rien n'est enregistré.</p><div class="liens"><a class="ouvrir" href="reglages-mobile/" aria-describedby="b-reglages-0">Ouvrir le guide</a><button class="info" type="button" aria-expanded="false" aria-label="Où mènent les boutons de Réglages mobile">i</button><div class="bulle" hidden><p id="b-reglages-0"><b>Ouvrir le guide</b> affiche le guide dans votre navigateur, dont l'historique garde l'adresse.</p></div></div></div>
  <div class="scene"><svg class="motif" viewBox="0 0 800 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g stroke-linecap="round" fill="none"><path stroke="#fff" stroke-opacity=".045" stroke-width="104" d="M-40 120h900"/><path stroke="#fff" stroke-opacity=".05" stroke-width="104" d="M-40 120H700"/><circle cx="700" cy="120" r="40" fill="#fff" fill-opacity=".1"/><path stroke="#fff" stroke-opacity=".045" stroke-width="104" d="M-40 290h900"/><path stroke="#fff" stroke-opacity=".05" stroke-width="104" d="M-40 290H90"/><circle cx="90" cy="290" r="40" fill="#fff" fill-opacity=".1"/><path stroke="#fff" stroke-opacity=".045" stroke-width="104" d="M-40 460h900"/><path stroke="#fff" stroke-opacity=".05" stroke-width="104" d="M-40 460H730"/><circle cx="730" cy="460" r="40" fill="#fff" fill-opacity=".1"/><path stroke="#fff" stroke-opacity=".045" stroke-width="104" d="M-40 630h900"/><path stroke="#fff" stroke-opacity=".05" stroke-width="104" d="M-40 630H60"/><circle cx="60" cy="630" r="40" fill="#fff" fill-opacity=".1"/><path stroke="#fff" stroke-opacity=".045" stroke-width="104" d="M-40 800h900"/><path stroke="#fff" stroke-opacity=".05" stroke-width="104" d="M-40 800H250"/><circle cx="250" cy="800" r="40" fill="#fff" fill-opacity=".1"/></g></svg><div class="tel ar"><svg viewBox="0 0 390 800" aria-hidden="true"><rect width="390" height="800" fill="url(#rf)"/><rect x="28" y="62" width="130" height="24" rx="12" fill="#3d2a6e"/><rect x="24" y="116" width="342" height="250" rx="26" fill="url(#rb)"/><g stroke-linecap="round" stroke-width="16"><path stroke="#fff" stroke-opacity=".35" d="M96 186h198M96 241h198M96 296h198"/><path stroke="#fff" stroke-width="38" d="M250 186h.1M146 241h.1M218 296h.1"/></g><rect x="24" y="390" width="342" height="84" rx="22" fill="#fff" fill-opacity=".78"/><circle cx="66" cy="432" r="19" fill="url(#rb)" stroke="#7d5cc0" stroke-width="0"/><path d="M57 432l7 7 12-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="102" y="416" width="130" height="12" rx="6" fill="#7a66a8"/><rect x="102" y="438" width="180" height="9" rx="4.5" fill="#cbbce6"/><rect x="24" y="488" width="342" height="84" rx="22" fill="#fff" fill-opacity=".78"/><circle cx="66" cy="530" r="19" fill="url(#rb)" stroke="#7d5cc0" stroke-width="0"/><path d="M57 530l7 7 12-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="102" y="514" width="160" height="12" rx="6" fill="#7a66a8"/><rect x="102" y="536" width="210" height="9" rx="4.5" fill="#cbbce6"/><rect x="24" y="586" width="342" height="84" rx="22" fill="#fff" fill-opacity=".78"/><circle cx="66" cy="628" r="19" fill="none" stroke="#7d5cc0" stroke-width="3"/><rect x="102" y="612" width="112" height="12" rx="6" fill="#7a66a8"/><rect x="102" y="634" width="162" height="9" rx="4.5" fill="#cbbce6"/><rect x="24" y="684" width="342" height="84" rx="22" fill="#fff" fill-opacity=".78"/><circle cx="66" cy="726" r="19" fill="none" stroke="#7d5cc0" stroke-width="3"/><rect x="102" y="710" width="146" height="12" rx="6" fill="#7a66a8"/><rect x="102" y="732" width="196" height="9" rx="4.5" fill="#cbbce6"/></svg></div><div class="tel av"><svg viewBox="0 0 390 800" aria-hidden="true"><defs><linearGradient id="rf" x2=".6" y2="1"><stop stop-color="#efe3fb"/><stop offset="1" stop-color="#d9cbf3"/></linearGradient><linearGradient id="rb" x2="1" y2="1"><stop stop-color="#9a6bd6"/><stop offset="1" stop-color="#4f3591"/></linearGradient></defs><rect width="390" height="800" fill="url(#rf)"/><rect x="28" y="62" width="178" height="24" rx="12" fill="#3d2a6e"/><rect x="28" y="102" width="246" height="12" rx="6" fill="#a792d2"/><rect x="24" y="146" width="342" height="198" rx="22" fill="#fff" fill-opacity=".78"/><rect x="40" y="162" width="34" height="34" rx="10" fill="#8d63cf"/><circle cx="57" cy="179" r="7" fill="none" stroke="#fff" stroke-width="3"/><rect x="90" y="173" width="118" height="12" rx="6" fill="#7a66a8"/><rect x="296" y="163" width="54" height="32" rx="16" fill="url(#rb)"/><circle cx="334" cy="179" r="12" fill="#fff"/><path d="M86 212h262" stroke="#ddd2f0" stroke-width="1.5"/><rect x="40" y="228" width="34" height="34" rx="10" fill="#c06bb0"/><circle cx="57" cy="245" r="7" fill="none" stroke="#fff" stroke-width="3"/><rect x="90" y="239" width="150" height="12" rx="6" fill="#7a66a8"/><rect x="296" y="229" width="54" height="32" rx="16" fill="#d3c7ea"/><circle cx="312" cy="245" r="12" fill="#fff"/><path d="M86 278h262" stroke="#ddd2f0" stroke-width="1.5"/><rect x="40" y="294" width="34" height="34" rx="10" fill="#5e6fd0"/><circle cx="57" cy="311" r="7" fill="none" stroke="#fff" stroke-width="3"/><rect x="90" y="305" width="96" height="12" rx="6" fill="#7a66a8"/><rect x="296" y="295" width="54" height="32" rx="16" fill="url(#rb)"/><circle cx="334" cy="311" r="12" fill="#fff"/><rect x="24" y="368" width="342" height="132" rx="22" fill="#fff" fill-opacity=".78"/><rect x="40" y="384" width="34" height="34" rx="10" fill="#a184dc"/><circle cx="57" cy="401" r="7" fill="none" stroke="#fff" stroke-width="3"/><rect x="90" y="395" width="140" height="12" rx="6" fill="#7a66a8"/><rect x="296" y="385" width="54" height="32" rx="16" fill="url(#rb)"/><circle cx="334" cy="401" r="12" fill="#fff"/><path d="M86 434h262" stroke="#ddd2f0" stroke-width="1.5"/><rect x="40" y="450" width="34" height="34" rx="10" fill="#d08a9c"/><circle cx="57" cy="467" r="7" fill="none" stroke="#fff" stroke-width="3"/><rect x="90" y="461" width="108" height="12" rx="6" fill="#7a66a8"/><rect x="296" y="451" width="54" height="32" rx="16" fill="#d3c7ea"/><circle cx="312" cy="467" r="12" fill="#fff"/><rect x="24" y="524" width="342" height="198" rx="22" fill="#fff" fill-opacity=".78"/><rect x="40" y="540" width="34" height="34" rx="10" fill="#c06bb0"/><circle cx="57" cy="557" r="7" fill="none" stroke="#fff" stroke-width="3"/><rect x="90" y="551" width="126" height="12" rx="6" fill="#7a66a8"/><rect x="296" y="541" width="54" height="32" rx="16" fill="url(#rb)"/><circle cx="334" cy="557" r="12" fill="#fff"/><path d="M86 590h262" stroke="#ddd2f0" stroke-width="1.5"/><rect x="40" y="606" width="34" height="34" rx="10" fill="#5e6fd0"/><circle cx="57" cy="623" r="7" fill="none" stroke="#fff" stroke-width="3"/><rect x="90" y="617" width="92" height="12" rx="6" fill="#7a66a8"/><rect x="296" y="607" width="54" height="32" rx="16" fill="url(#rb)"/><circle cx="334" cy="623" r="12" fill="#fff"/><path d="M86 656h262" stroke="#ddd2f0" stroke-width="1.5"/><rect x="40" y="672" width="34" height="34" rx="10" fill="#a184dc"/><circle cx="57" cy="689" r="7" fill="none" stroke="#fff" stroke-width="3"/><rect x="90" y="683" width="144" height="12" rx="6" fill="#7a66a8"/><rect x="296" y="673" width="54" height="32" rx="16" fill="#d3c7ea"/><circle cx="312" cy="689" r="12" fill="#fff"/></svg></div></div>
 </details>
+<details class="appli" name="applis" id="detecteur">
+ <summary><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#17323a" d="M0 0h48v48H0z"/><circle cx="24" cy="24" r="12" fill="none" stroke="#e8f1f2" stroke-width="3"/><circle cx="24" cy="24" r="4" fill="#ffc857"/></svg><span class="nom">Détecteur</span><span class="mot">Caméras</span></summary>
+ <div class="texte"><p>À l'hôtel ou en location, l'appli fait clignoter le flash et signale les reflets à regarder de près.</p><p class="bon">Gratuit, sans compte, pour Android 8 et au-delà. Version d'essai : elle peut manquer une caméra et ne garantit jamais qu'un lieu est sûr.</p><div class="liens"><a class="ouvrir" href="detecteur/" aria-describedby="b-detecteur-0">Découvrir Détecteur</a><button class="info" type="button" aria-expanded="false" aria-label="Où mènent les boutons de Détecteur">i</button><div class="bulle" hidden><p id="b-detecteur-0"><b>Découvrir</b> mène à la page de téléchargement pour Android. Le flash clignote : abstenez-vous si vous êtes photosensible.</p></div></div></div>
+ <div class="scene"><div class="tel ar"><img src="images/detecteur-principe.webp" width="600" height="1231" alt="Détecteur, page qui présente le principe"></div><div class="tel av"><img src="images/detecteur-dessin.svg" width="390" height="800" alt="Dessin : un éclat cerné sur un réveil, dans la pénombre"></div></div>
+</details>
 </main>
 <footer class="ml-zone">
  <button type="button" class="b-app" aria-haspopup="dialog">Installer : <span>sur </span>quels appareils ?</button>
@@ -229,6 +239,7 @@ body:not(:has(.appli[open])) .b-app:hover{background:var(--bh) padding-box}.b-ap
  <li><img src="images/coach-des-fetes.png" alt=""><div class="qui"><h3>Coach des fêtes</h3><p>Depuis le navigateur</p></div><dl><div><dt>iPhone, iPad</dt><dd>Avec Safari</dd></div><div><dt>Android</dt><dd>Avec Chrome</dd></div><div><dt>Windows</dt><dd>Avec Chrome ou Edge</dd></div><div><dt>Mac</dt><dd>Avec Safari ou Chrome</dd></div></dl><a class="ouvrir" style="--c:#a3134b" href="coach-des-fetes/?installer">Installer<span class="vh"> Coach des fêtes</span></a></li>
  <li><img src="images/aponos.png" alt=""><div class="qui"><h3>Aponos</h3><p>Licence à demander</p></div><dl><div class=non><dt>iPhone, iPad</dt><dd>Non proposé</dd></div><div><dt>Android</dt><dd>Copie en lecture</dd></div><div><dt>Windows</dt><dd>Appli complète</dd></div><div class=non><dt>Mac</dt><dd>Non proposé</dd></div></dl><a class="ouvrir" style="--c:#0f3f9c" href="aponos/#telecharger">Télécharger<span class="vh"> Aponos</span></a></li>
  <li><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#4a3a6b"/><g stroke-linecap="round" stroke-width="34"><path stroke="#a898d0" d="M136 176h240M136 256h240M136 336h240"/><path stroke="#fff" stroke-width="76" d="M310 176h.1M200 256h.1M286 336h.1"/></g></svg><div class="qui"><h3>Réglages mobile</h3><p>Rien à installer : le guide se lit dans le navigateur.</p></div><a class="ouvrir" style="--c:#6d47b0" href="reglages-mobile/">Ouvrir<span class="vh"> le guide Réglages mobile</span></a></li>
+ <li><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#17323a" d="M0 0h48v48H0z"/><circle cx="24" cy="24" r="12" fill="none" stroke="#e8f1f2" stroke-width="3"/><circle cx="24" cy="24" r="4" fill="#ffc857"/></svg><div class="qui"><h3>Détecteur</h3><p>Version d'essai</p></div><dl><div class=non><dt>iPhone, iPad</dt><dd>Non proposé</dd></div><div><dt>Android</dt><dd>Android 8 et au-delà</dd></div><div class=non><dt>Windows</dt><dd>Non proposé</dd></div><div class=non><dt>Mac</dt><dd>Non proposé</dd></div></dl><a class="ouvrir" style="--c:#0c7078" href="detecteur/">Télécharger<span class="vh"> Détecteur</span></a></li>
 </ul>
 <p class="bas">Sur Mac, Safari demande macOS Sonoma 14 ou plus récent. La copie Android d'Aponos se relie à l'ordinateur Windows où Aponos est installé.</p>
 </dialog>
