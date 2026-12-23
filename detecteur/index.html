@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1c1025">
-<title>Détecteur, version d'essai</title>
-<meta name="description" content="Inspecter une chambre, objet par objet, du regard puis au flash, avec un téléphone Android. Version d'essai, gratuite, sans publicité.">
+<title>Détecteur, version bêta</title>
+<meta name="description" content="Inspecter une chambre, objet par objet, du regard puis au flash, avec un téléphone Android. Version bêta, gratuite, sans publicité.">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icone-180.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Détecteur">
-<meta property="og:description" content="Inspecter une chambre, objet par objet, du regard puis au flash, avec un téléphone Android. Version d'essai gratuite.">
+<meta property="og:description" content="Inspecter une chambre, objet par objet, du regard puis au flash, avec un téléphone Android. Version bêta gratuite.">
 <meta property="og:url" content="https://mailtomehome-stack.github.io/detecteur/">
-<meta property="og:image" content="https://mailtomehome-stack.github.io/detecteur/partage.png?3">
+<meta property="og:image" content="https://mailtomehome-stack.github.io/detecteur/partage.png?4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,11 +25,12 @@
 *{box-sizing:border-box}
 body{margin:0;background:#1c1025;color:#fff8e6;font:400 18px/1.5 Atkinson,system-ui,sans-serif}
 main{max-width:640px;margin:auto;padding:28px 24px 56px}
-.marque{display:flex;align-items:center;gap:14px;margin:0 0 28px;font-size:22px;font-weight:700}
+.marque{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:0 0 28px;font-size:22px;font-weight:700}
 .marque img{width:64px;height:64px}
 h1{font-size:clamp(36px,10vw,56px);line-height:1.12;margin:0 0 16px;text-wrap:balance}
 h2{font-size:22px;line-height:1.25;margin:40px 0 8px}
 p,ol,ul{margin:0 0 14px}ol,ul{padding-left:24px}li{margin-bottom:8px}
+.beta{padding:3px 12px;border-radius:14px;background:#ffc46b;color:#2a1600;font-size:15px}
 #etat{font-weight:700;color:#ffc46b}
 .bouton{display:block;padding:16px;border-radius:28px;background:#fff1c2;color:#1c1025;font-weight:700;text-align:center;text-decoration:none}
 a{color:inherit;text-underline-offset:4px}
@@ -40,11 +41,12 @@ a:focus-visible{outline:3px solid #fff8e6;outline-offset:3px}
 </head>
 <body>
 <main>
-<p class="marque"><img src="logo.svg" width="64" height="64" alt="">Détecteur</p>
+<p class="marque"><img src="logo.svg" width="64" height="64" alt="">Détecteur <span class="beta">Version bêta</span></p>
 <h1>Repérer les objets suspects</h1>
 <p>Votre téléphone Android vous guide dans une chambre d'hôtel ou une location, objet par objet, et signale ceux qui méritent un coup d'œil.</p>
-<p id="etat" role="status">Version 0.10, pour Android 8 et au-delà.</p>
-<p><a class="bouton" id="telecharger" href="detecteur-0.10.apk" download>Télécharger la version 0.10</a></p>
+<p>Elle est en cours d'essai : son efficacité n'est pas encore mesurée. Vos retours aideront à l'améliorer.</p>
+<p id="etat" role="status">Version bêta 0.11, pour Android 8 et au-delà.</p>
+<p><a class="bouton" id="telecharger" href="detecteur-0.11.apk" download>Télécharger la version 0.11</a></p>
 
 <h2>Si elle vous voit, vous pouvez la voir</h2>
 <p>Pour filmer, une caméra a besoin d'une ouverture tournée vers vous. L'appli s'appuie sur cette faiblesse et guide chaque geste.</p>
@@ -64,7 +66,7 @@ a:focus-visible{outline:3px solid #fff8e6;outline-offset:3px}
 </ol>
 
 <h2>Ce qu'elle ne promet pas</h2>
-<p>C'est une version d'essai. Son efficacité n'a pas encore été mesurée sur de vraies caméras cachées. Elle peut manquer une caméra, surtout derrière un miroir ou une vitre teintée, ou un micro, et s'alerter pour une vis ou un haut-parleur. Elle n'identifie pas un micro. Elle ne garantit jamais qu'un lieu est sûr. Le flash clignote jusqu'à 3 fois par seconde : abstenez-vous si vous êtes photosensible.</p>
+<p>C'est une version bêta, jamais éprouvée sur de vraies caméras cachées. Elle peut manquer une caméra, surtout derrière un miroir ou une vitre teintée, ou un micro, et s'alerter pour une vis ou un haut-parleur. Elle n'identifie pas un micro. Elle ne garantit jamais qu'un lieu est sûr. Le flash clignote jusqu'à 3 fois par seconde : abstenez-vous si vous êtes photosensible.</p>
 
 <h2>Sources des conseils</h2>
 <ul>
@@ -79,17 +81,17 @@ a:focus-visible{outline:3px solid #fff8e6;outline-offset:3px}
 
 <h2>Vos données</h2>
 <p>L'appli n'a pas accès à Internet et n'enregistre aucune image. Cette page ne contient aucun outil de mesure d'audience ; son hébergeur, GitHub, reçoit les données de connexion habituelles.</p>
-<p class="petit">Empreinte SHA-256 du fichier : <code>347cb56d3b68648c4336aa988f9a1e13b9299f31b5a93211645e5fd16e03fc2a</code></p>
+<p class="petit">Empreinte SHA-256 du fichier : <code>a5bd222b9e1949c2ab3ac101c7dec4a744f40463c4cf45df8286ad94407693fa</code></p>
 <p class="petit">© 2026 Dominique Casoni. <a href="../presentation-notenca/#apropos">Mentions légales et contact</a></p>
 </main>
 <script>
 /* L'appli ouvre cette page avec ?v=numéro ; la comparaison se fait ici, dans le navigateur. */
-const DERNIERE=11, installee=Number(new URLSearchParams(location.search).get('v'));
+const DERNIERE=12, installee=Number(new URLSearchParams(location.search).get('v'));
 if(installee>=DERNIERE){
   document.getElementById('etat').textContent='Vous avez déjà la dernière version. Rien à faire.';
-  document.getElementById('telecharger').textContent='Télécharger à nouveau la version 0.10';
+  document.getElementById('telecharger').textContent='Télécharger à nouveau la version 0.11';
 }else if(installee>0){
-  document.getElementById('etat').textContent='Une version plus récente vous attend : la 0.10.';
+  document.getElementById('etat').textContent='Une version plus récente vous attend : la 0.11.';
 }
 </script>
 </body>
