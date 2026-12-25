@@ -204,10 +204,6 @@ body:not(:has(.appli[open])) .carre:is(:hover,:focus-visible){transform:translat
 body:not(:has(.appli[open])) .vue{border:0;border-radius:18px 18px 0 0;width:min(74%,30vh);box-shadow:0 0 0 1px #ffffff40,0 24px 44px -8px #0a0426b3}
 body:not(:has(.appli[open])) .ml-zone{position:relative;background:#190b33;color:#efe6ff}
 body:not(:has(.appli[open])) .b-app:focus-visible{outline-color:#fff}
-/* Lien vers la pétition, sur l'accueil seulement */
-.petition{display:none}
-body:not(:has(.appli[open])) .petition{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 8px;min-height:44px;color:inherit;text-decoration:none}.petition b{font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}.petition:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
-@media (max-width:760px){body:not(:has(.appli[open])) .petition{order:-2;flex-basis:100%;font-size:14px}}
 .b-non{min-height:44px;padding:0 16px;border:1.5px solid;border-radius:8px;background:none;color:inherit;font:600 15px Hanken,sans-serif;cursor:pointer}.b-non:hover{text-decoration:underline;text-underline-offset:4px}.dit-non{margin-left:10px}
 @media (max-width:960px){body:not(:has(.appli[open])) header{padding:20px 20px 22px}body:not(:has(.appli[open])) .trefle{height:min(21.5vw,155px);top:18px;right:20px}
 body:not(:has(.appli[open])) .carres{gap:10px;padding:0 14px 14px;height:max(58dvh,430px)}body:not(:has(.appli[open])) .carre{border-radius:20px}body:not(:has(.appli[open])) .vue{border-radius:14px 14px 0 0;width:min(72%,26vh)}}
@@ -277,12 +273,11 @@ body:has(.appli[open]) .retour::after{content:"";width:26px;height:26px;order:-1
 </details>
 </main>
 <footer class="ml-zone">
- <a class="petition" data-c="petition-senat" href="https://petitions.senat.fr/initiatives/i-2534" rel="noreferrer"><b>Pétition au Sénat</b> Amnistie ciblée des dettes de stationnement</a>
  <button type="button" class="b-app" aria-haspopup="dialog">Installer : <span>sur </span>quels appareils ?</button>
  <details class="ml"><summary>Mentions et vie privée</summary>
  <p>Éditeur : Dominique Casoni, particulier, éditeur non professionnel. Contact : <a class="mail" href="#" role="button">écrire à l'éditeur</a>. Hébergement : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Mentions prévues par l'article 1-1, II, de la loi n° 2004-575 du 21 juin 2004 (LCEN).</p>
  <p>Les écrans présentés contiennent des données fictives. GitHub enregistre l'adresse IP des visiteurs pour sa sécurité.</p>
- <p id="mesure"><b>Mesure d'audience.</b> Pour savoir quelles applis rendent service, cette page compte ses affichages et les touches sur les boutons des six applis : « Ouvrir », « Découvrir », « Installer », « Télécharger », « Version PC », et sur le lien de la pétition. Ni cookie, ni profil, ni suivi d'un site à l'autre : seulement des totaux, conservés 25 mois. Rien de ce que vous écrivez dans les applis n'est transmis par ce comptage. Il passe par <a href="https://www.goatcounter.com/help/privacy" rel="noreferrer">GoatCounter</a>, service tenu en Irlande, aux serveurs en Finlande et en Allemagne : il reçoit votre adresse IP et le nom de votre navigateur, comme tout site visité, et déclare ne pas les conserver. Ce comptage repose sur l'intérêt légitime de l'éditeur. Vous pouvez vous y opposer ici, ou <a class="mail" href="#" role="button">écrire à l'éditeur</a> pour exercer vos droits, et saisir la <a href="https://www.cnil.fr" rel="noreferrer">CNIL</a>.</p>
+ <p id="mesure"><b>Mesure d'audience.</b> Pour savoir quelles applis rendent service, cette page compte ses affichages et les touches sur les boutons des six applis : « Ouvrir », « Découvrir », « Installer », « Télécharger », « Version PC ». Ni cookie, ni profil, ni suivi d'un site à l'autre : seulement des totaux, conservés 25 mois. Rien de ce que vous écrivez dans les applis n'est transmis par ce comptage. Il passe par <a href="https://www.goatcounter.com/help/privacy" rel="noreferrer">GoatCounter</a>, service tenu en Irlande, aux serveurs en Finlande et en Allemagne : il reçoit votre adresse IP et le nom de votre navigateur, comme tout site visité, et déclare ne pas les conserver. Ce comptage repose sur l'intérêt légitime de l'éditeur. Vous pouvez vous y opposer ici, ou <a class="mail" href="#" role="button">écrire à l'éditeur</a> pour exercer vos droits, et saisir la <a href="https://www.cnil.fr" rel="noreferrer">CNIL</a>.</p>
  <p><button type="button" class="b-non" aria-pressed="false">Ne pas me compter</button> <span class="dit-non" role="status"></span></p></details>
 </footer>
 </div>
