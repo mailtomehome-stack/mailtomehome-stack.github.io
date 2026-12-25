@@ -21,6 +21,8 @@ const fermer = async () => { await nav.close(); const fini = new Promise((r) => 
 (async () => {
   // Port de pilotage, ouvert par une règle de cette machine d'essai et non par le logiciel.
   ps("$k='HKLM:\\Software\\Policies\\Microsoft\\Edge\\WebView2\\AdditionalBrowserArguments'; New-Item $k -Force | Out-Null; Set-ItemProperty $k 'Pesidee.exe' '--remote-debugging-port=9333'");
+  // Sur la machine Windows 11 d'essai, l'écran d'accueil du système (confidentialité) recouvre tout et capte le clavier.
+  console.log(ps("Get-Process *OOBE*,*CloudExperience*,WWAHost -EA 0 | % { $_.Name; Stop-Process $_ -Force -EA 0 }; exit 0"));
   execFileSync(path.join(__dirname, '..', 'sortie', 'Pesidee-windows.exe'), ['/S']);
   const lieu = path.join(process.env.LOCALAPPDATA, 'Pesidée'), exe = path.join(lieu, 'Pesidee.exe');
   assert(fs.existsSync(exe), 'exécutable absent : ' + exe); dit('installé dans ' + lieu);
@@ -34,7 +36,7 @@ const fermer = async () => { await nav.close(); const fini = new Promise((r) => 
   await attendre(500); photo('2-journal.png');
   // Vraie boîte de dialogue Windows, remplie au clavier.
   const f = path.join(R, 'sauvegarde.json');
-  await page.click('[data-bureau=sauver]'); await attendre(3000); photo('3-enregistrer.png');
+  ps(`(New-Object -Com WScript.Shell).AppActivate(${p.pid}) | Out-Null`); await page.click('[data-bureau=sauver]'); await attendre(5000); photo('3-enregistrer.png');
   ps(`Add-Type -A System.Windows.Forms; [Windows.Forms.SendKeys]::SendWait('^a'); [Windows.Forms.SendKeys]::SendWait('${f.replace(/[+^%~(){}[\]]/g, '{$&}')}{ENTER}')`);
   await jusqua(() => JSON.parse(fs.readFileSync(f, 'utf8')).j[0].txt === 'Décision d’essai : é à ç €', 'le fichier de sauvegarde', 15); dit('sauvegarde enregistrée par la boîte de dialogue');
   const refus = await page.evaluate(() => window.__TAURI__.core.invoke('lien', { adresse: 'file:///C:/Windows' }).then(() => 'accepté', (e) => e)); assert.equal(refus, 'Lien refusé.');
