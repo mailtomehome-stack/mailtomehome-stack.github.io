@@ -1,18 +1,13 @@
-# Fabrique puis essaie Pesidée sur de vrais Windows et Mac. Ne publie rien : installateurs et captures vont dans la publication
-# « pesidee-VERSION » tant qu'elle est à l'état de brouillon, visible des seuls propriétaires du dépôt. Sans brouillon, rien n'est déposé.
+# Fabrique puis essaie Pesidée sur de vrais Windows et Mac. Les installateurs (40-questions/telecharger/) et les captures d'essai
+# sont ajoutés à la branche de travail ; le site ne change qu'à la fusion dans main.
 name: Pesidée pour Windows et Mac
 on:
   push:
-    paths: ['pesidee-bureau/**', '.github/workflows/pesidee-bureau.yml']
+    paths: ['pesidee-bureau/**', '!pesidee-bureau/essais/captures/**', '.github/workflows/pesidee-bureau.yml']
     branches-ignore: [main]
   workflow_dispatch:
 permissions:
-  contents: write # déposer dans le brouillon
-env:
-  GH_TOKEN: ${{ github.token }}
-concurrency:
-  group: pesidee-bureau-${{ github.ref }}
-  cancel-in-progress: true
+  contents: write # ajouter les installateurs à la branche de travail
 defaults:
   run:
     shell: bash

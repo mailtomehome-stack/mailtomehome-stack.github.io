@@ -9,7 +9,7 @@ const photo = (n) => ps(`Add-Type -A System.Windows.Forms,System.Drawing; $b=[Wi
 const reponses = path.join(process.env.APPDATA, 'io.github.mailtomehome-stack.pesidee', 'reponses.json');
 let p, nav;
 const lancer = async (exe) => {
-  p = spawn(exe, { env: { ...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: '--remote-debugging-port=9333' }, stdio: 'ignore' });
+  p = spawn(exe, { stdio: 'ignore' });
   let fin = null; p.once('exit', (c) => { fin = c; });
   nav = await jusqua(() => chromium.connectOverCDP('http://127.0.0.1:9333', { timeout: 5000 }), 'la fenêtre', 25).catch((e) => {
     console.log('Code de sortie :', fin, ps(`Get-Process Pesidee,msedgewebview2 -EA 0 | Format-Table Name,Id,MainWindowTitle | Out-String; Get-CimInstance Win32_Process -Filter "name='msedgewebview2.exe'" | select -First 1 -Expand CommandLine; netstat -ano | Select-String 9333; Get-WinEvent -MaxEvents 5 -EA 0 -FilterHashtable @{LogName='Application';Level=2} | Format-List TimeCreated,Message | Out-String`));
@@ -19,6 +19,8 @@ const lancer = async (exe) => {
 };
 const fermer = async () => { await nav.close(); const fini = new Promise((r) => p.once('exit', r)); ps(`(Get-Process -Id ${p.pid}).CloseMainWindow()`); await Promise.race([fini, attendre(8000).then(() => { throw new Error('La fenêtre ne se ferme pas'); })]); };
 (async () => {
+  // Port de pilotage, ouvert par une règle de cette machine d'essai et non par le logiciel.
+  ps("$k='HKLM:\\Software\\Policies\\Microsoft\\Edge\\WebView2\\AdditionalBrowserArguments'; New-Item $k -Force | Out-Null; Set-ItemProperty $k 'Pesidee.exe' '--remote-debugging-port=9333'");
   execFileSync(path.join(__dirname, '..', 'sortie', 'Pesidee-windows.exe'), ['/S']);
   const lieu = path.join(process.env.LOCALAPPDATA, 'Pesidée'), exe = path.join(lieu, 'Pesidee.exe');
   assert(fs.existsSync(exe), 'exécutable absent : ' + exe); dit('installé dans ' + lieu);

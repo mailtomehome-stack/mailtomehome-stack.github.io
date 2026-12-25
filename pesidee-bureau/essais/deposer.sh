@@ -1,8 +1,11 @@
 #!/bin/bash
-# Dépose des fichiers dans la publication brouillon de cette version. Usage : bash essais/deposer.sh <fichiers> | <nom de la machine d'essai>
+# Ajoute à la branche de travail un installateur, ou les captures d'une machine d'essai. Usage : bash essais/deposer.sh <fichier | nom de machine>
 set -euo pipefail
-V=$(sed -n 's/^version = "\([0-9]*\.[0-9]*\)\..*/\1/p' Cargo.toml | head -1); D="pesidee-$V"; export GH_REPO="$GITHUB_REPOSITORY"
-if [ "$(gh release view "$D" --json isDraft --jq .isDraft 2>/dev/null || true)" != true ]; then echo "Pas de brouillon $D : rien à déposer."; exit 0; fi
-if [ -f "$1" ]; then gh release upload "$D" "$@" --clobber; exit 0; fi
-[ -d essais/resultats ] || exit 0
-tar -czf "essai-$1.tgz" -C essais resultats && gh release upload "$D" "essai-$1.tgz" --clobber
+[ "$GITHUB_REF_NAME" != main ] || exit 0
+if [ -f "$1" ]; then D=../40-questions/telecharger; mkdir -p "$D"; cp "$1" "$D/"
+else [ -d essais/resultats ] || exit 0; D="essais/captures/$1"; mkdir -p "$D"; cp essais/resultats/*.png "$D/" || exit 0; fi
+git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+git add "$D"; git diff --cached --quiet && exit 0
+git commit -qm "Pesidée bureau : $(basename "$1")"
+for i in 1 2 3 4 5; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep $((i * 3)); done
+exit 1
