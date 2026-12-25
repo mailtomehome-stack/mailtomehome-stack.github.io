@@ -8,10 +8,10 @@ if(/^#(accueil|usages|fonctionnement|donnees|installer|apropos)(\/|$)/.test(loca
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#dce2f6">
-<title>Utiles et gratuites, cinq applis pour le quotidien</title>
-<meta name="description" content="Cinq applis au service du quotidien, pour lâcher du lest : ressentis, fêtes, foyer, réglages du téléphone, messages. Sans compte, vos données restent chez vous.">
-<meta property="og:title" content="Utiles et gratuites, cinq applis pour le quotidien">
-<meta property="og:description" content="Cinq applis au service du quotidien, pour lâcher du lest : ressentis, fêtes, foyer, réglages du téléphone, messages. Sans compte, vos données restent chez vous.">
+<title>Utiles et gratuites, six applis pour le quotidien</title>
+<meta name="description" content="Six applis au service du quotidien, pour lâcher du lest : ressentis, fêtes, foyer, réglages du téléphone, messages, projets. Sans compte, vos données restent chez vous.">
+<meta property="og:title" content="Utiles et gratuites, six applis pour le quotidien">
+<meta property="og:description" content="Six applis au service du quotidien, pour lâcher du lest : ressentis, fêtes, foyer, réglages du téléphone, messages, projets. Sans compte, vos données restent chez vous.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mailtomehome-stack.github.io/">
 <link rel="icon" href="images/icone-48.png?v=4" sizes="48x48" type="image/png">
@@ -28,6 +28,7 @@ body:has(#coach[open]){--f:#f1dbe2;--e:#3f0f20;--b:#a3134b;--bh:#850c3b}
 body:has(#aponos[open]){--f:#d8e6f3;--e:#10295c;--b:#0f3f9c;--bh:#0b2f77}
 body:has(#reglages[open]){--f:#e4dcf4;--e:#2b1f4c;--b:#6d47b0;--bh:#5a3896}
 body:has(#givremot[open]){--f:#ffe4d9;--e:#451626;--b:#b5371c;--bh:#8f2912}
+body:has(#quarante[open]){--f:#e7e3dc;--e:#26211c;--b:#3b342d;--bh:#1d1916}
 a{color:inherit}h1,p{margin:0}img,svg{display:block}
 .page{position:relative;min-height:100dvh;display:flex;flex-direction:column;width:46%;padding:clamp(22px,5vh,64px) clamp(28px,4vw,72px) 8px}
 h1{font:500 clamp(33px,min(3.5vw,8vh),66px)/1 Bodoni,serif;letter-spacing:-.025em;margin-left:-.04em}
@@ -66,6 +67,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid cur
 #aponos,[data-appli=aponos]{--s:radial-gradient(80% 60% at 95% 0,#3f8df0,transparent 75%),radial-gradient(70% 45% at 5% 100%,#0a5f9e,transparent 75%),#0c2f86}
 #reglages,[data-appli=reglages]{--s:radial-gradient(80% 60% at 92% 0,#a877dc,transparent 75%),radial-gradient(70% 50% at 0 100%,#6a3f9e,transparent 75%),#3d2a6e}
 #givremot,[data-appli=givremot]{--s:radial-gradient(75% 55% at 95% 0,#ff9a6b,transparent 72%),radial-gradient(80% 55% at 0 100%,#7a4fe0,transparent 75%),#b5371c}
+#quarante,[data-appli=quarante]{--s:radial-gradient(80% 60% at 95% 0,#6b6157,transparent 75%),radial-gradient(70% 45% at 0 100%,#7c2a1a,transparent 75%),#1f1b18}
 .tel{position:absolute;box-sizing:content-box;aspect-ratio:600/1231;border:clamp(5px,.55vw,9px) solid #0e0f1a;border-radius:clamp(22px,2.7vw,42px);overflow:hidden;background:#0e0f1a;box-shadow:0 30px 60px -18px #0009}
 .tel img,.tel svg{width:100%;height:100%;object-fit:cover}
 /* Motif de fond : intensités, curseurs. */
@@ -108,7 +110,7 @@ body:not(:has(.appli[open])) h1 span{display:inline}
 body:not(:has(.appli[open])) h1{font-size:clamp(42px,min(6.7vw,14.7vh),116px)}
 body:not(:has(.appli[open])) .pitch{margin:clamp(16px,2.6vw,30px) 0 0;max-width:62ch}
 body:not(:has(.appli[open])) .trefle{display:block;position:absolute;right:clamp(28px,5vw,90px);top:23vh;translate:0 -50%;height:min(31vh,18vw);rotate:12deg}
-body:not(:has(.appli[open])) .carres{display:grid;grid-template-columns:repeat(5,1fr);height:max(50dvh,300px)}
+body:not(:has(.appli[open])) .carres{display:grid;grid-template-columns:repeat(6,1fr);height:max(50dvh,300px)}
 body:not(:has(.appli[open])) .ml-zone{margin:0;padding:4px clamp(28px,4vw,72px);display:flex;flex-wrap:wrap;align-items:center;gap:0 24px}
 body:not(:has(.appli[open])) .ml{order:-1}body:not(:has(.appli[open])) .ml[open]{flex-basis:100%}
 body:not(:has(.appli[open])) .b-app{display:block;min-height:44px;padding:0 16px;border:5px solid transparent;border-radius:14px;background:var(--b) padding-box;color:#fff;font:600 15px/1 Hanken,sans-serif;cursor:pointer;margin-left:auto}
@@ -187,16 +189,17 @@ body:not(:has(.appli[open])) .b-app:hover{background:var(--bh) padding-box}.b-ap
  <a class="retour" href="./">Accueil</a>
  <img class="trefle" src="images/icone.svg?v=4" alt="">
  <h1><span>Utiles </span><span>et gratuites</span></h1>
- <p class="pitch">Cinq applis au service du quotidien, pour lâcher du lest : <span>ressentis, fêtes, foyer, réglages du téléphone, messages.</span> <b>Sans compte, vos données restent chez vous.</b></p>
+ <p class="pitch">Six applis au service du quotidien, pour lâcher du lest : <span>ressentis, fêtes, foyer, réglages du téléphone, messages, projets.</span> <b>Sans compte, vos données restent chez vous.</b></p>
 </header>
 <!-- Une appli = un carré, un bloc <details class="appli"> et ses teintes dans le style.
      Aucune appli ouverte : accueil. Une appli ouverte (#notenca, #coach…) : sa vue. -->
-<nav class="carres" aria-label="Les cinq applis">
+<nav class="carres" aria-label="Les six applis">
  <a class="carre" data-appli="notenca" href="#notenca"><span class="tete"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#1b2556"/><path fill="#fff" d="M144 128h64v256h-64zM304 128h64v256h-64z"/><path d="M144 128h64l160 256h-64z" fill="#76b82a"/></svg><span><b>Notencas</b><span>Noter ses ressentis</span></span></span><span class="vue"><img src="images/notenca-intensite.webp?v=3" alt=""></span></a>
  <a class="carre" data-appli="coach" href="#coach"><span class="tete"><img src="images/coach-des-fetes.png" alt=""><span><b>Coach des fêtes</b><span>Préparer une fête</span></span></span><span class="vue"><img src="images/coach-accueil.webp?v=2" alt=""></span></a>
  <a class="carre" data-appli="aponos" href="#aponos"><span class="tete"><img src="images/aponos.png" alt=""><span><b>Aponos</b><span>Gérer son foyer</span></span></span><span class="vue"><img src="images/aponos-telephone.webp" alt=""></span></a>
  <a class="carre" data-appli="reglages" href="#reglages"><span class="tete"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#4a3a6b"/><g stroke-linecap="round" stroke-width="34"><path stroke="#a898d0" d="M136 176h240M136 256h240M136 336h240"/><path stroke="#fff" stroke-width="76" d="M310 176h.1M200 256h.1M286 336h.1"/></g></svg><span><b>Réglages mobile</b><span>Vérifier ses réglages</span></span></span><span class="vue"><img src="images/reglages-dessin.svg" alt=""></span></a>
  <a class="carre" data-appli="givremot" href="#givremot"><span class="tete"><img src="images/givremot-icone.svg" width="48" height="48" alt=""><span><b>Givremot</b><span>Refroidir un message</span></span></span><span class="vue"><img src="images/givremot-scelle.webp" alt=""></span></a>
+ <a class="carre" data-appli="quarante" href="#quarante"><span class="tete"><img src="images/quarante-icone.svg" width="48" height="48" alt=""><span><b>40 questions</b><span>Éprouver un projet</span></span></span><span class="vue"><img src="images/quarante-tri.webp" alt=""></span></a>
 </nav>
 <main class="applis">
 <details class="appli" name="applis" id="notenca">
@@ -224,6 +227,11 @@ body:not(:has(.appli[open])) .b-app:hover{background:var(--bh) padding-box}.b-ap
  <div class="texte"><p>Une salle d'attente pour les messages qu'on risque de regretter : Givremot garde le vôtre de 1 à 72 heures, puis vous demande si vous y tenez encore.</p><p class="bon">Gratuit, sans compte, pour Android 8 et au-delà. Version d'essai : ne lui confiez rien d'important.</p><div class="liens"><a class="ouvrir" href="givremot/" aria-describedby="b-givremot-0">Découvrir Givremot</a><button class="info" type="button" aria-expanded="false" aria-label="Où mènent les boutons de Givremot">i</button><div class="bulle" hidden><p id="b-givremot-0"><b>Découvrir</b> mène à la page de téléchargement pour Android. Désinstaller l'appli efface les messages gardés.</p></div></div></div>
  <div class="scene"><div class="tel ar"><img src="images/givremot-vider.webp" width="390" height="800" alt="Givremot, écran « Écris, puis brûle »"></div><div class="tel av"><img src="images/givremot-scelle.webp" width="390" height="800" alt="Givremot, message scellé et compte à rebours"></div></div>
 </details>
+<details class="appli" name="applis" id="quarante">
+ <summary><img src="images/quarante-icone.svg" width="48" height="48" alt=""><span class="nom">Entonnoir des 40 questions</span><span class="mot">Projets</span></summary>
+ <div class="texte"><p>Un projet d'activité en tête, ou l'envie d'en trouver un ? Quarante questions écartent ce qui ne vous convient pas, puis montrent ce qui peut réussir, ce qui peut échouer et comment y parer.</p><p class="bon">Gratuit, sans compte. Aucune réponse n'est envoyée. Ne prédit pas la réussite et ne remplace ni juriste ni comptable.</p><div class="liens"><a class="ouvrir" href="40-questions/" aria-describedby="b-quarante-0">Ouvrir les 40 questions</a><button class="info" type="button" aria-expanded="false" aria-label="Où mènent les boutons de Entonnoir des 40 questions">i</button><div class="bulle" hidden><p id="b-quarante-0"><b>Ouvrir</b> lance l'outil dans votre navigateur, sans rien installer. Vos réponses restent dans ce navigateur ; vous pouvez les effacer depuis le journal.</p></div></div></div>
+ <div class="scene"><div class="tel ar"><img src="images/quarante-scenarios.webp" width="600" height="1231" alt="Entonnoir des 40 questions, scénarios classés"></div><div class="tel av"><img src="images/quarante-tri.webp" width="600" height="1231" alt="Entonnoir des 40 questions, tri des modèles d'activité"></div></div>
+</details>
 </main>
 <footer class="ml-zone">
  <button type="button" class="b-app" aria-haspopup="dialog">Installer : <span>sur </span>quels appareils ?</button>
@@ -240,6 +248,7 @@ body:not(:has(.appli[open])) .b-app:hover{background:var(--bh) padding-box}.b-ap
  <li><img src="images/aponos.png" alt=""><div class="qui"><h3>Aponos</h3><p>Licence à demander</p></div><dl><div class=non><dt>iPhone, iPad</dt><dd>Non proposé</dd></div><div><dt>Android</dt><dd>Copie en lecture</dd></div><div><dt>Windows</dt><dd>Appli complète</dd></div><div class=non><dt>Mac</dt><dd>Non proposé</dd></div></dl><a class="ouvrir" style="--c:#0f3f9c" href="aponos/#telecharger">Télécharger<span class="vh"> Aponos</span></a></li>
  <li><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#4a3a6b"/><g stroke-linecap="round" stroke-width="34"><path stroke="#a898d0" d="M136 176h240M136 256h240M136 336h240"/><path stroke="#fff" stroke-width="76" d="M310 176h.1M200 256h.1M286 336h.1"/></g></svg><div class="qui"><h3>Réglages mobile</h3><p>Rien à installer : le guide se lit dans le navigateur.</p></div><a class="ouvrir" style="--c:#6d47b0" href="reglages-mobile/">Ouvrir<span class="vh"> le guide Réglages mobile</span></a></li>
  <li><img src="images/givremot-icone.svg" width="48" height="48" alt=""><div class="qui"><h3>Givremot</h3><p>Version d'essai</p></div><dl><div class=non><dt>iPhone, iPad</dt><dd>Non proposé</dd></div><div><dt>Android</dt><dd>Android 8 et au-delà</dd></div><div class=non><dt>Windows</dt><dd>Non proposé</dd></div><div class=non><dt>Mac</dt><dd>Non proposé</dd></div></dl><a class="ouvrir" style="--c:#b5371c" href="givremot/">Télécharger<span class="vh"> Givremot</span></a></li>
+ <li><img src="images/quarante-icone.svg" width="48" height="48" alt=""><div class="qui"><h3>Entonnoir des 40 questions</h3><p>Rien à installer : l'outil s'utilise dans le navigateur.</p></div><a class="ouvrir" style="--c:#3b342d" href="40-questions/">Ouvrir<span class="vh"> l'Entonnoir des 40 questions</span></a></li>
 </ul>
 <p class="bas">Sur Mac, Safari demande macOS Sonoma 14 ou plus récent. La copie Android d'Aponos se relie à l'ordinateur Windows où Aponos est installé.</p>
 </dialog>
