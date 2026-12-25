@@ -2,7 +2,7 @@
  "name": "Pesidée",
  "short_name": "Pesidée",
  "lang": "fr",
- "description": "Passez un projet d'activité au crible de 40 questions, avant puis après l'idée. Gratuit, sans compte : aucune réponse n'est envoyée.",
+ "description": "Passez un projet d'activité au crible de 40 questions, avant puis après l'idée. Gratuit, en accès libre : aucune réponse n'est envoyée.",
  "id": "./",
  "start_url": "./",
  "scope": "./",
