@@ -1,0 +1,1 @@
+{ "identifier": "principal", "description": "La page n'a que les commandes de main.rs, aucun autre accès au système.", "windows": ["main"], "permissions": [] }

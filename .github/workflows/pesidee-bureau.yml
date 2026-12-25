@@ -1,0 +1,63 @@
+# Fabrique puis essaie Pesidée sur de vrais Windows et Mac. Ne publie rien : les fichiers restent dans les résultats du passage.
+name: Pesidée pour Windows et Mac
+on:
+  push:
+    paths: ['pesidee-bureau/**', '.github/workflows/pesidee-bureau.yml']
+    branches-ignore: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pesidee-bureau-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+    working-directory: pesidee-bureau
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: npx --yes @tauri-apps/cli@2.13.1 build --bundles nsis -- --locked
+      - run: mkdir -p sortie && cp target/release/bundle/nsis/*-setup.exe sortie/Pesidee-windows.exe && ls -l sortie
+      - uses: actions/upload-artifact@v4
+        with: { name: pesidee-windows, path: pesidee-bureau/sortie, if-no-files-found: error }
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup target add x86_64-apple-darwin aarch64-apple-darwin
+      - run: npx --yes @tauri-apps/cli@2.13.1 build --target universal-apple-darwin --bundles app,dmg -- --locked
+      - run: mkdir -p sortie && cp target/universal-apple-darwin/release/bundle/dmg/*.dmg sortie/Pesidee-mac.dmg && ls -l sortie
+      - uses: actions/upload-artifact@v4
+        with: { name: pesidee-mac, path: pesidee-bureau/sortie, if-no-files-found: error }
+  essai-windows:
+    needs: windows
+    strategy: { fail-fast: false, matrix: { sur: [windows-2025, windows-11-arm] } }
+    runs-on: ${{ matrix.sur }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: pesidee-windows, path: pesidee-bureau/sortie }
+      - run: npm install --no-save --no-package-lock playwright-core@1.56.0
+      - run: node essais/windows.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'essai-${{ matrix.sur }}', path: pesidee-bureau/essais/resultats }
+  essai-mac:
+    needs: mac
+    strategy: { fail-fast: false, matrix: { sur: [macos-15, macos-15-intel, macos-26] } }
+    runs-on: ${{ matrix.sur }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: pesidee-mac, path: pesidee-bureau/sortie }
+      - run: bash essais/mac.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'essai-${{ matrix.sur }}', path: pesidee-bureau/essais/resultats }
