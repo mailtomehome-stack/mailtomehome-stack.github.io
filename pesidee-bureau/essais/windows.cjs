@@ -35,10 +35,11 @@ const fermer = async () => { await nav.close(); const fini = new Promise((r) => 
   await page.click('a[href="#journal"]'); await page.fill('#jtxt', 'Décision d’essai : é à ç €'); await page.click('[data-act=noter]');
   await attendre(500); photo('2-journal.png');
   // Vraie boîte de dialogue Windows.
-  const f = path.join(R, 'sauvegarde.json');
+  const docs = ps("[Environment]::GetFolderPath('MyDocuments')").trim();
+  const f = () => path.join(docs, fs.readdirSync(docs).find((n) => /^Pesidée, sauvegarde du \d{4}-\d\d-\d\d\.json$/.test(n.normalize())));
   ps(`(New-Object -Com WScript.Shell).AppActivate(${p.pid}) | Out-Null`); await page.click('[data-bureau=sauver]'); await attendre(5000); photo('3-enregistrer.png');
-  console.log(execFileSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(__dirname, 'dialogue.ps1'), String(p.pid), f], { encoding: 'utf8' }));
-  await jusqua(() => JSON.parse(fs.readFileSync(f, 'utf8')).j[0].txt === 'Décision d’essai : é à ç €', 'le fichier de sauvegarde', 15); dit('sauvegarde enregistrée par la boîte de dialogue');
+  console.log(execFileSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(__dirname, 'dialogue.ps1'), String(p.pid)], { encoding: 'utf8' }));
+  await jusqua(() => JSON.parse(fs.readFileSync(f(), 'utf8')).j[0].txt === 'Décision d’essai : é à ç €', 'le fichier de sauvegarde', 15); dit('sauvegarde enregistrée par la boîte de dialogue : ' + f());
   const refus = await page.evaluate(() => window.__TAURI__.core.invoke('lien', { adresse: 'file:///C:/Windows' }).then(() => 'accepté', (e) => e)); assert.equal(refus, 'Lien refusé.');
   await page.evaluate(() => { location.href = 'https://example.com/'; }).catch(() => {}); await attendre(1500);
   assert(/tauri\.localhost/.test(page.url()), page.url()); assert(await page.locator('#nav a').count()); dit('la fenêtre refuse les pages extérieures');
