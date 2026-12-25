@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Pesidée",
+  "mainBinaryName": "Pesidee",
+  "identifier": "io.github.mailtomehome-stack.pesidee",
+  "build": { "frontendDist": "page" },
+  "app": { "withGlobalTauri": true, "windows": [], "security": { "csp": null } },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "app", "dmg"],
+    "publisher": "Dominique Casoni",
+    "copyright": "© 2026 Dominique Casoni. Tous droits réservés.",
+    "category": "Business",
+    "shortDescription": "Passer un projet d'activité au crible de 40 questions",
+    "icon": ["icones/pesidee.icns", "icones/pesidee.ico", "icones/pesidee.png"],
+    "macOS": { "minimumSystemVersion": "14.5", "signingIdentity": "-" },
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper" },
+      "nsis": { "installMode": "currentUser", "languages": ["French"], "installerIcon": "icones/pesidee.ico" }
+    }
+  }
+}

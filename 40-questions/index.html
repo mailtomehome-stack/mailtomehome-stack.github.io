@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pesidée</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WE9MMcRfcegQ9Jl6G2/IVls4PuzwJymp/8cXsDZBwTE='; style-src 'unsafe-inline'; font-src data:; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2xXEdxt+eBqry5vr5IK86LVO9ItaBNHIFkm/F0C1Kyk='; style-src 'unsafe-inline'; font-src data:; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex">
 <meta name="description" content="Passez un projet d'activité au crible de 40 questions, avant puis après l'idée. Gratuit, en accès libre : aucune réponse n'est envoyée.">
 <meta property="og:title" content="Pesidée">
@@ -123,6 +123,7 @@ footer{padding-block:26px 50px;color:var(--dim);font-size:14px}
 .i-haut{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .i-corps section{border-top:1px solid var(--line);padding-top:16px;margin-top:14px}
 #installer a.i-tel{display:inline-flex;align-items:center;min-height:46px;padding:9px 18px;background:var(--brick);color:light-dark(#fff,#211f1d);font-weight:650;text-decoration:none}
+.i-os{display:flex;flex-wrap:wrap;gap:10px}#installer .i-os a.autre{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--trait)}
 #installer summary{min-height:44px;display:inline-flex;align-items:center;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 </style></head><body>
 <header class="w"><div class="barre"><a class="accueil" href="../">‹ Toutes les applis</a><a class="accueil b-ap" href="a-propos/">À propos</a><button type="button" class="b-inst" aria-haspopup="dialog">Télécharger</button></div><h1>Pesidée</h1><p>Éliminer une fausse bonne idée avant qu’elle ne vous coûte du temps ou de l’argent.</p><nav id="nav" aria-label="Étapes"></nav></header>
@@ -131,7 +132,7 @@ footer{padding-block:26px 50px;color:var(--dim);font-size:14px}
 <p>© 2026 Dominique Casoni. Cet outil, ses textes et son logiciel sont protégés par le droit d'auteur. Tous droits réservés sur les éléments dont l'auteur est titulaire. La gratuité de l'utilisation n'emporte aucune cession des droits de propriété intellectuelle.</p>
 <p>Police Schibsted Grotesk : © 2023 The Schibsted-Grotesk Project Authors, <a href="LICENCE-schibsted-grotesk.txt">licence SIL Open Font 1.1</a>.</p>
 <p>Éditeur : Dominique Casoni, particulier, éditeur non professionnel. Contact : <a class="mail" href="#" role="button">écrire à l'éditeur</a>. Hébergement : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Mentions prévues par l'article 1-1, II, de la loi n° 2004-575 du 21 juin 2004 (LCEN).</p>
-<p>Cette page ne dépose aucun cookie et ne mesure pas l'audience. GitHub enregistre l'adresse IP des visiteurs pour sa sécurité. Version 1.2.</p></details>
+<p>Cette page ne dépose aucun cookie et ne mesure pas l'audience. GitHub enregistre l'adresse IP des visiteurs pour sa sécurité. Version 1.3.</p></details>
 </footer><dialog id="installer" aria-labelledby="i-t"><div class="i-haut"><h2 id="i-t">Garder Pesidée</h2><button type="button" class="l i-fermer">Fermer</button></div>
 <div class="i-corps"><section><h3>Installer l'appli</h3><p>Une icône sur votre appareil, et l'outil s'ouvre même sans connexion.</p><button type="button" class="p" id="i-direct" hidden>Installer Pesidée</button><div class="i-moi"></div>
 <details><summary>Sur un autre appareil</summary>
@@ -139,9 +140,16 @@ footer{padding-block:26px 50px;color:var(--dim);font-size:14px}
 <p data-pour="android"><b>Android :</b> dans Chrome, ouvrez le menu ⋮, puis « Ajouter à l'écran d'accueil » ou « Installer l'application ».</p>
 <p data-pour="pc"><b>Windows :</b> dans Chrome ou Edge, cliquez sur l'icône d'installation, à droite de la barre d'adresse.</p>
 <p data-pour="mac"><b>Mac :</b> dans Safari, menu Fichier, puis « Ajouter au Dock ». Dans Chrome, icône d'installation à droite de la barre d'adresse.</p></details></section>
-<section class="i-fichier"><h3>Télécharger le fichier, pour ordinateur</h3><p>Un seul fichier, à ouvrir d'un double-clic, sans connexion. Il ne se met pas à jour tout seul.</p><a class="i-tel" href="pesidee.html" download="pesidee.html">Télécharger (267 Ko)</a></section>
-<section class="i-mobile" hidden><p>Un fichier à télécharger existe aussi, pour ordinateur : ouvrez cette page sur le vôtre.</p></section>
-<section><p class="dim">Déjà commencé ? L'appli installée ou le fichier peuvent s'ouvrir sans vos réponses. Pour les reprendre : Journal, « Copier ma sauvegarde », puis « Restaurer » de l'autre côté.</p></section></div></dialog>
+<section class="i-fichier"><h3>Le logiciel, pour ordinateur</h3><p>Un programme à part entière, dans sa propre fenêtre. Il s'ouvre sans connexion et garde vos réponses dans un fichier, sur votre ordinateur. Pour en changer la version, téléchargez la suivante ici.</p>
+<div class="i-os"><a class="i-tel" data-os="pc" href="telecharger/Pesidee-windows.exe">Windows (1,8 Mo)</a><a class="i-tel" data-os="mac" href="telecharger/Pesidee-mac.dmg">Mac (4,5 Mo)</a></div>
+<p class="dim">Windows 10 ou 11. Mac : macOS 14.5 ou plus récent, puce Apple ou Intel.</p>
+<details><summary>À la première ouverture, un avertissement</summary>
+<p>Pesidée ne porte pas la signature payante que Microsoft et Apple attendent des éditeurs. Votre ordinateur vous demande donc de confirmer, une seule fois.</p>
+<p><b>Windows :</b> sur « Windows a protégé votre ordinateur », choisissez « Informations complémentaires », puis « Exécuter quand même ». Si le contrôle intelligent des applications est actif, il bloque Pesidée sans exception possible : utilisez alors la version en ligne.</p>
+<p><b>Mac :</b> glissez Pesidée dans Applications, ouvrez-le, puis fermez le message. Dans Réglages Système, « Confidentialité et sécurité », descendez jusqu'à « Sécurité » et choisissez « Ouvrir quand même ».</p></details>
+<details><summary>Linux, ou sans rien installer</summary><p>Un <a href="pesidee.html" download="pesidee.html">fichier autonome</a> (267 Ko) s'ouvre d'un double-clic dans votre navigateur.</p></details></section>
+<section class="i-mobile" hidden><p>Un logiciel existe aussi pour Windows et Mac : ouvrez cette page sur votre ordinateur.</p></section>
+<section><p class="dim">Déjà commencé ? L'appli installée et le logiciel s'ouvrent sans vos réponses. Pour les reprendre : Journal, « Copier ma sauvegarde », puis « Restaurer » de l'autre côté.</p></section></div></dialog>
 
 <script>document.querySelector('.mail').addEventListener('click',function(){this.href='mai'+'lto:'+String.fromCharCode(...[121,109,53,121,109,122,71,112,116,118,107,115,112,104,116].reverse().map(c=>c-7))});
 /* DONNÉES — tout ce qui se modifie sans toucher au moteur : questions, modèles, seuils, sources. */
@@ -1026,6 +1034,7 @@ rendre();
   const ici = /iPhone|iPad|iPod/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1) ? 'ios' : /Android/.test(ua) ? 'android' : /Mac/.test(ua) ? 'mac' : 'pc';
   const mobile = ici === 'ios' || ici === 'android';
   D.querySelectorAll('[data-pour]').forEach((x) => { if (x.dataset.pour === ici) D.querySelector('.i-moi').append(x); });
+  D.querySelectorAll('[data-os]').forEach((x) => { if (x.dataset.os !== ici) x.classList.add('autre'); else x.parentNode.prepend(x); });
   if (!mobile) D.querySelector('.i-corps').prepend(D.querySelector('.i-fichier'));
   D.querySelector('.i-fichier').hidden = mobile; D.querySelector('.i-mobile').hidden = !mobile;
   if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) B.hidden = true;

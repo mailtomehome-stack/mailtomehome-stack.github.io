@@ -1,0 +1,71 @@
+# Fabrique puis essaie Pesidée sur de vrais Windows et Mac. Les installateurs (40-questions/telecharger/) et les captures d'essai
+# sont ajoutés à la branche de travail ; le site ne change qu'à la fusion dans main.
+name: Pesidée pour Windows et Mac
+on:
+  push:
+    paths: ['pesidee-bureau/**', '!pesidee-bureau/essais/captures/**', '.github/workflows/pesidee-bureau.yml']
+    branches-ignore: [main]
+  workflow_dispatch:
+permissions:
+  contents: write # ajouter les installateurs à la branche de travail
+defaults:
+  run:
+    shell: bash
+    working-directory: pesidee-bureau
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: "~/.cargo/registry\npesidee-bureau/target", key: "windows-${{ hashFiles('pesidee-bureau/Cargo.lock') }}" }
+      - run: npx --yes @tauri-apps/cli@2.13.1 build --bundles nsis -- --locked
+      - run: mkdir -p sortie && cp target/release/bundle/nsis/*-setup.exe sortie/Pesidee-windows.exe && ls -l sortie
+      - run: bash essais/deposer.sh sortie/*
+      - uses: actions/upload-artifact@v4
+        with: { name: pesidee-windows, path: pesidee-bureau/sortie, if-no-files-found: error }
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: "~/.cargo/registry\npesidee-bureau/target", key: "mac-${{ hashFiles('pesidee-bureau/Cargo.lock') }}" }
+      - run: rustup target add x86_64-apple-darwin aarch64-apple-darwin
+      - run: npx --yes @tauri-apps/cli@2.13.1 build --target universal-apple-darwin --bundles app,dmg -- --locked
+      - run: mkdir -p sortie && cp target/universal-apple-darwin/release/bundle/dmg/*.dmg sortie/Pesidee-mac.dmg && ls -l sortie
+      - run: bash essais/deposer.sh sortie/*
+      - uses: actions/upload-artifact@v4
+        with: { name: pesidee-mac, path: pesidee-bureau/sortie, if-no-files-found: error }
+  essai-windows:
+    needs: windows
+    strategy: { fail-fast: false, matrix: { sur: [windows-2025, windows-11-arm] } }
+    runs-on: ${{ matrix.sur }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: pesidee-windows, path: pesidee-bureau/sortie }
+      - run: npm install --no-save --no-package-lock playwright-core@1.56.0
+      - run: node essais/windows.cjs
+      - run: bash essais/deposer.sh '${{ matrix.sur }}'
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'essai-${{ matrix.sur }}', path: pesidee-bureau/essais/resultats }
+  essai-mac:
+    needs: mac
+    strategy: { fail-fast: false, matrix: { sur: [macos-15, macos-15-intel, macos-26] } }
+    runs-on: ${{ matrix.sur }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: pesidee-mac, path: pesidee-bureau/sortie }
+      - run: bash essais/mac.sh
+      - run: bash essais/deposer.sh '${{ matrix.sur }}'
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'essai-${{ matrix.sur }}', path: pesidee-bureau/essais/resultats }
