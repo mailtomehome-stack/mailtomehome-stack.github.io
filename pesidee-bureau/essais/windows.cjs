@@ -10,7 +10,10 @@ const reponses = path.join(process.env.APPDATA, 'io.github.mailtomehome-stack.pe
 let p, nav;
 const lancer = async (exe) => {
   p = spawn(exe, { env: { ...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: '--remote-debugging-port=9333' }, stdio: 'ignore' });
-  nav = await jusqua(() => chromium.connectOverCDP('http://127.0.0.1:9333'), 'la fenêtre');
+  let fin = null; p.once('exit', (c) => { fin = c; });
+  nav = await jusqua(() => chromium.connectOverCDP('http://127.0.0.1:9333', { timeout: 5000 }), 'la fenêtre', 25).catch((e) => {
+    console.log('Code de sortie :', fin, ps(`Get-Process Pesidee,msedgewebview2 -EA 0 | Format-Table Name,Id,MainWindowTitle | Out-String; Get-CimInstance Win32_Process -Filter "name='msedgewebview2.exe'" | select -First 1 -Expand CommandLine; netstat -ano | Select-String 9333; Get-WinEvent -MaxEvents 5 -EA 0 -FilterHashtable @{LogName='Application';Level=2} | Format-List TimeCreated,Message | Out-String`));
+    throw e; });
   const page = await jusqua(() => nav.contexts()[0].pages()[0], 'la page');
   await page.waitForSelector('#nav a'); return page;
 };
