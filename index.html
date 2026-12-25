@@ -210,6 +210,15 @@ body:not(:has(.appli[open])) .carres{gap:10px;padding:0 14px 14px;height:max(58d
 @media (max-width:370px){body:not(:has(.appli[open])) .trefle{height:19vw;top:8px}body:not(:has(.appli[open])) .carres{height:max(54dvh,396px);gap:8px;padding:0 10px 10px}body:not(:has(.appli[open])) .carre{padding:10px 9px}body:not(:has(.appli[open])) .tete{gap:4px 6px}body:not(:has(.appli[open])) .tete>:is(svg,img){width:20px}body:not(:has(.appli[open])) .tete b{font-size:min(3.9vw,14px)}body:not(:has(.appli[open])) .tete span span{font-size:min(13.5px,4vw);white-space:nowrap}body:not(:has(.appli[open])) .vue{top:52%}body:not(:has(.appli[open])) header{padding-bottom:12px}}
 /* Mentions légales ouvertes : la page s'allonge, le trèfle garde sa place. */
 @media (min-width:961px){body:not(:has(.appli[open])) header{min-height:42dvh}}
+/* Échos de l'accueil « Nuit d'améthyste » : liseré, trèfle, pli des feuilles. */
+body:has(.appli[open])::before{content:"";position:absolute;z-index:3;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#7a3fb8,#2c1458 45%,#0d3b3a 80%,#34b88c)}
+body:has(.appli[open]) .page{background:linear-gradient(112deg,transparent 0 60%,color-mix(in srgb,var(--b) 7%,transparent) 60.1%)}
+body:has(.appli[open]) .retour::after{content:"";width:26px;height:26px;order:-1;background:url(images/icone.svg?v=4) center/contain no-repeat;rotate:12deg}
+.retour::before{order:-2}
+.liens .ouvrir{background:linear-gradient(112deg,color-mix(in srgb,var(--b),#fff 10%) 0 64%,var(--b) 64.3%)}
+.scene::before{content:"";position:absolute;z-index:-1;inset:-12% -18% -12% -10%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-22 -29 44 40'%3E%3Cg transform='rotate(-32)'%3E%3Cpath d='M0 0C6.01 -5.80 10.70 -10.91 13.41 -16.99A7.9 7.9 0 0 0 0 -25.11A7.9 7.9 0 0 0 -13.41 -16.99C-10.70 -10.91 -6.01 -5.80 0 0z' fill='%23fff' fill-opacity='.085'/%3E%3Cpath d='M0 0C6.01 -5.80 10.70 -10.91 13.41 -16.99A7.9 7.9 0 0 0 0 -25.11z' fill='%23000' fill-opacity='.10'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.motif{opacity:.4}
+.scene :is(.tel,.ordi){border-width:0;box-shadow:0 0 0 1px #ffffff47,0 30px 60px -14px #0a0426b3}
 </style>
 </head>
 <body>

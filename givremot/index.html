@@ -28,6 +28,17 @@ a:focus-visible{outline:3px solid #33152e;outline-offset:3px}
 .ecrans img{display:block;width:100%;height:auto;border-radius:clamp(12px,3vw,26px);border:clamp(3px,.8vw,6px) solid #2b1530}
 .ecrans li{margin:0;font-size:15px;line-height:1.35}.ecrans b{display:block;margin-top:10px;font-size:17px}
 .petit{font-size:15px}code{font-size:13px;overflow-wrap:anywhere}
+/* Échos de l'accueil « Nuit d'améthyste » : liseré, trèfle, pli des feuilles. */
+body{position:relative}body::before{content:"";position:absolute;z-index:3;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#7a3fb8,#2c1458 45%,#0d3b3a 80%,#34b88c)}
+.retour{display:inline-flex;align-items:center;gap:9px}.retour::before{content:"";width:26px;height:26px;flex:none;background:url(../images/icone.svg?v=4) center/contain no-repeat;rotate:12deg}
+.nuit{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-22 -29 44 40'%3E%3Cg transform='rotate(-60)'%3E%3Cpath d='M0 0C6.01 -5.80 10.70 -10.91 13.41 -16.99A7.9 7.9 0 0 0 0 -25.11A7.9 7.9 0 0 0 -13.41 -16.99C-10.70 -10.91 -6.01 -5.80 0 0z' fill='%23fff' fill-opacity='.05'/%3E%3Cpath d='M0 0C6.01 -5.80 10.70 -10.91 13.41 -16.99A7.9 7.9 0 0 0 0 -25.11z' fill='%23000' fill-opacity='.12'/%3E%3C/g%3E%3C/svg%3E") calc(100% + 40px) 40%/420px no-repeat,linear-gradient(112deg,#2c1458,#1f1046 48%,#0d3b3a);color:#fff}
+.nuit a{display:inline-flex;align-items:center;gap:16px;min-height:96px;color:#fff;text-decoration:none}.nuit img{rotate:12deg}
+.nuit b{display:block;font:500 27px/1.1 Bodoni,serif;letter-spacing:-.015em}.nuit span span{display:block;margin-top:3px;font-size:16px;color:#e6dcf8;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.nuit a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+.nuit{padding:0 max(24px,calc(50vw - 356px))}
+.bouton{background:linear-gradient(112deg,color-mix(in srgb,#b5371c,#fff 10%) 0 64%,#b5371c 64.3%)}.bouton:hover{background:#8f2912}
+.ecrans img{border:0;box-shadow:0 0 0 1px #33152e2e,0 24px 40px -16px #33152e80}
 </style>
 </head>
 <body>
@@ -68,5 +79,6 @@ a:focus-visible{outline:3px solid #33152e;outline-offset:3px}
 <p class="petit">Empreinte SHA-256 du fichier : <code>96b10abfa37e643c5471b844bf918326f762d78bd00227fbc45100270c3fd270</code></p>
 <p class="petit">© 2026 Dominique Casoni. <a href="a-propos/">À propos</a> · <a href="a-propos/#mentions">Mentions légales et contact</a></p>
 </main>
+<nav class="nuit"><a href="../"><img src="../images/icone.svg?v=4" width="54" height="54" alt=""><span><b>Utiles et gratuites</b><span>Toutes les applis</span></span></a></nav>
 </body>
 </html>

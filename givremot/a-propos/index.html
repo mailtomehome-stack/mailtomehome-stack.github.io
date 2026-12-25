@@ -130,13 +130,17 @@ body{margin:0;background:light-dark(#efe2ff,#140c22)}
   .apropos .ab-hero::after{left:46px;top:62px;width:58px;height:48px;border-radius:16px;translate:none}
   .apropos .ab-hero .txt{grid-column:1/-1;border-left:0;padding-left:0}
 }
+/* Échos de l'accueil « Nuit d'améthyste » : liseré, trèfle, pli des feuilles. */
+body{position:relative}body::before{content:"";position:absolute;z-index:3;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#7a3fb8,#2c1458 45%,#0d3b3a 80%,#34b88c)}
+
+.apropos .g-pli{display:inline-flex;align-items:center;gap:9px}.apropos .g-pli::before{content:"";width:26px;height:26px;flex:none;background:url(../../images/icone.svg?v=4) center/contain no-repeat;rotate:12deg}
 </style>
 <noscript><style>.apropos .ap-chips{display:none}.apropos[data-volet=""] .ab-low{display:grid}</style></noscript>
 </head>
 <body>
 <main class="apropos" id="apropos" data-volet="">
   <div class="ap-wrap">
-   <div><a class="retour" href="../">Retour à Givremot</a></div>
+   <div><a class="g-pli retour" href="../">Retour à Givremot</a></div>
    <h1>À propos</h1>
    <div class="ap-chips" role="group" aria-label="Volets"><button type="button" class="ap-chip" data-volet="" aria-pressed="true">Le principe</button><button type="button" class="ap-chip" data-volet="merci" aria-pressed="false">Un merci</button><button type="button" class="ap-chip" data-volet="droits" aria-pressed="false">Droits</button></div>
    <div class="ab-hero">

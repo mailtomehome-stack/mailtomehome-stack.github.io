@@ -66,6 +66,19 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:sta
 @media (prefers-reduced-motion:no-preference){.etape[open] .tel{animation:monte .55s cubic-bezier(.2,.7,.2,1)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @keyframes monte{from{transform:translateY(28px);opacity:0}}
+/* Échos de l'accueil « Nuit d'améthyste » : liseré, trèfle, pli des feuilles. */
+body{position:relative}body::before{content:"";position:absolute;z-index:3;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#7a3fb8,#2c1458 45%,#0d3b3a 80%,#34b88c)}
+header a:last-child{display:inline-flex;align-items:center;gap:9px}header a:last-child::before{content:"";width:26px;height:26px;flex:none;background:url(../images/icone.svg?v=4) center/contain no-repeat;rotate:12deg}
+.nuit{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-22 -29 44 40'%3E%3Cg transform='rotate(-60)'%3E%3Cpath d='M0 0C6.01 -5.80 10.70 -10.91 13.41 -16.99A7.9 7.9 0 0 0 0 -25.11A7.9 7.9 0 0 0 -13.41 -16.99C-10.70 -10.91 -6.01 -5.80 0 0z' fill='%23fff' fill-opacity='.05'/%3E%3Cpath d='M0 0C6.01 -5.80 10.70 -10.91 13.41 -16.99A7.9 7.9 0 0 0 0 -25.11z' fill='%23000' fill-opacity='.12'/%3E%3C/g%3E%3C/svg%3E") calc(100% + 40px) 40%/420px no-repeat,linear-gradient(112deg,#2c1458,#1f1046 48%,#0d3b3a);color:#fff}
+.nuit a{display:inline-flex;align-items:center;gap:16px;min-height:96px;color:#fff;text-decoration:none}.nuit img{rotate:12deg}
+.nuit b{display:block;font:500 27px/1.1 Bodoni,serif;letter-spacing:-.015em}.nuit span span{display:block;margin-top:3px;font-size:16px;color:#e6dcf8;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.nuit a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+.nuit{padding:0 var(--x)}
+.ouvrir:not(.contour){background:linear-gradient(112deg,color-mix(in srgb,var(--r),#fff 10%) 0 64%,var(--r) 64.3%)}.ouvrir:not(.contour):hover{background:#850c3b}
+.temps{isolation:isolate;overflow:hidden}.temps::before{content:"";position:absolute;z-index:-1;right:-6%;top:-14%;width:min(900px,74%);aspect-ratio:1.1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-22 -29 44 40'%3E%3Cg transform='rotate(-32)'%3E%3Cpath d='M0 0C6.01 -5.80 10.70 -10.91 13.41 -16.99A7.9 7.9 0 0 0 0 -25.11A7.9 7.9 0 0 0 -13.41 -16.99C-10.70 -10.91 -6.01 -5.80 0 0z' fill='%23fff' fill-opacity='.075'/%3E%3Cpath d='M0 0C6.01 -5.80 10.70 -10.91 13.41 -16.99A7.9 7.9 0 0 0 0 -25.11z' fill='%23000' fill-opacity='.10'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.tel{border-width:0;box-shadow:0 0 0 1px #ffffff47,0 30px 60px -14px #000a}
+.ages li{background:linear-gradient(112deg,color-mix(in oklab,var(--c),#fff 13%) 0 58%,var(--c) 58.3%)}
 </style>
 </head>
 <body>
@@ -126,6 +139,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:sta
 <footer><details class="ml"><summary>Mentions légales</summary>
  <p>Éditeur : Dominique Casoni, particulier, éditeur non professionnel. Contact : <a class="mail" href="#" role="button">écrire à l'éditeur</a>. Hébergement : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Mentions prévues par l'article 1-1, II, de la loi n° 2004-575 du 21 juin 2004 (LCEN).</p>
  <p>Les écrans présentés contiennent des données fictives. Cette page ne dépose aucun cookie et ne mesure pas l'audience. GitHub enregistre l'adresse IP des visiteurs pour sa sécurité.</p></details><p>Âges, quantités et durées sont des repères proposés par le coach.</p></footer>
+<nav class="nuit"><a href="../"><img src="../images/icone.svg?v=4" width="54" height="54" alt=""><span><b>Utiles et gratuites</b><span>Toutes les applis</span></span></a></nav>
 <script>
 document.querySelector('.mail').addEventListener('click',function(){this.href='mai'+'lto:'+String.fromCharCode(...[121,109,53,121,109,122,71,112,116,118,107,115,112,104,116].reverse().map(c=>c-7))});
 const L=[...document.querySelectorAll('.etape')];
