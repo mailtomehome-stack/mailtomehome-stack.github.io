@@ -22,7 +22,7 @@ const fermer = async () => { await nav.close(); const fini = new Promise((r) => 
   // Port de pilotage, ouvert par une règle de cette machine d'essai et non par le logiciel.
   ps("$k='HKLM:\\Software\\Policies\\Microsoft\\Edge\\WebView2\\AdditionalBrowserArguments'; New-Item $k -Force | Out-Null; Set-ItemProperty $k 'Pesidee.exe' '--remote-debugging-port=9333'");
   // Sur la machine Windows 11 d'essai, l'écran d'accueil du système (confidentialité) recouvre tout et capte le clavier.
-  console.log(ps("Get-Process *OOBE*,*CloudExperience*,WWAHost -EA 0 | % { $_.Name; Stop-Process $_ -Force -EA 0 }; exit 0"));
+  console.log(ps("Get-Process *OOBE*,*CloudExperience*,WWAHost,StartMenuExperienceHost,SearchHost -EA 0 | % { $_.Name; Stop-Process $_ -Force -EA 0 }; exit 0"));
   execFileSync(path.join(__dirname, '..', 'sortie', 'Pesidee-windows.exe'), ['/S']);
   const lieu = path.join(process.env.LOCALAPPDATA, 'Pesidée'), exe = path.join(lieu, 'Pesidee.exe');
   assert(fs.existsSync(exe), 'exécutable absent : ' + exe); dit('installé dans ' + lieu);
@@ -34,10 +34,16 @@ const fermer = async () => { await nav.close(); const fini = new Promise((r) => 
   await jusqua(() => JSON.parse(fs.readFileSync(reponses, 'utf8')).r['8'] === '12', 'la réponse dans le fichier'); dit('réponse écrite dans ' + reponses);
   await page.click('a[href="#journal"]'); await page.fill('#jtxt', 'Décision d’essai : é à ç €'); await page.click('[data-act=noter]');
   await attendre(500); photo('2-journal.png');
-  // Vraie boîte de dialogue Windows, remplie au clavier.
+  // Vraie boîte de dialogue Windows.
   const f = path.join(R, 'sauvegarde.json');
   ps(`(New-Object -Com WScript.Shell).AppActivate(${p.pid}) | Out-Null`); await page.click('[data-bureau=sauver]'); await attendre(5000); photo('3-enregistrer.png');
-  ps(`Add-Type -A System.Windows.Forms; [Windows.Forms.SendKeys]::SendWait('^a'); [Windows.Forms.SendKeys]::SendWait('${f.replace(/[+^%~(){}[\]]/g, '{$&}')}{ENTER}')`);
+  // Par l'automatisation de l'interface, comme un lecteur d'écran : sans dépendre de la fenêtre qui a le clavier.
+  ps(`Add-Type -A UIAutomationClient,UIAutomationTypes; $A=[Windows.Automation.AutomationElement]; $T=[Windows.Automation.TreeScope]::Descendants
+    function C($p,$v) { New-Object Windows.Automation.PropertyCondition($p,$v) }
+    $f=$A::RootElement.FindFirst('Children',(C $A::ProcessIdProperty ${p.pid})); $d=$A::RootElement.FindAll('Children',(C $A::ProcessIdProperty ${p.pid})) + $f.FindAll($T,(C $A::ClassNameProperty '#32770')) | ? { $_.Current.ClassName -eq '#32770' } | select -First 1
+    $n=$d.FindAll($T,(C $A::AutomationIdProperty '1001')) | ? { $_.Current.ClassName -eq 'Edit' } | select -First 1
+    $n.GetCurrentPattern([Windows.Automation.ValuePattern]::Pattern).SetValue('${f}')
+    $d.FindFirst('Children',(C $A::AutomationIdProperty '1')).GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke()`);
   await jusqua(() => JSON.parse(fs.readFileSync(f, 'utf8')).j[0].txt === 'Décision d’essai : é à ç €', 'le fichier de sauvegarde', 15); dit('sauvegarde enregistrée par la boîte de dialogue');
   const refus = await page.evaluate(() => window.__TAURI__.core.invoke('lien', { adresse: 'file:///C:/Windows' }).then(() => 'accepté', (e) => e)); assert.equal(refus, 'Lien refusé.');
   await page.evaluate(() => { location.href = 'https://example.com/'; }).catch(() => {}); await attendre(1500);
