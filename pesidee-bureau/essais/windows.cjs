@@ -37,13 +37,7 @@ const fermer = async () => { await nav.close(); const fini = new Promise((r) => 
   // Vraie boîte de dialogue Windows.
   const f = path.join(R, 'sauvegarde.json');
   ps(`(New-Object -Com WScript.Shell).AppActivate(${p.pid}) | Out-Null`); await page.click('[data-bureau=sauver]'); await attendre(5000); photo('3-enregistrer.png');
-  // Par l'automatisation de l'interface, comme un lecteur d'écran : sans dépendre de la fenêtre qui a le clavier.
-  ps(`Add-Type -A UIAutomationClient,UIAutomationTypes; $A=[Windows.Automation.AutomationElement]; $T=[Windows.Automation.TreeScope]::Descendants
-    function C($p,$v) { New-Object Windows.Automation.PropertyCondition($p,$v) }
-    $f=$A::RootElement.FindFirst('Children',(C $A::ProcessIdProperty ${p.pid})); $d=$A::RootElement.FindAll('Children',(C $A::ProcessIdProperty ${p.pid})) + $f.FindAll($T,(C $A::ClassNameProperty '#32770')) | ? { $_.Current.ClassName -eq '#32770' } | select -First 1
-    $n=$d.FindAll($T,(C $A::AutomationIdProperty '1001')) | ? { $_.Current.ClassName -eq 'Edit' } | select -First 1
-    $n.GetCurrentPattern([Windows.Automation.ValuePattern]::Pattern).SetValue('${f}')
-    $d.FindFirst('Children',(C $A::AutomationIdProperty '1')).GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke()`);
+  console.log(execFileSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(__dirname, 'dialogue.ps1'), String(p.pid), f], { encoding: 'utf8' }));
   await jusqua(() => JSON.parse(fs.readFileSync(f, 'utf8')).j[0].txt === 'Décision d’essai : é à ç €', 'le fichier de sauvegarde', 15); dit('sauvegarde enregistrée par la boîte de dialogue');
   const refus = await page.evaluate(() => window.__TAURI__.core.invoke('lien', { adresse: 'file:///C:/Windows' }).then(() => 'accepté', (e) => e)); assert.equal(refus, 'Lien refusé.');
   await page.evaluate(() => { location.href = 'https://example.com/'; }).catch(() => {}); await attendre(1500);
