@@ -43,7 +43,7 @@ const fermer = async () => { await nav.close(); const fini = new Promise((r) => 
   assert.deepEqual(erreurs, []); dit('aucune erreur dans la page');
   await fermer(); dit('fermé'); await attendre(2000);
   page = await lancer(exe); await page.click('a[href="#journal"]');
-  assert((await page.textContent('#vue')).includes('Décision d’essai : é à ç €')); dit('réponses retrouvées à la réouverture');
+  await page.locator('#vue .jr', { hasText: 'Décision d’essai : é à ç €' }).waitFor({ timeout: 10000 }); dit('réponses retrouvées à la réouverture');
   const second = spawn(exe, { stdio: 'ignore' }); await Promise.race([new Promise((r) => second.once('exit', r)), attendre(8000).then(() => { throw new Error('Deux fenêtres'); })]); dit('un second lancement ne crée pas de double');
   await fermer(); await attendre(1500);
   execFileSync(path.join(lieu, 'uninstall.exe'), ['/S']); await jusqua(() => !fs.existsSync(exe), 'la désinstallation'); dit('désinstallé ; réponses ' + (fs.existsSync(reponses) ? 'conservées' : 'effacées'));

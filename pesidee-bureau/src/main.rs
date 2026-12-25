@@ -60,7 +60,11 @@ fn garder(app: AppHandle, verrou: tauri::State<Ecriture>, texte: Option<String>)
 #[tauri::command]
 async fn enregistrer(app: AppHandle, nom: String, texte: String) -> Result<bool, String> {
     let ext = if nom.ends_with(".json") { ("Sauvegarde Pesidée", "json") } else { ("Texte", "txt") };
-    let Some(choix) = app.dialog().file().set_file_name(&nom).add_filter(ext.0, &[ext.1]).blocking_save_file() else {
+    let mut boite = app.dialog().file().set_file_name(&nom).add_filter(ext.0, &[ext.1]);
+    if let Ok(d) = app.path().document_dir() {
+        boite = boite.set_directory(d);
+    }
+    let Some(choix) = boite.blocking_save_file() else {
         return Ok(false);
     };
     let chemin = choix.into_path().map_err(|e| e.to_string())?;
