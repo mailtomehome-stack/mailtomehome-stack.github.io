@@ -1,0 +1,30 @@
+{
+ "name": "Pesidée",
+ "short_name": "Pesidée",
+ "lang": "fr",
+ "description": "Passez un projet d'activité au crible de 40 questions, avant puis après l'idée. Gratuit, sans compte : aucune réponse n'est envoyée.",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#e7e4df",
+ "theme_color": "#e7e4df",
+ "icons": [
+  {
+   "src": "icones/icone-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icones/icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icones/icone-masque-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
