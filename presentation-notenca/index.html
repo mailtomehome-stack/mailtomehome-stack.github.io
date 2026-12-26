@@ -211,6 +211,7 @@ body{isolation:isolate;background:url("data:image/svg+xml,%3Csvg xmlns='http://w
 /* En-tête resserré */
 @media (min-width:861px){h1,#accueil h1{font-size:clamp(32px,min(2.8vw,5.6vh),50px);margin-bottom:.4em}h1 em{display:block}}
 @media (min-width:600px) and (max-width:860px) and (min-height:801px){h1,#accueil h1{font-size:36px;margin-bottom:14px}}
+@media (min-width:900px){#installer .two{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -275,8 +276,8 @@ body{isolation:isolate;background:url("data:image/svg+xml,%3Csvg xmlns='http://w
 </section>
 
 <section id="installer" data-view hidden>
- <h2>L'installer sur votre téléphone</h2>
- <p class="sub">Installée, Notencas vous attend sur l'écran d'accueil, même sans connexion.</p>
+ <h2>L'installer sur votre appareil</h2>
+ <p class="sub">Installée, Notencas s'ouvre d'un geste, même sans connexion.</p>
  <div class="two">
   <div class="card"><h3>Android, avec Chrome</h3><ol>
    <li><a href="https://mailtomehome-stack.github.io/notenca/?installer">Ouvrez Notencas</a> dans Chrome.</li>
@@ -286,6 +287,10 @@ body{isolation:isolate;background:url("data:image/svg+xml,%3Csvg xmlns='http://w
    <li><a href="https://mailtomehome-stack.github.io/notenca/?installer">Ouvrez Notencas</a> dans Safari.</li>
    <li>Touchez <b>Partager</b>, ou <b>Menu de la page</b> puis <b>Partager</b>, puis <b>Sur l'écran d'accueil</b>.</li>
    <li>Touchez <b>Ajouter</b>.</li></ol></div>
+  <div class="card"><h3>Ordinateur, avec Chrome ou Edge</h3><ol>
+   <li><a href="https://mailtomehome-stack.github.io/notenca/?installer">Ouvrez Notencas</a> : le bouton <b>Installer maintenant</b> apparaît si le navigateur le permet.</li>
+   <li>Sinon, cliquez sur l'icône d'installation, à droite de la barre d'adresse.</li>
+   <li>Aucune icône ? Notencas est peut-être déjà installée : cherchez-la dans vos applications.</li></ol></div>
  </div>
  <p class="note">Sur iPhone, l'appli installée garde ses notes à part de celles de Safari : mieux vaut l'installer avant votre première note.</p>
 </section>
