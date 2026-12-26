@@ -219,7 +219,15 @@ body:has(.appli[open]) .retour::after{content:"";width:26px;height:26px;order:-1
 .liens .ouvrir{background:linear-gradient(112deg,color-mix(in srgb,var(--b),#fff 10%) 0 64%,var(--b) 64.3%)}
 .scene::before{content:"";position:absolute;z-index:-1;inset:-12% -18% -12% -10%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-22 -29 44 40'%3E%3Cg transform='rotate(-32)'%3E%3Cpath d='M0 0C6.01 -5.80 10.70 -10.91 13.41 -16.99A7.9 7.9 0 0 0 0 -25.11A7.9 7.9 0 0 0 -13.41 -16.99C-10.70 -10.91 -6.01 -5.80 0 0z' fill='%23fff' fill-opacity='.085'/%3E%3Cpath d='M0 0C6.01 -5.80 10.70 -10.91 13.41 -16.99A7.9 7.9 0 0 0 0 -25.11z' fill='%23000' fill-opacity='.10'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
 .motif{opacity:.4}
-.scene :is(.tel,.ordi){border-width:0;box-shadow:0 0 0 1px #ffffff47,0 30px 60px -14px #0a0426b3}
+/* Téléphones : coque, bord métallique, écouteur et bouton latéral */
+.scene .tel{--e:clamp(7px,.72vw,11px);overflow:visible;border:var(--e) solid #171226;border-top-width:calc(var(--e)*2);border-radius:calc(var(--e)*4.6);background:#171226;box-shadow:0 0 0 1.5px #a9a3bd,0 0 0 3px #39324d,0 34px 60px -14px #0a0426c7}
+.scene .tel>*{border-radius:calc(var(--e)*3.4)}
+.scene .tel::before{content:"";position:absolute;left:50%;top:calc(var(--e)*-1.2);translate:-50% 0;width:20%;height:calc(var(--e)*.42);border-radius:9px;background:#5d5676}
+.scene .tel::after{content:"";position:absolute;right:calc(var(--e)*-1 - 6px);top:21%;width:3px;height:10%;border-radius:0 3px 3px 0;background:#a9a3bd}
+.scene .ordi{border-width:clamp(7px,.72vw,11px);border-color:#171226;background:#171226;box-shadow:0 0 0 1.5px #a9a3bd,0 0 0 3px #39324d,0 34px 60px -14px #0a0426c7}.ordi img{border-radius:5px}
+body:not(:has(.appli[open])) .vue{--e:clamp(5px,.5vw,8px);overflow:visible;border:var(--e) solid #171226;border-width:calc(var(--e)*2) var(--e) 0;border-radius:calc(var(--e)*4) calc(var(--e)*4) 0 0;background:#171226;box-shadow:0 0 0 1.5px #a9a3bd,0 0 0 3px #39324d,0 24px 44px -8px #0a0426b3}
+.vue>*{border-radius:calc(var(--e)*3) calc(var(--e)*3) 0 0}
+.vue::before{content:"";position:absolute;left:50%;top:calc(var(--e)*-1.25);translate:-50% 0;width:20%;height:calc(var(--e)*.45);border-radius:9px;background:#5d5676}
 </style>
 </head>
 <body>

@@ -38,7 +38,9 @@ body{position:relative}body::before{content:"";position:absolute;z-index:3;inset
 
 .nuit{padding:0 max(24px,calc(50vw - 356px))}
 .bouton{background:linear-gradient(112deg,color-mix(in srgb,#b5371c,#fff 10%) 0 64%,#b5371c 64.3%)}.bouton:hover{background:#8f2912}
-.ecrans img{border:0;box-shadow:0 0 0 1px #33152e2e,0 24px 40px -16px #33152e80}
+.ecrans li{--e:clamp(4px,1vw,8px);position:relative}
+.ecrans img{border:var(--e) solid #171226;border-top-width:calc(var(--e)*2);border-radius:calc(var(--e)*4.4);background:#171226;box-shadow:0 0 0 1.5px #a9a3bd,0 0 0 3px #39324d,0 24px 40px -16px #33152e80}
+.ecrans li::before{content:"";position:absolute;left:50%;top:calc(var(--e)*.8);translate:-50% 0;width:20%;height:calc(var(--e)*.42);border-radius:9px;background:#5d5676}
 </style>
 </head>
 <body>
