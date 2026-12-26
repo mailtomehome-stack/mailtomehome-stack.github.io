@@ -36,7 +36,7 @@ p,ol,ul{margin:0 0 14px}ol,ul{padding-left:24px}li{margin-bottom:8px}
 a{color:inherit;text-underline-offset:4px}
 a:focus-visible{outline:3px solid #fff8e6;outline-offset:3px}
 .qr{display:block;width:220px;height:220px;border-radius:12px}
-.petit{font-size:15px;color:#dccfe0}code{font-size:13px;overflow-wrap:anywhere}
+.bouton.pause,.bouton.pause:hover{background:#ffffff24;color:#fff;cursor:default}.petit{font-size:15px;color:#dccfe0}code{font-size:13px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -46,7 +46,8 @@ a:focus-visible{outline:3px solid #fff8e6;outline-offset:3px}
 <p>Votre téléphone Android vous guide dans une chambre d'hôtel ou une location, objet par objet, et vous aide à examiner ceux qui vous intriguent.</p>
 <p>Elle est en cours d'essai : son efficacité n'est pas encore mesurée. Vos retours aideront à l'améliorer.</p>
 <p id="etat" role="status">Version bêta 0.12, pour Android 8 et au-delà.</p>
-<p><a class="bouton" id="telecharger" href="dans-le-doute-0.12.apk" download>Télécharger la version 0.12</a></p>
+<p><span class="bouton pause" id="telecharger">Téléchargement en pause</span></p>
+<p>Il reviendra prochainement. Si l'appli est déjà sur votre téléphone, rien ne change : gardez-la installée.</p>
 
 <h2>Si elle vous voit, vous avez une chance de la voir</h2>
 <p>Pour filmer, une caméra a besoin d'une ouverture tournée vers vous. L'appli s'appuie sur cette faiblesse et guide chaque geste.</p>
@@ -58,8 +59,8 @@ a:focus-visible{outline:3px solid #fff8e6;outline-offset:3px}
 </ol>
 <p>En complément facultatif, <b>le magnétisme</b> signale un aimant, de l'acier ou un courant tout proche, sans pouvoir dire de quoi il s'agit. Il faut un téléphone muni d'un magnétomètre.</p>
 
-<h2>Installer ou mettre à jour</h2>
-<ol>
+<h2 hidden>Installer ou mettre à jour</h2>
+<ol hidden>
 <li>Touchez « Télécharger », puis ouvrez le fichier.</li>
 <li>Si Android le demande, autorisez votre navigateur à installer des applis.</li>
 <li>Pour une mise à jour, <b>ne désinstallez rien</b> : la nouvelle version remplace l'ancienne et conserve vos mesures. Jusqu'à la version 0.11, l'appli s'appelait « Détecteur ».</li>

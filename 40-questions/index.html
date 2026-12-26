@@ -126,7 +126,7 @@ footer{padding-block:26px 50px;color:var(--dim);font-size:14px}
 .i-os{display:flex;flex-wrap:wrap;gap:10px}#installer .i-os a.autre{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--trait)}
 #installer summary{min-height:44px;display:inline-flex;align-items:center;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 </style></head><body>
-<header class="w"><div class="barre"><a class="accueil" href="../">‹ Toutes les applis</a><a class="accueil b-ap" href="a-propos/">À propos</a><button type="button" class="b-inst" aria-haspopup="dialog">Télécharger</button></div><h1>Pesidée</h1><p>Éliminer une fausse bonne idée avant qu’elle ne vous coûte du temps ou de l’argent.</p><nav id="nav" aria-label="Étapes"></nav></header>
+<header class="w"><div class="barre"><a class="accueil" href="../">‹ Toutes les applis</a><a class="accueil b-ap" href="a-propos/">À propos</a><button type="button" class="b-inst" style="display:none" aria-haspopup="dialog">Télécharger</button></div><h1>Pesidée</h1><p>Éliminer une fausse bonne idée avant qu’elle ne vous coûte du temps ou de l’argent.</p><nav id="nav" aria-label="Étapes"></nav></header>
 <main class="w" id="vue"></main>
 <footer class="w"><span id="stock" role="status"></span> Aucune réponse n’est envoyée. Cet outil trie des hypothèses ; il ne remplace ni un juriste ni un comptable.<details class="ml"><summary>Droits et mentions légales</summary>
 <p>© 2026 Dominique Casoni. Cet outil, ses textes et son logiciel sont protégés par le droit d'auteur. Tous droits réservés sur les éléments dont l'auteur est titulaire. La gratuité de l'utilisation n'emporte aucune cession des droits de propriété intellectuelle.</p>
@@ -134,14 +134,14 @@ footer{padding-block:26px 50px;color:var(--dim);font-size:14px}
 <p>Éditeur : Dominique Casoni, particulier, éditeur non professionnel. Contact : <a class="mail" href="#" role="button">écrire à l'éditeur</a>. Hébergement : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Mentions prévues par l'article 1-1, II, de la loi n° 2004-575 du 21 juin 2004 (LCEN).</p>
 <p>Cette page ne dépose aucun cookie et ne mesure pas l'audience. GitHub enregistre l'adresse IP des visiteurs pour sa sécurité. Version 1.3.</p></details>
 </footer><dialog id="installer" aria-labelledby="i-t"><div class="i-haut"><h2 id="i-t">Garder Pesidée</h2><button type="button" class="l i-fermer">Fermer</button></div>
-<div class="i-corps"><section><h3>Installer l'appli</h3><p>Une icône sur votre appareil, et l'outil s'ouvre même sans connexion.</p><button type="button" class="p" id="i-direct" hidden>Installer Pesidée</button><div class="i-moi"></div>
+<p>Le téléchargement est en pause et reviendra prochainement. Pesidée s'ouvre dans votre navigateur ; déjà installée, elle continue de fonctionner.</p><div class="i-corps" style="display:none"><section><h3>Installer l'appli</h3><p>Une icône sur votre appareil, et l'outil s'ouvre même sans connexion.</p><button type="button" class="p" id="i-direct" hidden>Installer Pesidée</button><div class="i-moi"></div>
 <details><summary>Sur un autre appareil</summary>
 <p data-pour="ios"><b>iPhone, iPad :</b> dans Safari, touchez Partager, puis « Sur l'écran d'accueil ».</p>
 <p data-pour="android"><b>Android :</b> dans Chrome, ouvrez le menu ⋮, puis « Ajouter à l'écran d'accueil » ou « Installer l'application ».</p>
 <p data-pour="pc"><b>Windows :</b> dans Chrome ou Edge, cliquez sur l'icône d'installation, à droite de la barre d'adresse.</p>
 <p data-pour="mac"><b>Mac :</b> dans Safari, menu Fichier, puis « Ajouter au Dock ». Dans Chrome, icône d'installation à droite de la barre d'adresse.</p></details></section>
 <section class="i-fichier"><h3>Le logiciel, pour ordinateur</h3><p>Un programme à part entière, dans sa propre fenêtre. Il s'ouvre sans connexion et garde vos réponses dans un fichier, sur votre ordinateur. Pour en changer la version, téléchargez la suivante ici.</p>
-<div class="i-os"><a class="i-tel" data-os="pc" href="telecharger/Pesidee-windows.exe">Windows (1,8 Mo)</a><a class="i-tel" data-os="mac" href="telecharger/Pesidee-mac.dmg">Mac (4,5 Mo)</a></div>
+<div class="i-os"><a class="i-tel" data-os="pc" data-pause="telecharger/Pesidee-windows.exe">Windows (1,8 Mo)</a><a class="i-tel" data-os="mac" data-pause="telecharger/Pesidee-mac.dmg">Mac (4,5 Mo)</a></div>
 <p class="dim">Windows 10 ou 11. Mac : macOS 14.5 ou plus récent, puce Apple ou Intel.</p>
 <details><summary>À la première ouverture, un avertissement</summary>
 <p>Pesidée ne porte pas la signature payante que Microsoft et Apple attendent des éditeurs. Votre ordinateur vous demande donc de confirmer, une seule fois.</p>
