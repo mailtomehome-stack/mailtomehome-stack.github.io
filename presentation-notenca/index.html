@@ -208,6 +208,9 @@ header .brand{margin-right:auto}
 body{isolation:isolate;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-22 -29 44 40'%3E%3Cg transform='rotate(-32)'%3E%3Cpath d='M0 0C6.01 -5.80 10.70 -10.91 13.41 -16.99A7.9 7.9 0 0 0 0 -25.11A7.9 7.9 0 0 0 -13.41 -16.99C-10.70 -10.91 -6.01 -5.80 0 0z' fill='%23fff' fill-opacity='.035'/%3E%3Cpath d='M0 0C6.01 -5.80 10.70 -10.91 13.41 -16.99A7.9 7.9 0 0 0 0 -25.11z' fill='%23000' fill-opacity='.10'/%3E%3C/g%3E%3C/svg%3E") calc(100% + 12vw) 30%/min(980px,120vw) no-repeat,var(--night)}
 .btn.pri{background:linear-gradient(112deg,color-mix(in srgb,var(--acc),#fff 16%) 0 64%,var(--acc) 64.3%)}
 .card,.uses{background:linear-gradient(112deg,#29367a 0 62%,var(--night2) 62.2%)}
+/* En-tête resserré */
+@media (min-width:861px){h1,#accueil h1{font-size:clamp(32px,min(2.8vw,5.6vh),50px);margin-bottom:.4em}h1 em{display:block}}
+@media (min-width:600px) and (max-width:860px) and (min-height:801px){h1,#accueil h1{font-size:36px;margin-bottom:14px}}
 </style>
 </head>
 <body>

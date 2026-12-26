@@ -41,6 +41,10 @@ body{position:relative}body::before{content:"";position:absolute;z-index:3;inset
 .ecrans li{--e:clamp(4px,1vw,8px);position:relative}
 .ecrans img{border:var(--e) solid #171226;border-top-width:calc(var(--e)*2);border-radius:calc(var(--e)*4.4);background:#171226;box-shadow:0 0 0 1.5px #a9a3bd,0 0 0 3px #39324d,0 24px 40px -16px #33152e80}
 .ecrans li::before{content:"";position:absolute;left:50%;top:calc(var(--e)*.8);translate:-50% 0;width:20%;height:calc(var(--e)*.42);border-radius:9px;background:#5d5676}
+/* En-tête resserré : bouton et captures dès le premier écran */
+main{padding-top:14px}h1{font-size:clamp(38px,9vw,54px);margin:6px 0 8px}
+h1+p{margin-bottom:8px}.essai{margin-bottom:12px}.bouton{padding:13px 16px}.ecrans{margin-top:22px}
+@media (min-width:700px){main>p{max-width:none}}
 </style>
 </head>
 <body>
