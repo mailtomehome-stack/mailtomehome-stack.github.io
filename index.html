@@ -8,10 +8,10 @@ if(/^#(accueil|usages|fonctionnement|donnees|installer|apropos)(\/|$)/.test(loca
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#21103f">
-<title>Utiles et gratuites, six applis pour le quotidien</title>
-<meta name="description" content="Six applis au service du quotidien, pour lâcher du lest : ressentis, fêtes, foyer, réglages du téléphone, messages, projets. Vos données restent chez vous, et à vous.">
-<meta property="og:title" content="Utiles et gratuites, six applis pour le quotidien">
-<meta property="og:description" content="Six applis au service du quotidien, pour lâcher du lest : ressentis, fêtes, foyer, réglages du téléphone, messages, projets. Vos données restent chez vous, et à vous.">
+<title>Les Applications de Domino</title>
+<meta name="description" content="Six applis gratuites au service du quotidien, pour lâcher du lest : ressentis, fêtes, foyer, réglages du téléphone, messages, projets. Vos données restent chez vous, et à vous.">
+<meta property="og:title" content="Les Applications de Domino">
+<meta property="og:description" content="Six applis gratuites au service du quotidien, pour lâcher du lest : ressentis, fêtes, foyer, réglages du téléphone, messages, projets. Vos données restent chez vous, et à vous.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mailtomehome-stack.github.io/">
 <link rel="icon" href="images/icone-48.png?v=4" sizes="48x48" type="image/png">
@@ -267,6 +267,12 @@ body:not(:has(.appli[open])) .vue{--e:clamp(5px,.5vw,8px);overflow:visible;borde
  body:not(:has(.appli[open])) .ml-zone{margin-top:0}
 }
 @media (max-width:340px){.rail button{width:44px;height:44px}body:not(:has(.appli[open])) .rail{margin-inline:14px;gap:0}body:not(:has(.appli[open])) .tete span span{font-size:14px}}
+/* « Les Applications de Domino » : nom plus long, lettres plus fines, jamais contre le trèfle */
+h1{font-size:clamp(22px,min(2.28vw,5.4vh),44px)}
+body:not(:has(.appli[open])) h1{font-size:clamp(40px,min(5.1vw,12vh),92px)}
+@media (min-width:961px) and (max-width:1240px){body:has(.appli[open]) h1{font-size:28px;line-height:1.05}body:has(.appli[open]) h1 span{display:block}}
+@media (max-width:960px){h1{font-size:clamp(21px,6.9vw,52px)}body:not(:has(.appli[open])) h1{font-size:clamp(28px,9.2vw,72px)}}
+@media (max-width:620px){body:not(:has(.appli[open])) h1{font-size:clamp(26px,8.3vw,50px);line-height:1.1}}
 </style>
 </head>
 <body>
@@ -274,8 +280,8 @@ body:not(:has(.appli[open])) .vue{--e:clamp(5px,.5vw,8px);overflow:visible;borde
 <header>
  <a class="retour" href="./">Accueil</a>
  <img class="trefle" src="images/icone.svg?v=4" alt="">
- <h1><span>Utiles </span><span>et gratuites</span></h1>
- <p class="pitch">Six applis au service du quotidien, pour lâcher du lest<i class="gd"> :</i><i class="pt">.</i> <span>ressentis, fêtes, foyer, réglages du téléphone, messages, projets.</span> <b>Vos données restent chez vous, et à vous.</b></p>
+ <h1><span>Les Applications </span><span>de Domino</span></h1>
+ <p class="pitch">Six applis gratuites au service du quotidien, pour lâcher du lest<i class="gd"> :</i><i class="pt">.</i> <span>ressentis, fêtes, foyer, réglages du téléphone, messages, projets.</span> <b>Vos données restent chez vous, et à vous.</b></p>
 </header>
 <!-- Une appli = un carré, un bloc <details class="appli"> et ses teintes dans le style.
      Aucune appli ouverte : accueil. Une appli ouverte (#notenca, #coach…) : sa vue. -->
