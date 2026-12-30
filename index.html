@@ -238,6 +238,35 @@ body:has(.appli[open]) .retour::after{content:"";width:26px;height:26px;order:-1
 body:not(:has(.appli[open])) .vue{--e:clamp(5px,.5vw,8px);overflow:visible;border:var(--e) solid #171226;border-width:calc(var(--e)*2) var(--e) 0;border-radius:calc(var(--e)*4) calc(var(--e)*4) 0 0;background:#171226;box-shadow:0 0 0 1.5px #a9a3bd,0 0 0 3px #39324d,0 24px 44px -8px #0a0426b3}
 .vue>*{border-radius:calc(var(--e)*3) calc(var(--e)*3) 0 0}
 .vue::before{content:"";position:absolute;left:50%;top:calc(var(--e)*-1.25);translate:-50% 0;width:20%;height:calc(var(--e)*.45);border-radius:9px;background:#5d5676}
+/* Accueil sur téléphone : moins d'éléments, une seule chose à la fois */
+.gd,.pt{font-style:normal}.pt,.rail{display:none}
+@media (max-width:620px){
+ body:not(:has(.appli[open])) :is(.gd,.pitch span){display:none}body:not(:has(.appli[open])) .pt{display:inline}
+ body:not(:has(.appli[open])) .page{min-height:100dvh;display:flex;flex-direction:column}
+ body:not(:has(.appli[open])) header{padding:26px 22px 0;min-height:0;flex:none;display:block}
+ body:not(:has(.appli[open])) h1{font-size:clamp(38px,11.6vw,54px);line-height:1.02}
+ body:not(:has(.appli[open])) .trefle{height:min(21.5vw,110px);top:24px;right:20px}
+ body:not(:has(.appli[open])) .pitch{margin:14px 0 0;font-size:clamp(14.4px,4.5vw,18px);line-height:1.45;max-width:none;text-wrap:balance}
+ body:not(:has(.appli[open])) .pitch b{margin-top:3px}
+ body:not(:has(.appli[open])) .ml-zone{justify-content:center;gap:0 24px;padding:6px 22px max(8px,env(safe-area-inset-bottom));background:none;margin-top:auto;font-size:15px}
+ body:not(:has(.appli[open])) .b-app,body:not(:has(.appli[open])) .b-app:hover{flex:1 1 100%;order:-2;margin:0 0 4px;min-height:46px;border:0;border-radius:15px;background:#ffffff1a;box-shadow:inset 0 0 0 1px #ffffff38}
+ body:not(:has(.appli[open])) .carres{display:flex;flex:1 1 auto;height:auto;min-height:330px;max-height:640px;gap:14px;margin-top:clamp(16px,3dvh,30px);padding:4px 22px 0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:0 22px;scrollbar-width:none}
+ body:not(:has(.appli[open])) .carres::-webkit-scrollbar{display:none}
+ body:not(:has(.appli[open])) .carre,body:not(:has(.appli[open])) .carre:is(:hover,:focus-visible){flex:0 0 min(85%,350px);padding:18px 16px;border-radius:28px;scroll-snap-align:center;transform:none;box-shadow:inset 0 1.5px 0 #ffffff59,0 20px 34px -22px #0a0426}
+ body:not(:has(.appli[open])) .tete{display:grid;grid-template-columns:52px 1fr;gap:0 12px;align-items:center}
+ body:not(:has(.appli[open])) .tete>:is(svg,img){width:52px;height:52px;border-radius:14px}
+ body:not(:has(.appli[open])) .tete>span{display:block}
+ body:not(:has(.appli[open])) .tete b{font-size:22px;line-height:1.15}body:not(:has(.appli[open])) .tete span span{display:block;margin-top:3px;font-size:16px;line-height:1.3;white-space:normal}
+ body:not(:has(.appli[open])) .vue{--e:8px;top:98px;width:min(74%,232px);--h:0}
+ body:not(:has(.appli[open])) .carre:is(:hover,:focus-visible) .vue{transform:none}
+ body:not(:has(.appli[open])) .carre:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+ body:not(:has(.appli[open])) .rail{display:flex;justify-content:space-between;gap:4px;margin:14px 22px 4px;padding:0}
+ .rail button{width:48px;height:48px;padding:5px;border:0;border-radius:16px;background:none;opacity:.62;transition:opacity .25s,box-shadow .25s;cursor:pointer}
+ .rail :is(img,svg){display:block;width:100%;height:100%;border-radius:11px}
+ .rail [aria-current]{opacity:1;box-shadow:inset 0 0 0 2px #fff}.rail :focus-visible{outline:3px solid #dcc8ff;outline-offset:2px}
+ body:not(:has(.appli[open])) .ml-zone{margin-top:0}
+}
+@media (max-width:340px){.rail button{width:44px;height:44px}body:not(:has(.appli[open])) .rail{margin-inline:14px;gap:0}body:not(:has(.appli[open])) .tete span span{font-size:14px}}
 </style>
 </head>
 <body>
@@ -246,7 +275,7 @@ body:not(:has(.appli[open])) .vue{--e:clamp(5px,.5vw,8px);overflow:visible;borde
  <a class="retour" href="./">Accueil</a>
  <img class="trefle" src="images/icone.svg?v=4" alt="">
  <h1><span>Utiles </span><span>et gratuites</span></h1>
- <p class="pitch">Six applis au service du quotidien, pour lâcher du lest : <span>ressentis, fêtes, foyer, réglages du téléphone, messages, projets.</span> <b>Vos données restent chez vous, et à vous.</b></p>
+ <p class="pitch">Six applis au service du quotidien, pour lâcher du lest<i class="gd"> :</i><i class="pt">.</i> <span>ressentis, fêtes, foyer, réglages du téléphone, messages, projets.</span> <b>Vos données restent chez vous, et à vous.</b></p>
 </header>
 <!-- Une appli = un carré, un bloc <details class="appli"> et ses teintes dans le style.
      Aucune appli ouverte : accueil. Une appli ouverte (#notenca, #coach…) : sa vue. -->
@@ -258,6 +287,7 @@ body:not(:has(.appli[open])) .vue{--e:clamp(5px,.5vw,8px);overflow:visible;borde
  <a class="carre" data-appli="givremot" href="#givremot"><span class="tete"><img src="images/givremot-icone.svg" width="48" height="48" alt=""><span><b>Givremot</b><span>Le mot juste, à froid</span></span></span><span class="vue"><img src="images/givremot-scelle.webp" alt=""></span></a>
  <a class="carre" data-appli="quarante" href="#quarante"><span class="tete"><img src="images/quarante-icone.svg" width="48" height="48" alt=""><span><b>Pesidée</b><span>Une idée bien pesée</span></span></span><span class="vue"><img src="images/quarante-tri.webp?v=2" alt=""></span></a>
 </nav>
+<div class="rail" role="group" aria-label="Aller à une appli"></div>
 <main class="applis">
 <details class="appli" name="applis" id="notenca">
  <summary><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#1b2556"/><path fill="#fff" d="M144 128h64v256h-64zM304 128h64v256h-64z"/><path d="M144 128h64l160 256h-64z" fill="#76b82a"/></svg><span class="nom">Notencas</span><span class="mot">Ressentis</span></summary>
@@ -337,6 +367,13 @@ L.forEach(d=>d.querySelector('summary').addEventListener('click',e=>{e.preventDe
 document.querySelector('.retour').addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();history.pushState(null,'',location.pathname);montrer('',true)});
 addEventListener('popstate',()=>montrer(location.hash.slice(1),true));
 montrer(location.hash.slice(1));
+
+/* Téléphone : une rangée d'icônes mène à chaque tuile ; celle du milieu est marquée. */
+{const Z=document.querySelector('.carres'),R=document.querySelector('.rail'),doux=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+const B=C.map(c=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',c.querySelector('b').textContent);b.append(c.querySelector('.tete>:is(img,svg)').cloneNode(true));
+ b.onclick=()=>Z.scrollTo({left:c.offsetLeft-(Z.clientWidth-c.offsetWidth)/2,behavior:doux()});R.append(b);return b});
+const situer=()=>{const m=Z.scrollLeft+Z.clientWidth/2;let k=0,d=1e9;C.forEach((c,i)=>{const e=Math.abs(c.offsetLeft+c.offsetWidth/2-m);if(e<d-1){d=e;k=i}});if(Z.scrollLeft<4)k=0;if(Z.scrollLeft>Z.scrollWidth-Z.clientWidth-4)k=C.length-1;B.forEach((b,i)=>i===k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))};
+Z.addEventListener('scroll',situer,{passive:true});addEventListener('resize',situer);situer()}
 
 /* Mesure d'audience, sans cookie ni script extérieur : un appel à GoatCounter par affichage et par touche sur un lien « data-c ».
    ns : pas de reconnaissance du visiteur. Ni provenance, ni taille d'écran, ni adresse complète. */
