@@ -77,19 +77,8 @@ h1+p{margin-bottom:8px}.essai{margin-bottom:12px}.bouton{padding:13px 16px}.ecra
 <h2>Deux options, à toi de voir</h2>
 <ul>
 <li><b>Notification</b> : te prévenir en fin de délai, sans montrer le message.</li>
-<li><b>Icône flottante</b> : ouvrir Givremot d'un toucher, par-dessus une autre appli. Il reprend alors le texte que tu viens de couper ou de copier. Dans la version ordinaire, il ne lit ni ce que tu écris ni ce que tu sélectionnes ailleurs.</li>
+<li><b>Icône flottante</b> : ouvrir Givremot d'un toucher, par-dessus une autre appli. Il reprend alors le texte que tu viens de couper ou de copier. Il ne lit ni ce que tu écris ni ce que tu sélectionnes ailleurs.</li>
 </ul>
-
-<h2 id="directe">Version directe, à l'essai</h2>
-<p>Ici, rien à couper : pendant que tu écris, touche l'icône. Un petit menu propose de mettre ton texte au frigo ou de le brûler, sans quitter ta messagerie, et quelques secondes pour annuler.</p>
-<ul>
-<li><b>Ce qu'elle demande</b> : l'accès au service d'accessibilité d'Android, qui permet de lire l'écran. Elle ne s'en sert qu'au toucher de l'icône, pour le champ où tu écris dans une messagerie, jamais pour un mot de passe. Le texte reste sur ton téléphone.</li>
-<li><b>Android peut la refuser</b>, à cause de cette autorisation. Dans ce cas, garde la version ordinaire et ne désactive aucune protection.</li>
-<li><b>Vérifiée seulement avec les SMS</b>, pour l'instant.</li>
-<li><b>Pour revenir à la version ordinaire 0.15</b>, il faudrait désinstaller, ce qui efface les messages.</li>
-</ul>
-<p><a href="givremot-0.16-direct.apk" download>Télécharger la version directe 0.16</a>, puis coche « Icône flottante » et « L'icône prend le texte » dans les Réglages.</p>
-<p class="petit">Empreinte SHA-256 du fichier : <code>2e333cdfcad6bf1b845d562722a786e752814a5f9b772e634b052155c66a0be4</code></p>
 
 <h2>À savoir</h2>
 <ul>
@@ -99,20 +88,20 @@ h1+p{margin-bottom:8px}.essai{margin-bottom:12px}.bouton{padding:13px 16px}.ecra
 
 <h2>Tes données</h2>
 <p>L'appli ne demande pas l'accès à Internet et chiffre les messages gardés sur le téléphone. Cette page ne contient aucun outil de mesure d'audience ; son hébergeur, GitHub, reçoit les données de connexion habituelles.</p>
-<p class="petit">Empreinte SHA-256 de la version ordinaire : <code>c4244abda7b9ff4f9cfbf1ac10ecfc492117635d6de5ae55db141dc62f9e104d</code></p>
+<p class="petit">Empreinte SHA-256 du fichier : <code>c4244abda7b9ff4f9cfbf1ac10ecfc492117635d6de5ae55db141dc62f9e104d</code></p>
 <p class="petit">© 2026 Dominique Casoni. <a href="a-propos/">À propos</a> · <a href="a-propos/#mentions">Mentions légales et contact</a></p>
 </main>
 <nav class="nuit"><a href="../"><img src="../images/icone.svg?v=4" width="54" height="54" alt=""><span><b>Les Applications de Domino</b><span>Toutes les applis</span></span></a></nav>
 <script>
 /* L'appli ouvre cette page avec ?v=numéro ; la comparaison se fait ici, dans le navigateur.
-   Numéros internes : 15 pour l'ordinaire (0.15), 16 pour la directe (0.16). */
-const ORDINAIRE=15, DIRECTE=16, installee=Number(new URLSearchParams(location.search).get('v'));
+   Numéro interne de la version 0.15 : 15. */
+const DERNIERE=15, installee=Number(new URLSearchParams(location.search).get('v'));
 const etat=document.getElementById('etat'), telecharger=document.getElementById('telecharger');
-if(installee>=DIRECTE){
-  etat.textContent='Tu as déjà la dernière version directe. Rien à faire.';
+if(installee>DERNIERE){
+  etat.textContent='Ta version est plus récente que celle de cette page. Rien à faire.';
   telecharger.parentElement.hidden=true; // Android refuserait d'installer un numéro inférieur
-}else if(installee===ORDINAIRE){
-  etat.textContent='Tu as déjà la dernière version ordinaire. Si la tienne s’appelle 0.15-direct, la 0.16 directe t’attend plus bas.';
+}else if(installee===DERNIERE){
+  etat.textContent='Tu as déjà la dernière version. Rien à faire.';
   telecharger.textContent='Télécharger à nouveau la version 0.15';
 }else if(installee>0){
   etat.textContent='Une version plus récente t’attend : la 0.15. Ne désinstalle rien, elle remplace la tienne.';
