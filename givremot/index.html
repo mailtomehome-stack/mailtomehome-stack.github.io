@@ -52,8 +52,8 @@ h1+p{margin-bottom:8px}.essai{margin-bottom:12px}.bouton{padding:13px 16px}.ecra
 <a class="retour" href="../#givremot">Toutes les applis</a>
 <h1>Givremot</h1>
 <p>Une salle d'attente pour les messages qu'on risque de regretter. Tu écris, Givremot garde, puis te demande si tu y tiens encore.</p>
-<p class="essai" id="etat" role="status">Version 0.15, à l'essai, pour Android 8 et au-delà. Garde une copie de tes textes importants.</p>
-<p><a class="bouton" id="telecharger" href="givremot-0.15.apk" download>Télécharger la version 0.15</a></p>
+<p class="essai" id="etat" role="status">Version 0.17, à l'essai, pour Android 8 et au-delà. Garde une copie de tes textes importants.</p>
+<p><a class="bouton" id="telecharger" href="givremot-0.17.apk" download>Télécharger la version 0.17</a></p>
 
 <ul class="ecrans">
 <li><img src="../images/givremot-scelle.webp" width="390" height="800" alt="Message scellé, compte à rebours"><b>Garder</b>Le message reste illisible dans l'appli pendant 1, 12, 24 ou 72 heures.</li>
@@ -88,23 +88,23 @@ h1+p{margin-bottom:8px}.essai{margin-bottom:12px}.bouton{padding:13px 16px}.ecra
 
 <h2>Tes données</h2>
 <p>L'appli ne demande pas l'accès à Internet et chiffre les messages gardés sur le téléphone. Cette page ne contient aucun outil de mesure d'audience ; son hébergeur, GitHub, reçoit les données de connexion habituelles.</p>
-<p class="petit">Empreinte SHA-256 du fichier : <code>c4244abda7b9ff4f9cfbf1ac10ecfc492117635d6de5ae55db141dc62f9e104d</code></p>
+<p class="petit">Empreinte SHA-256 du fichier : <code>1b0d3fb300d00031866c75bf6f3921d6cd2bb1d06aed91a95fdf20dc312fdc4e</code></p>
 <p class="petit">© 2026 Dominique Casoni. <a href="a-propos/">À propos</a> · <a href="a-propos/#mentions">Mentions légales et contact</a></p>
 </main>
 <nav class="nuit"><a href="../"><img src="../images/icone.svg?v=4" width="54" height="54" alt=""><span><b>Les Applications de Domino</b><span>Toutes les applis</span></span></a></nav>
 <script>
 /* L'appli ouvre cette page avec ?v=numéro ; la comparaison se fait ici, dans le navigateur.
-   Numéro interne de la version 0.15 : 15. */
-const DERNIERE=15, installee=Number(new URLSearchParams(location.search).get('v'));
+   Numéro interne de la version 0.17 : 17. */
+const DERNIERE=17, installee=Number(new URLSearchParams(location.search).get('v'));
 const etat=document.getElementById('etat'), telecharger=document.getElementById('telecharger');
 if(installee>DERNIERE){
   etat.textContent='Ta version est plus récente que celle de cette page. Rien à faire.';
   telecharger.parentElement.hidden=true; // Android refuserait d'installer un numéro inférieur
 }else if(installee===DERNIERE){
   etat.textContent='Tu as déjà la dernière version. Rien à faire.';
-  telecharger.textContent='Télécharger à nouveau la version 0.15';
+  telecharger.textContent='Télécharger à nouveau la version 0.17';
 }else if(installee>0){
-  etat.textContent='Une version plus récente t’attend : la 0.15. Ne désinstalle rien, elle remplace la tienne.';
+  etat.textContent='Une version plus récente t’attend : la 0.17. Ne désinstalle rien, elle remplace la tienne.';
 }
 </script>
 </body>
