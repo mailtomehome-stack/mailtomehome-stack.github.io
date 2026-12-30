@@ -115,6 +115,8 @@ footer{padding-block:26px 50px;color:var(--dim);font-size:14px}
 
 .corr input{width:100%;max-width:170px;margin:0}
 .acts{list-style:none;margin:8px 0 0;padding:0}.acts li{border-top:1px solid var(--line)}.acts button{min-height:44px;width:100%;text-align:left;padding:8px 0}#act-q{width:100%;max-width:520px}.ces i b{background:var(--brick)}
+.voies{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(12px,2vw,24px);align-items:start}.voies.large{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}.voies .pan{margin:0}.sauts{display:flex;flex-wrap:wrap;gap:0 20px;align-items:center;max-width:none}.voies+.groupe,.voies+.pan{margin-top:32px}.voies h4{margin-top:16px}.orgs li{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:4px 20px}.orgs a{min-height:44px;display:flex;align-items:center;font-weight:600}@media(max-width:560px){.orgs li{grid-template-columns:1fr}}
+.refl li+li{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}.refl p{margin:0 0 6px}.lettre{white-space:pre-wrap;margin:0 0 16px;padding-left:18px;border-left:3px solid var(--line)}.reg{margin-top:24px}
 .accueil{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:15px}
 .ml{margin-top:10px}.ml summary{min-height:44px;display:inline-flex;align-items:center;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .barre{display:flex;justify-content:space-between;align-items:center;gap:6px 16px;margin-bottom:6px}.b-ap{margin-left:auto}.barre>*{white-space:nowrap}@media(max-width:360px){.barre{gap:10px}.barre>.accueil,.barre>.b-inst{font-size:13px}.barre>.b-inst{padding:7px 9px}}.b-inst{font-size:15px;padding:7px 14px}
@@ -160,7 +162,7 @@ figcaption{margin-top:10px;font-size:15px}figcaption b{display:block;overflow-wr
 <p>© 2026 Dominique Casoni. Cet outil, ses textes et son logiciel sont protégés par le droit d'auteur. Tous droits réservés sur les éléments dont l'auteur est titulaire. La gratuité de l'utilisation n'emporte aucune cession des droits de propriété intellectuelle.</p>
 <p>Police Schibsted Grotesk : © 2023 The Schibsted-Grotesk Project Authors, <a href="../LICENCE-schibsted-grotesk.txt">licence SIL Open Font 1.1</a>.</p>
 <p>Éditeur : Dominique Casoni, particulier, éditeur non professionnel. Contact : <a class="mail" href="#" role="button">écrire à l'éditeur</a>. Hébergement : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Mentions prévues par l'article 1-1, II, de la loi n° 2004-575 du 21 juin 2004 (LCEN).</p>
-<p>Cette page ne dépose aucun cookie et ne mesure pas l'audience. GitHub enregistre l'adresse IP des visiteurs pour sa sécurité. Version 1.3.</p></details>
+<p>Cette page ne dépose aucun cookie et ne mesure pas l'audience. GitHub enregistre l'adresse IP des visiteurs pour sa sécurité. Version 1.4.</p></details>
 </footer>
 <script>document.querySelector('.mail').addEventListener('click',function(){this.href='mai'+'lto:'+String.fromCharCode(...[121,109,53,121,109,122,71,112,116,118,107,115,112,104,116].reverse().map(c=>c-7))});
 {const B=document.getElementById('partage'),E=document.getElementById('etat'),u=B.dataset.u;if(!navigator.share)B.textContent='Copier le lien';
