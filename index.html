@@ -274,6 +274,21 @@ body:not(:has(.appli[open])) h1{font-size:clamp(40px,min(5.1vw,12vh),92px)}
 @media (max-width:960px){h1{font-size:clamp(21px,6.9vw,52px)}body:not(:has(.appli[open])) h1{font-size:clamp(28px,9.2vw,72px)}}
 @media (max-width:620px){body:not(:has(.appli[open])) h1{font-size:clamp(26px,8.3vw,50px);line-height:1.1}}
 @media (max-width:340px){body:not(:has(.appli[open])) .tete b{font-size:19px}}
+/* Ordinateur : teintes adoucies, téléphones plus petits et entiers, davantage d'air */
+@media (min-width:961px){
+ body:not(:has(.appli[open])) [data-appli=notenca]{--c1:#566acb;--c2:#4151ac}
+ body:not(:has(.appli[open])) [data-appli=coach]{--c1:#c54363;--c2:#a52a4c}
+ body:not(:has(.appli[open])) [data-appli=un-pli-d-avance]{--c1:#3274bc;--c2:#1a5b9e}
+ body:not(:has(.appli[open])) [data-appli=reglages]{--c1:#8260b9;--c2:#69489b}
+ body:not(:has(.appli[open])) [data-appli=givremot]{--c1:#b8532f;--c2:#993b17}
+ body:not(:has(.appli[open])) [data-appli=quarante]{--c1:#946932;--c2:#79511b}
+ body:not(:has(.appli[open])) .carres{gap:clamp(12px,1.7vw,32px);padding:0 clamp(28px,4vw,72px) clamp(16px,2.6vh,30px);height:max(49dvh,300px)}
+ body:not(:has(.appli[open])) .carre{border-radius:clamp(20px,1.9vw,30px);box-shadow:inset 0 1px 0 #ffffff3d,0 18px 36px -22px #0a0426b3}
+ body:not(:has(.appli[open])) .vue{--e:clamp(4px,.4vw,7px);width:min(56%,14vh);bottom:auto;border-width:calc(var(--e)*2) var(--e) calc(var(--e)*1.6);border-radius:calc(var(--e)*4);box-shadow:0 0 0 1px #a9a3bd,0 0 0 2px #39324d,0 18px 30px -12px #0a042699}
+ body:not(:has(.appli[open])) .vue>*{border-radius:calc(var(--e)*3)}
+}
+@media (min-width:1201px) and (max-height:760px){body:not(:has(.appli[open])) .vue{width:min(56%,19.5vh)}}
+@media (min-width:961px) and (max-width:1200px){body:not(:has(.appli[open])) .carres{gap:12px}body:not(:has(.appli[open])) .carre{padding:14px 10px}body:not(:has(.appli[open])) .tete b{font-size:clamp(15.5px,1.6vw,17px)}body:not(:has(.appli[open])) .tete span span{font-size:13.5px}}
 </style>
 </head>
 <body>
