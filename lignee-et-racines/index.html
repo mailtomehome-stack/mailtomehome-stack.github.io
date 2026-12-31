@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffe3d6">
+<title>Lignée &amp; racines, version d'essai</title>
+<meta name="description" content="Partir d'un souvenir, remonter aux racines, ne rien inventer. Logiciel Windows de recherche familiale, version d'essai.">
+<link rel="icon" href="../images/lignee-icone.png">
+<style>
+@font-face{font-family:Hanken;font-weight:400;font-display:swap;src:url(../polices/hanken-grotesk-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Hanken;font-weight:600;font-display:swap;src:url(../polices/hanken-grotesk-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Bodoni;font-weight:500;font-display:swap;src:url(../polices/bodoni-moda-latin-500-normal.woff2) format('woff2')}
+*{box-sizing:border-box}
+body{position:relative;margin:0;background:linear-gradient(160deg,#ffe3d6,#efdcf0 45%,#d3dcf8);color:#23234c;font:400 18px/1.5 Hanken,system-ui,sans-serif}
+body::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#7a3fb8,#2c1458 45%,#0d3b3a 80%,#34b88c)}
+main{max-width:860px;margin:auto;padding:14px 24px 56px}
+h1{font:500 clamp(38px,9vw,60px)/1.05 Bodoni,serif;letter-spacing:-.02em;margin:6px 0 10px}
+h2{font-size:22px;line-height:1.25;font-weight:600;margin:40px 0 8px}
+p,ol,ul{margin:0 0 14px;max-width:64ch;text-wrap:pretty}ol,ul{padding-left:24px}li{margin-bottom:8px}
+.devise{font-size:21px;line-height:1.4}
+.essai{font-weight:600;color:#a52c18}
+a{color:inherit;text-underline-offset:4px}a:focus-visible{outline:3px solid #23234c;outline-offset:3px}
+.retour{display:inline-flex;align-items:center;gap:9px;padding:10px 0}.retour::before{content:"";width:26px;height:26px;background:url(../images/icone.svg?v=4) center/contain no-repeat;rotate:12deg}
+.bouton{display:block;max-width:420px;padding:14px 16px;border-radius:12px;background:#b83a22;color:#fff;font-weight:600;text-align:center;text-decoration:none}.bouton:hover{background:#962b16}
+figure{margin:30px 0 0}figure img{display:block;width:100%;height:auto;border:clamp(5px,1vw,9px) solid #171226;border-radius:clamp(10px,1.8vw,18px);box-shadow:0 0 0 1.5px #a9a3bd,0 24px 40px -18px #23234c80}
+figcaption{margin-top:12px;max-width:64ch}
+.petit{font-size:15px}code{font-size:13px;overflow-wrap:anywhere}
+.nuit{padding:0 max(24px,calc(50vw - 406px));background:linear-gradient(112deg,#2c1458,#1f1046 48%,#0d3b3a);color:#fff}
+.nuit a{display:inline-flex;align-items:center;gap:16px;min-height:96px;color:#fff;text-decoration:none}.nuit img{rotate:12deg}
+.nuit b{display:block;font:500 27px/1.1 Bodoni,serif}.nuit span span{display:block;margin-top:3px;font-size:16px;color:#e6dcf8;text-decoration:underline;text-underline-offset:4px}
+.nuit a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<a class="retour" href="../#lignee">Toutes les applis</a>
+<h1>Lignée &amp; racines</h1>
+<p class="devise">Partir d'un souvenir. Remonter aux racines. Ne rien inventer.</p>
+<p>D'un parent, il reste parfois un prénom, une photo, un plat du dimanche. Six questions suffisent pour ouvrir la recherche et proposer un premier plan.</p>
+<p class="essai">Version 1.0.0, à l'essai, pour Windows 10 ou 11 en 64 bits. Gratuite pour le moment, sans compte.</p>
+<p><a class="bouton" href="LigneeEtRacines-Installation.exe" download>Télécharger pour Windows (2,2 Mo)</a></p>
+<p class="petit">Windows peut afficher un avertissement : <a href="#installer">voici pourquoi, et que faire</a>.</p>
+
+<figure><img src="../images/lignee-tableau.webp" width="1600" height="1000" alt="Tableau des indices : au centre un parent, autour de lui les questions, prouvées ou encore vides"><figcaption><b>Le tableau.</b> Chaque question a ses indices. Le trait dit ce qui est prouvé, probable, raconté ou supposé.</figcaption></figure>
+<figure><img src="../images/lignee-ligne.webp" width="1600" height="1000" loading="lazy" alt="Ligne de vie découpée en quatre chapitres, avec cinq ans sans trace"><figcaption><b>La ligne de vie.</b> Les années s'assemblent en chapitres. Un silence reste un silence, et les désaccords sont signalés.</figcaption></figure>
+<p class="petit" style="margin-top:14px">Ces écrans montrent une recherche fictive.</p>
+
+<h2>Du premier souvenir au livre de vie</h2>
+<ul>
+<li><b>Les démarches</b> : des lettres préparées pour les mairies et les archives, et des rappels pour relancer.</li>
+<li><b>Le bureau</b> : tableau des indices, arbre, ligne de vie et carte.</li>
+<li><b>Le coffre</b> : vos pièces, rangées sur votre ordinateur.</li>
+<li><b>Le livre de vie</b> : le récit de la recherche, à imprimer.</li>
+</ul>
+<p>Lieux couverts : la France, l'outre-mer et les anciennes colonies françaises.</p>
+
+<h2 id="installer">Installer</h2>
+<ol>
+<li>Téléchargez le fichier, puis ouvrez-le.</li>
+<li>L'installateur n'est pas signé : Windows peut donc afficher un avertissement. Pour continuer, choisissez « Informations complémentaires », puis « Exécuter quand même ».</li>
+<li>Laissez-vous guider.</li>
+</ol>
+
+<h2>À savoir</h2>
+<ul>
+<li>Cette version a été essayée sur un Windows virtuel. Aucun archiviste ne l'a encore relue : vérifiez chaque démarche auprès du service concerné.</li>
+<li>Gardez une sauvegarde de vos recherches. Elle tient dans un seul fichier.</li>
+</ul>
+
+<h2>Vos données</h2>
+<p>Vos recherches restent sur votre ordinateur. L'aide de Claude, une intelligence artificielle, est facultative : elle demande votre propre clé, payée à l'usage à Anthropic, avec un plafond de dépense. Si vous l'employez, les éléments concernés sont envoyés à Anthropic, avec votre accord.</p>
+<p>Cette page ne contient aucun outil de mesure d'audience ; son hébergeur, GitHub, reçoit les données de connexion habituelles.</p>
+<p class="petit">Empreinte SHA-256 du fichier : <code>ba59b305f0b49b20b2538e506396217388e0fc5cf9d1b6bd5a9bf988a5db73b5</code></p>
+<p class="petit">© 2026 Dominique Casoni. Mentions légales et contact : au bas de <a href="../">l'accueil</a>.</p>
+</main>
+<nav class="nuit"><a href="../"><img src="../images/icone.svg?v=4" width="54" height="54" alt=""><span><b>Les Applications de Domino</b><span>Toutes les applis</span></span></a></nav>
+</body>
+</html>
