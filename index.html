@@ -293,6 +293,29 @@ body:not(:has(.appli[open])) h1{font-size:clamp(40px,min(5.1vw,12vh),92px)}
 @media (min-width:961px) and (max-width:1200px){body:not(:has(.appli[open])) .carre{--t:126px}}
 @media (min-width:961px) and (max-height:800px){body:not(:has(.appli[open])) .carre{--t:126px;padding-top:14px}body:not(:has(.appli[open])) .tete{gap:7px}body:not(:has(.appli[open])) .tete>:is(svg,img){width:34px;height:34px;border-radius:10px}}
 @media (min-width:1201px) and (max-width:1380px){body:not(:has(.appli[open])) .tete span span{font-size:14px;white-space:nowrap}}
+/* « Sur quels appareils ? » : un seul en-tête, une ligne par appli, les précisions réunies en bas */
+.tetes,.np{display:none}.tiret{font-style:normal}
+#appareils .guide{font-size:15px;line-height:1.35;margin:0}
+#appareils .savoir{margin-top:4px;padding-top:16px;border-top:1px solid #2a1c4438}
+#appareils .savoir h3{font-size:16px}
+#appareils .savoir ul{margin:8px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px 32px}
+#appareils .savoir li{display:block;padding:0;border:0;font-size:14.5px;line-height:1.4}
+#appareils .savoir b{display:block;font-weight:600}
+#appareils .savoir a{color:inherit;text-underline-offset:3px}
+@media (min-width:861px){
+ #appareils .tetes{display:grid;grid-template-columns:repeat(4,1fr);gap:0 14px;margin:clamp(8px,1.4vw,18px) 164px 0 254px;padding-bottom:9px;font-size:15px;font-weight:600}
+ #appareils .tetes+ul{margin-top:0}
+ #appareils .tetes+ul>li{min-height:71px;padding:12px 0}
+ #appareils dt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #appareils dl{align-items:center}#appareils dd{font-size:15px}
+ #appareils .np{display:inline;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ li:not(:has(dl)) .qui{grid-column:auto}
+}
+@media (max-width:860px){
+ #appareils .tiret{display:none}#appareils .np{display:inline}
+ #appareils .guide{grid-column:1/-1;grid-row:2}
+ #appareils .savoir ul{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -367,15 +390,21 @@ body:not(:has(.appli[open])) h1{font-size:clamp(40px,min(5.1vw,12vh),92px)}
 </dialog>
 <dialog id="appareils" aria-labelledby="t-app">
 <div class="haut"><h2 id="t-app">Sur quels appareils ?</h2><button type="button" class="fermer" aria-label="Fermer">Fermer</button></div>
+<div class="tetes" aria-hidden="true"><span>iPhone, iPad</span><span>Android</span><span>Windows</span><span>Mac</span></div>
 <ul>
- <li><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#1b2556"/><path fill="#fff" d="M144 128h64v256h-64zM304 128h64v256h-64z"/><path d="M144 128h64l160 256h-64z" fill="#76b82a"/></svg><div class="qui"><h3>Notencas</h3><p>Depuis le navigateur</p></div><dl><div><dt>iPhone, iPad</dt><dd>Avec Safari</dd></div><div><dt>Android</dt><dd>Avec Chrome</dd></div><div><dt>Windows</dt><dd>Avec Chrome ou Edge : icône d'installation, à droite de l'adresse</dd></div><div><dt>Mac</dt><dd>Avec Safari ou Chrome</dd></div></dl><a class="ouvrir" style="--c:#4056c8" data-c="notencas-installer" href="notenca/?installer">Installer<span class="vh"> Notencas</span></a></li>
- <li><img src="images/coach-des-fetes.png" alt=""><div class="qui"><h3>Coach des fêtes</h3><p>Depuis le navigateur</p></div><dl><div><dt>iPhone, iPad</dt><dd>Avec Safari</dd></div><div><dt>Android</dt><dd>Avec Chrome</dd></div><div><dt>Windows</dt><dd>Avec Chrome ou Edge<br><a data-c="coach-version-pc" href="coach-des-fetes/?windows">Version PC, avec liaison mobile</a></dd></div><div><dt>Mac</dt><dd>Avec Safari ou Chrome</dd></div></dl><a class="ouvrir" style="--c:#a3134b" data-c="coach-installer" href="coach-des-fetes/?installer">Installer<span class="vh"> Coach des fêtes</span></a></li>
- <li><img src="images/un-pli-d-avance.png?v=4" alt=""><div class="qui"><h3>Un pli d’avance</h3><p>Licence à demander</p></div><dl><div class=non><dt>iPhone, iPad</dt><dd>Non proposé</dd></div><div><dt>Android</dt><dd>Copie en lecture</dd></div><div><dt>Windows</dt><dd>Appli complète</dd></div><div class=non><dt>Mac</dt><dd>Non proposé</dd></div></dl><a class="ouvrir" style="--c:#0f3f9c" data-c="un-pli-d-avance-telecharger" href="un-pli-d-avance/#telecharger">Télécharger<span class="vh"> Un pli d’avance</span></a></li>
- <li><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#4a3a6b"/><g stroke-linecap="round" stroke-width="34"><path stroke="#a898d0" d="M136 176h240M136 256h240M136 336h240"/><path stroke="#fff" stroke-width="76" d="M310 176h.1M200 256h.1M286 336h.1"/></g></svg><div class="qui"><h3>Réglages mobile</h3><p>Rien à installer : le guide se lit dans le navigateur.</p></div><a class="ouvrir" style="--c:#6d47b0" data-c="reglages-ouvrir" href="reglages-mobile/">Ouvrir<span class="vh"> le guide Réglages mobile</span></a></li>
- <li><img src="images/givremot-icone.svg" width="48" height="48" alt=""><div class="qui"><h3>Givremot</h3><p>Version d'essai</p></div><dl><div class=non><dt>iPhone, iPad</dt><dd>Non proposé</dd></div><div><dt>Android</dt><dd>Android 8 et au-delà</dd></div><div class=non><dt>Windows</dt><dd>Non proposé</dd></div><div class=non><dt>Mac</dt><dd>Non proposé</dd></div></dl><a class="ouvrir" style="--c:#b5371c" data-c="givremot-telecharger" href="givremot/">Télécharger<span class="vh"> Givremot</span></a></li>
- <li><img src="images/quarante-icone.svg" width="48" height="48" alt=""><div class="qui"><h3>Pesidée</h3><p>Logiciel, ou depuis le navigateur</p></div><dl><div><dt>iPhone, iPad</dt><dd>Avec Safari</dd></div><div><dt>Android</dt><dd>Avec Chrome</dd></div><div><dt>Windows</dt><dd>Logiciel, Windows 10 ou 11</dd></div><div><dt>Mac</dt><dd>Logiciel, macOS 14.5 ou plus récent</dd></div></dl><a class="ouvrir" style="--c:#8a5212" data-c="pesidee-installer" href="40-questions/?installer">Installer<span class="vh"> Pesidée</span></a></li>
+ <li><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#1b2556"/><path fill="#fff" d="M144 128h64v256h-64zM304 128h64v256h-64z"/><path d="M144 128h64l160 256h-64z" fill="#76b82a"/></svg><div class="qui"><h3>Notencas</h3><p>Depuis le navigateur</p></div><dl><div><dt>iPhone, iPad</dt><dd>Safari</dd></div><div><dt>Android</dt><dd>Chrome</dd></div><div><dt>Windows</dt><dd>Chrome ou Edge</dd></div><div><dt>Mac</dt><dd>Safari ou Chrome</dd></div></dl><a class="ouvrir" style="--c:#4056c8" data-c="notencas-installer" href="notenca/?installer">Installer<span class="vh"> Notencas</span></a></li>
+ <li><img src="images/coach-des-fetes.png" alt=""><div class="qui"><h3>Coach des fêtes</h3><p>Depuis le navigateur</p></div><dl><div><dt>iPhone, iPad</dt><dd>Safari</dd></div><div><dt>Android</dt><dd>Chrome</dd></div><div><dt>Windows</dt><dd>Chrome ou Edge</dd></div><div><dt>Mac</dt><dd>Safari ou Chrome</dd></div></dl><a class="ouvrir" style="--c:#a3134b" data-c="coach-installer" href="coach-des-fetes/?installer">Installer<span class="vh"> Coach des fêtes</span></a></li>
+ <li><img src="images/un-pli-d-avance.png?v=4" alt=""><div class="qui"><h3>Un pli d’avance</h3><p>Licence à demander</p></div><dl><div class=non><dt>iPhone, iPad</dt><dd><i class="tiret" aria-hidden="true">–</i><span class="np">Non proposé</span></dd></div><div><dt>Android</dt><dd>Copie en lecture</dd></div><div><dt>Windows</dt><dd>Appli complète</dd></div><div class=non><dt>Mac</dt><dd><i class="tiret" aria-hidden="true">–</i><span class="np">Non proposé</span></dd></div></dl><a class="ouvrir" style="--c:#0f3f9c" data-c="un-pli-d-avance-telecharger" href="un-pli-d-avance/#telecharger">Télécharger<span class="vh"> Un pli d’avance</span></a></li>
+ <li><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#4a3a6b"/><g stroke-linecap="round" stroke-width="34"><path stroke="#a898d0" d="M136 176h240M136 256h240M136 336h240"/><path stroke="#fff" stroke-width="76" d="M310 176h.1M200 256h.1M286 336h.1"/></g></svg><div class="qui"><h3>Réglages mobile</h3><p>Rien à installer</p></div><p class="guide">Le guide se lit dans le navigateur.</p><a class="ouvrir" style="--c:#6d47b0" data-c="reglages-ouvrir" href="reglages-mobile/">Ouvrir<span class="vh"> le guide Réglages mobile</span></a></li>
+ <li><img src="images/givremot-icone.svg" width="48" height="48" alt=""><div class="qui"><h3>Givremot</h3><p>Version d'essai</p></div><dl><div class=non><dt>iPhone, iPad</dt><dd><i class="tiret" aria-hidden="true">–</i><span class="np">Non proposé</span></dd></div><div><dt>Android</dt><dd>Dès Android 8</dd></div><div class=non><dt>Windows</dt><dd><i class="tiret" aria-hidden="true">–</i><span class="np">Non proposé</span></dd></div><div class=non><dt>Mac</dt><dd><i class="tiret" aria-hidden="true">–</i><span class="np">Non proposé</span></dd></div></dl><a class="ouvrir" style="--c:#b5371c" data-c="givremot-telecharger" href="givremot/">Télécharger<span class="vh"> Givremot</span></a></li>
+ <li><img src="images/quarante-icone.svg" width="48" height="48" alt=""><div class="qui"><h3>Pesidée</h3><p>Logiciel ou navigateur</p></div><dl><div><dt>iPhone, iPad</dt><dd>Safari</dd></div><div><dt>Android</dt><dd>Chrome</dd></div><div><dt>Windows</dt><dd>Logiciel</dd></div><div><dt>Mac</dt><dd>Logiciel</dd></div></dl><a class="ouvrir" style="--c:#8a5212" data-c="pesidee-installer" href="40-questions/?installer">Installer<span class="vh"> Pesidée</span></a></li>
 </ul>
-<p class="bas">Sur Mac, Safari demande macOS Sonoma 14 ou plus récent. La copie Android d'« Un pli d’avance » se relie à l'ordinateur Windows où l'appli est installée.</p>
+<section class="savoir"><h3>Bon à savoir</h3><ul>
+ <li><b>Sur ordinateur</b> Sous Windows, l'icône d'installation de Notencas se trouve à droite de l'adresse. Sur Mac, Safari demande macOS Sonoma 14 ou plus récent.</li>
+ <li><b>Coach des fêtes</b> Il existe aussi une <a data-c="coach-version-pc" href="coach-des-fetes/?windows">version PC, avec liaison mobile</a>.</li>
+ <li><b>Un pli d’avance</b> La copie Android se relie à l'ordinateur Windows où l'appli est installée.</li>
+ <li><b>Pesidée</b> Le logiciel demande Windows 10 ou 11, ou macOS 14.5 ou plus récent.</li>
+</ul></section>
 </dialog>
 <script>
 document.querySelectorAll('.mail').forEach(m=>m.onclick=function(){this.href='mai'+'lto:'+String.fromCharCode(...[121,109,53,121,109,122,71,112,116,118,107,115,112,104,116].reverse().map(c=>c-7))});
