@@ -9,9 +9,9 @@ if(/^#(accueil|usages|fonctionnement|donnees|installer|apropos)(\/|$)/.test(loca
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#21103f">
 <title>Les Applications de Domino</title>
-<meta name="description" content="Six applis gratuites au service du quotidien, pour lâcher du lest : ressentis, fêtes, foyer, réglages du téléphone, messages, projets. Vos données restent chez vous, et à vous.">
+<meta name="description" content="Sept applis gratuites au service du quotidien, pour lâcher du lest : ressentis, fêtes, foyer, réglages du téléphone, messages, projets, histoire familiale. Vos données restent chez vous, et à vous.">
 <meta property="og:title" content="Les Applications de Domino">
-<meta property="og:description" content="Six applis gratuites au service du quotidien, pour lâcher du lest : ressentis, fêtes, foyer, réglages du téléphone, messages, projets. Vos données restent chez vous, et à vous.">
+<meta property="og:description" content="Sept applis gratuites au service du quotidien, pour lâcher du lest : ressentis, fêtes, foyer, réglages du téléphone, messages, projets, histoire familiale. Vos données restent chez vous, et à vous.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mailtomehome-stack.github.io/">
 <link rel="icon" href="images/icone-48.png?v=4" sizes="48x48" type="image/png">
@@ -317,6 +317,30 @@ body:not(:has(.appli[open])) h1{font-size:clamp(40px,min(5.1vw,12vh),92px)}
  #appareils .savoir ul{grid-template-columns:1fr}
 }
 </style>
+<style>
+/* « Lignée & racines », septième appli : teintes, écran d'ordinateur dans la tuile, rangée de sept. */
+body:has(#lignee[open]){--f:#d9ebe5;--e:#123a34;--b:#1c6b5e;--bh:#12524a}
+#lignee,[data-appli=lignee]{--s:radial-gradient(80% 60% at 95% 0,#e0795f,transparent 72%),radial-gradient(70% 45% at 5% 100%,#4a4aa0,transparent 75%),#1c5c54;--c1:#238272;--c2:#17604f}
+#lignee .ordi img{height:auto}
+body:not(:has(.appli[open])) .vue.ecran{--e:clamp(4px,.45vw,7px);border-width:var(--e);border-radius:calc(var(--e)*2.2)}
+body:not(:has(.appli[open])) .vue.ecran>*{border-radius:calc(var(--e)*1.2)}
+.vue.ecran::before{display:none}
+@media (min-width:961px){
+ body:not(:has(.appli[open])) .carres{grid-template-columns:repeat(7,1fr);gap:clamp(8px,1.3vw,26px)}
+ body:not(:has(.appli[open])) .carre{padding-inline:clamp(8px,.95vw,20px)}
+ body:not(:has(.appli[open])) .tete b{font-size:clamp(13px,12.4cqw,25px);white-space:nowrap}
+ body:not(:has(.appli[open])) .tete span span{display:block;margin-top:2px;line-height:1.3;font-size:clamp(13px,10.6cqw,17px);white-space:normal}
+ body:not(:has(.appli[open])) .vue.ecran{width:min(100cqw,(100cqh - var(--t))*1.6)}
+}
+@media (min-width:621px) and (max-width:960px){
+ body:not(:has(.appli[open])) .carres{height:max(66dvh,560px)}
+ body:not(:has(.appli[open])) .vue.ecran{width:min(56%,48vh)}
+}
+@media (max-width:620px){
+ body:not(:has(.appli[open])) .vue.ecran{--e:7px;top:30%;width:92%}
+ .rail button{flex:0 1 48px;width:auto;height:auto;aspect-ratio:1}
+}
+</style>
 </head>
 <body>
 <div class="page">
@@ -324,7 +348,7 @@ body:not(:has(.appli[open])) h1{font-size:clamp(40px,min(5.1vw,12vh),92px)}
  <a class="retour" href="./">Accueil</a>
  <img class="trefle" src="images/icone.svg?v=4" alt="">
  <h1><span>Les Applications </span><span>de Domino</span></h1>
- <p class="pitch">Six applis gratuites au service du quotidien, pour lâcher du lest<i class="gd"> :</i><i class="pt">.</i> <span>ressentis, fêtes, foyer, réglages du téléphone, messages, projets.</span> <b>Vos données restent chez vous, et à vous.</b></p>
+ <p class="pitch">Sept applis gratuites au service du quotidien, pour lâcher du lest<i class="gd"> :</i><i class="pt">.</i> <span>ressentis, fêtes, foyer, réglages du téléphone, messages, projets, histoire familiale.</span> <b>Vos données restent chez vous, et à vous.</b></p>
 </header>
 <!-- Une appli = un carré, un bloc <details class="appli"> et ses teintes dans le style.
      Aucune appli ouverte : accueil. Une appli ouverte (#notenca, #coach…) : sa vue. -->
@@ -335,6 +359,7 @@ body:not(:has(.appli[open])) h1{font-size:clamp(40px,min(5.1vw,12vh),92px)}
  <a class="carre" data-appli="reglages" href="#reglages"><span class="tete"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#4a3a6b"/><g stroke-linecap="round" stroke-width="34"><path stroke="#a898d0" d="M136 176h240M136 256h240M136 336h240"/><path stroke="#fff" stroke-width="76" d="M310 176h.1M200 256h.1M286 336h.1"/></g></svg><span><b>Réglages mobile</b><span>Des réglages limpides</span></span></span><span class="vue"><img src="images/reglages-dessin.svg" alt=""></span></a>
  <a class="carre" data-appli="givremot" href="#givremot"><span class="tete"><img src="images/givremot-icone.svg" width="48" height="48" alt=""><span><b>Givremot</b><span>Le mot juste, à froid</span></span></span><span class="vue"><img src="images/givremot-scelle.webp" alt=""></span></a>
  <a class="carre" data-appli="quarante" href="#quarante"><span class="tete"><img src="images/quarante-icone.svg" width="48" height="48" alt=""><span><b>Pesidée</b><span>Une idée bien pesée</span></span></span><span class="vue"><img src="images/quarante-tri.webp?v=2" alt=""></span></a>
+ <a class="carre" data-appli="lignee" href="#lignee"><span class="tete"><img src="images/lignee-icone.png" width="48" height="48" alt=""><span><b>Lignée &amp; racines</b><span>Du souvenir aux racines</span></span></span><span class="vue ecran"><img src="images/lignee-vignette.webp" alt=""></span></a>
 </nav>
 <div class="rail" role="group" aria-label="Aller à une appli"></div>
 <main class="applis">
@@ -368,6 +393,11 @@ body:not(:has(.appli[open])) h1{font-size:clamp(40px,min(5.1vw,12vh),92px)}
  <div class="texte"><p>Un projet d'activité en tête, ou l'envie d'en trouver un ? Quarante questions font ressortir ce qui vous convient, puis en montrent les atouts, les obstacles et les parades.</p><p class="bon">Gratuit, en accès libre. Vos réponses restent dans votre navigateur. Ne prédit pas la réussite et ne remplace ni juriste ni comptable.</p><div class="liens"><a class="ouvrir" data-c="pesidee-ouvrir" href="40-questions/" aria-describedby="b-quarante-0">Ouvrir Pesidée</a><a data-c="pesidee-telecharger" href="40-questions/?installer" aria-describedby="b-quarante-1">Télécharger</a><button class="info" type="button" aria-expanded="false" aria-label="Où mènent les boutons de Pesidée">i</button><div class="bulle" hidden><p id="b-quarante-0"><b>Ouvrir</b> lance l'outil dans votre navigateur, sans rien installer. Vos réponses restent dans ce navigateur ; vous pouvez les effacer depuis le journal.</p><p id="b-quarante-1"><b>Télécharger</b> propose le logiciel pour Windows et Mac, et l'appli à installer sur votre téléphone. Tous s'ouvrent sans connexion.</p></div></div></div>
  <div class="scene"><div class="tel ar"><img src="images/quarante-scenarios.webp?v=2" width="600" height="1231" alt="Pesidée, scénarios classés"></div><div class="tel av"><img src="images/quarante-tri.webp?v=2" width="600" height="1231" alt="Pesidée, tri des modèles d'activité"></div></div>
 </details>
+<details class="appli" name="applis" id="lignee">
+ <summary><img src="images/lignee-icone.png" width="48" height="48" alt=""><span class="nom">Lignée &amp; racines</span><span class="mot">Famille</span></summary>
+ <div class="texte"><p>D'un parent, il reste parfois un prénom, une photo. Six questions ouvrent la recherche, puis chaque découverte trouve sa place : indices, arbre, ligne de vie, carte. Au bout du chemin, un livre de vie à imprimer.</p><p class="bon">Gratuit pour le moment, pour Windows. Version d'essai, qu'aucun archiviste n'a relue. Vos recherches restent sur votre ordinateur, sauf si vous choisissez l'aide de Claude.</p><div class="liens"><a class="ouvrir" data-c="lignee-decouvrir" href="lignee-et-racines/" aria-describedby="b-lignee-0">Découvrir Lignée &amp; racines</a><button class="info" type="button" aria-expanded="false" aria-label="Où mènent les boutons de Lignée &amp; racines">i</button><div class="bulle" hidden><p id="b-lignee-0"><b>Découvrir</b> mène à la présentation en images, puis au téléchargement pour Windows.</p></div></div></div>
+ <div class="scene"><div class="ordi"><img src="images/lignee-tableau.webp" width="1600" height="1000" alt="Lignée &amp; racines, tableau des indices d'une recherche fictive"></div></div>
+</details>
 </main>
 <footer class="ml-zone">
  <button type="button" class="b-app" aria-haspopup="dialog">Installer : <span>sur </span>quels appareils ?</button>
@@ -375,7 +405,7 @@ body:not(:has(.appli[open])) h1{font-size:clamp(40px,min(5.1vw,12vh),92px)}
  <details class="ml"><summary>Mentions et vie privée</summary>
  <p>Éditeur : Dominique Casoni, particulier, éditeur non professionnel. Contact : <a class="mail" href="#" role="button">écrire à l'éditeur</a>. Hébergement : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Mentions prévues par l'article 1-1, II, de la loi n° 2004-575 du 21 juin 2004 (LCEN).</p>
  <p>Les écrans présentés contiennent des données fictives. GitHub enregistre l'adresse IP des visiteurs pour sa sécurité.</p>
- <p id="mesure"><b>Mesure d'audience.</b> Pour savoir quelles applis rendent service, cette page compte ses affichages et les touches sur les boutons des six applis : « Ouvrir », « Découvrir », « Installer », « Télécharger », « Version PC ». Ni cookie, ni profil, ni suivi d'un site à l'autre : seulement des totaux, conservés 25 mois. Rien de ce que vous écrivez dans les applis n'est transmis par ce comptage. Il passe par <a href="https://www.goatcounter.com/help/privacy" rel="noreferrer">GoatCounter</a>, service tenu en Irlande, aux serveurs en Finlande et en Allemagne : il reçoit votre adresse IP et le nom de votre navigateur, comme tout site visité, et déclare ne pas les conserver. Ce comptage repose sur l'intérêt légitime de l'éditeur. Vous pouvez vous y opposer ici, ou <a class="mail" href="#" role="button">écrire à l'éditeur</a> pour exercer vos droits, et saisir la <a href="https://www.cnil.fr" rel="noreferrer">CNIL</a>.</p>
+ <p id="mesure"><b>Mesure d'audience.</b> Pour savoir quelles applis rendent service, cette page compte ses affichages et les touches sur les boutons des sept applis : « Ouvrir », « Découvrir », « Installer », « Télécharger », « Version PC ». Ni cookie, ni profil, ni suivi d'un site à l'autre : seulement des totaux, conservés 25 mois. Rien de ce que vous écrivez dans les applis n'est transmis par ce comptage. Il passe par <a href="https://www.goatcounter.com/help/privacy" rel="noreferrer">GoatCounter</a>, service tenu en Irlande, aux serveurs en Finlande et en Allemagne : il reçoit votre adresse IP et le nom de votre navigateur, comme tout site visité, et déclare ne pas les conserver. Ce comptage repose sur l'intérêt légitime de l'éditeur. Vous pouvez vous y opposer ici, ou <a class="mail" href="#" role="button">écrire à l'éditeur</a> pour exercer vos droits, et saisir la <a href="https://www.cnil.fr" rel="noreferrer">CNIL</a>.</p>
  <p><button type="button" class="b-non" aria-pressed="false">Ne pas me compter</button> <span class="dit-non" role="status"></span></p></details>
 </footer>
 </div>
@@ -398,12 +428,14 @@ body:not(:has(.appli[open])) h1{font-size:clamp(40px,min(5.1vw,12vh),92px)}
  <li><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#4a3a6b"/><g stroke-linecap="round" stroke-width="34"><path stroke="#a898d0" d="M136 176h240M136 256h240M136 336h240"/><path stroke="#fff" stroke-width="76" d="M310 176h.1M200 256h.1M286 336h.1"/></g></svg><div class="qui"><h3>Réglages mobile</h3><p>Rien à installer</p></div><p class="guide">Le guide se lit dans le navigateur.</p><a class="ouvrir" style="--c:#6d47b0" data-c="reglages-ouvrir" href="reglages-mobile/">Ouvrir<span class="vh"> le guide Réglages mobile</span></a></li>
  <li><img src="images/givremot-icone.svg" width="48" height="48" alt=""><div class="qui"><h3>Givremot</h3><p>Version d'essai</p></div><dl><div class=non><dt>iPhone, iPad</dt><dd><i class="tiret" aria-hidden="true">–</i><span class="np">Non proposé</span></dd></div><div><dt>Android</dt><dd>Dès Android 8</dd></div><div class=non><dt>Windows</dt><dd><i class="tiret" aria-hidden="true">–</i><span class="np">Non proposé</span></dd></div><div class=non><dt>Mac</dt><dd><i class="tiret" aria-hidden="true">–</i><span class="np">Non proposé</span></dd></div></dl><a class="ouvrir" style="--c:#b5371c" data-c="givremot-telecharger" href="givremot/">Télécharger<span class="vh"> Givremot</span></a></li>
  <li><img src="images/quarante-icone.svg" width="48" height="48" alt=""><div class="qui"><h3>Pesidée</h3><p>Logiciel ou navigateur</p></div><dl><div><dt>iPhone, iPad</dt><dd>Safari</dd></div><div><dt>Android</dt><dd>Chrome</dd></div><div><dt>Windows</dt><dd>Logiciel</dd></div><div><dt>Mac</dt><dd>Logiciel</dd></div></dl><a class="ouvrir" style="--c:#8a5212" data-c="pesidee-installer" href="40-questions/?installer">Installer<span class="vh"> Pesidée</span></a></li>
+ <li><img src="images/lignee-icone.png" width="48" height="48" alt=""><div class="qui"><h3>Lignée &amp; racines</h3><p>Version d'essai</p></div><dl><div class=non><dt>iPhone, iPad</dt><dd><i class="tiret" aria-hidden="true">–</i><span class="np">Non proposé</span></dd></div><div class=non><dt>Android</dt><dd><i class="tiret" aria-hidden="true">–</i><span class="np">Non proposé</span></dd></div><div><dt>Windows</dt><dd>Logiciel</dd></div><div class=non><dt>Mac</dt><dd><i class="tiret" aria-hidden="true">–</i><span class="np">Non proposé</span></dd></div></dl><a class="ouvrir" style="--c:#1c6b5e" data-c="lignee-telecharger" href="lignee-et-racines/#installer">Télécharger<span class="vh"> Lignée &amp; racines</span></a></li>
 </ul>
 <section class="savoir"><h3>Bon à savoir</h3><ul>
  <li><b>Sur ordinateur</b> Sous Windows, l'icône d'installation de Notencas se trouve à droite de l'adresse. Sur Mac, Safari demande macOS Sonoma 14 ou plus récent.</li>
  <li><b>Coach des fêtes</b> Il existe aussi une <a data-c="coach-version-pc" href="coach-des-fetes/?windows">version PC, avec liaison mobile</a>.</li>
  <li><b>Un pli d’avance</b> La copie Android se relie à l'ordinateur Windows où l'appli est installée.</li>
  <li><b>Pesidée</b> Le logiciel demande Windows 10 ou 11, ou macOS 14.5 ou plus récent.</li>
+ <li><b>Lignée &amp; racines</b> Le logiciel demande Windows 10 ou 11, en 64 bits.</li>
 </ul></section>
 </dialog>
 <script>
