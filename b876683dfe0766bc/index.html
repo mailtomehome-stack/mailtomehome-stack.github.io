@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#121415">
+<title>Téléchargement</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Hanken;font-weight:400;font-display:swap;src:url(../polices/hanken-grotesk-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Hanken;font-weight:600;font-display:swap;src:url(../polices/hanken-grotesk-latin-600-normal.woff2) format('woff2')}
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#121415;color:#edeae3;font:400 18px/1.55 Hanken,system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:clamp(28px,7vw,72px) 20px 56px}
+.icone{display:block;border-radius:16px;margin-bottom:22px}
+h1{font-size:clamp(34px,8vw,50px);line-height:1.05;letter-spacing:-.025em;margin:0 0 8px}
+h2{font-size:24px;line-height:1.2;margin:0 0 6px}p{margin:0 0 12px;text-wrap:pretty}.v{color:#b3b6b2}
+section{border-top:1px solid #3a4144;margin-top:30px;padding-top:26px}
+button{display:block;width:100%;min-height:56px;margin:16px 0;padding:12px 20px;border:0;border-radius:6px;background:#ece8df;color:#15181a;font:inherit;font-weight:600;line-height:1.3;cursor:pointer}
+button:hover{background:#fff}button:disabled{opacity:.6;cursor:default}:focus-visible{outline:3px solid #ff5a45;outline-offset:3px}
+</style>
+</head>
+<body>
+<main id="m" aria-live="polite"><p>Ouverture…</p></main>
+<script>
+const m=document.getElementById('m');
+const lire=async(n,cle)=>{
+  const r=await fetch(n+'.bin',{cache:'no-cache'});if(!r.ok)throw Error('reseau');
+  const d=new Uint8Array(await r.arrayBuffer());
+  return crypto.subtle.decrypt({name:'AES-GCM',iv:d.subarray(0,12)},cle,d.subarray(12));
+};
+const ouvrir=async()=>{
+  let cle;
+  try{
+    const b=Uint8Array.from(atob(location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+    cle=await crypto.subtle.importKey('raw',b,'AES-GCM',false,['decrypt']);
+    m.innerHTML=new TextDecoder().decode(await lire(0,cle));
+  }catch(e){
+    m.innerHTML='<h1>Page fermée</h1><p></p>';
+    m.lastChild.textContent=e.message==='reseau'||e instanceof TypeError?'Le chargement a échoué. Vérifiez votre connexion, puis rechargez la page.':'L’adresse est incomplète. Reprenez le lien entier, jusqu’au dernier caractère.';
+    return;
+  }
+  for(const b of m.querySelectorAll('button'))b.onclick=async()=>{
+    const t=b.textContent;b.disabled=true;b.textContent='Préparation…';
+    try{
+      const u=URL.createObjectURL(new Blob([await lire(b.dataset.f,cle)],{type:b.dataset.t}));
+      const a=document.createElement('a');a.href=u;a.download=b.dataset.n;document.body.append(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(u),6e5);b.textContent=t;
+    }catch{b.textContent='Échec : réessayer'}
+    b.disabled=false;
+  };
+};
+addEventListener('hashchange',ouvrir);ouvrir();
+</script>
+</body>
+</html>
