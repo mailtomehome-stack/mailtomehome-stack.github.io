@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b3532">
+<meta name="theme-color" content="#064a46">
 <meta name="description" content="Notencas, carnet personnel et gratuit : notez vos ressentis et leur intensité au fil des jours, puis retrouvez-les réunis en un relevé clair. Vos notes restent sur votre appareil. Aucun diagnostic.">
 <title>Notencas, le carnet de vos ressentis</title>
 <link rel="icon" href="../images/notenca-icone.svg?v=2" type="image/svg+xml">
 <style>
-:root{--night:#0b3532;--night2:#14504b;--line:#33817b;--ink:#fffaf0;--mute:#cde5e1;--acc:#ffb59e;--accink:#ffffff;--paper:#fff8ea;--pink:#123f3c;--pmute:#47625f}
+:root{--night:#064a46;--night2:#14504b;--line:#33817b;--ink:#fffaf0;--mute:#cde5e1;--acc:#ffb59e;--accink:#ffffff;--paper:#fff8ea;--pink:#123f3c;--pmute:#47625f}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
 body{background:var(--night);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;min-height:100dvh;overflow-x:clip}
@@ -205,13 +205,41 @@ header .brand{margin-right:auto}
 @media (min-width:861px) and (max-width:1180px){.toutes span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.toutes{min-width:44px;justify-content:center}nav.top a{padding-inline:9px}}
 @media (min-width:861px) and (max-width:1000px){nav.top{gap:0}nav.top a{padding-inline:6px;font-size:14.5px;white-space:nowrap}header .wrap{gap:8px}.brand{font-size:19px}}
 @media (max-width:340px){.toutes{font-size:14px;gap:6px}.toutes img{width:22px;height:22px}header .wrap{gap:10px}}
-body{isolation:isolate;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-22 -29 44 40'%3E%3Cg transform='rotate(-32)'%3E%3Cpath d='M0 0C6.01 -5.80 10.70 -10.91 13.41 -16.99A7.9 7.9 0 0 0 0 -25.11A7.9 7.9 0 0 0 -13.41 -16.99C-10.70 -10.91 -6.01 -5.80 0 0z' fill='%23fff' fill-opacity='.035'/%3E%3Cpath d='M0 0C6.01 -5.80 10.70 -10.91 13.41 -16.99A7.9 7.9 0 0 0 0 -25.11z' fill='%23000' fill-opacity='.10'/%3E%3C/g%3E%3C/svg%3E") calc(100% + 12vw) 30%/min(980px,120vw) no-repeat,var(--night)}
+body{isolation:isolate;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-22 -29 44 40'%3E%3Cg transform='rotate(-32)'%3E%3Cpath d='M0 0C6.01 -5.80 10.70 -10.91 13.41 -16.99A7.9 7.9 0 0 0 0 -25.11A7.9 7.9 0 0 0 -13.41 -16.99C-10.70 -10.91 -6.01 -5.80 0 0z' fill='%23fff' fill-opacity='.035'/%3E%3Cpath d='M0 0C6.01 -5.80 10.70 -10.91 13.41 -16.99A7.9 7.9 0 0 0 0 -25.11z' fill='%23000' fill-opacity='.10'/%3E%3C/g%3E%3C/svg%3E") calc(100% + 12vw) 30%/min(980px,120vw) no-repeat,radial-gradient(90% 80% at 100% 0,#0e7a71,transparent 70%),radial-gradient(70% 60% at 0 100%,#0b7d74,transparent 75%),var(--night)}
 .btn.pri{border-color:#c43c25;background:linear-gradient(112deg,#c43c25 0 64%,#b23420 64.3%)}
 .card,.uses{background:linear-gradient(112deg,#1c645f 0 62%,var(--night2) 62.2%)}
 /* En-tête resserré */
 @media (min-width:861px){h1,#accueil h1{font-size:clamp(32px,min(2.8vw,5.6vh),50px);margin-bottom:.4em}h1 em{display:block}}
 @media (min-width:600px) and (max-width:860px) and (min-height:801px){h1,#accueil h1{font-size:36px;margin-bottom:14px}}
 @media (min-width:900px){#installer .two{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Téléphone : le contenu occupe la largeur et la hauteur */
+@media (max-width:599px){
+ main{align-items:stretch} main>.wrap{display:flex} section{display:flex;flex-direction:column}
+ #accueil .hero{flex:1;grid-template-rows:auto minmax(0,1fr)}
+ #accueil .btns{display:grid;grid-template-columns:1fr auto} #accueil .btn{padding-inline:clamp(6px,3vw,13px);font-size:clamp(13.5px,3.85vw,15.5px);white-space:nowrap;min-height:50px}
+ #accueil .tags{gap:7px}
+ .brand img{width:38px;height:38px} #donnees .note{margin-top:8px}
+ .uses{align-self:start}
+ .us:not(.open){flex:1;grid-auto-rows:minmax(min-content,1fr);max-height:560px}
+ .grid4,.two{flex:1;grid-auto-rows:minmax(min-content,auto)} .grid4{max-height:560px}
+}
+@media (max-width:599px) and (min-height:790px){
+ .uses{align-self:stretch;max-height:470px;display:flex;flex-direction:column} #accueil .uses ul{flex:1;display:grid;grid-auto-rows:1fr} .uses li{display:grid} .uses a{min-height:38px}
+}
+@media (max-width:339px){#accueil .btns{grid-template-columns:1fr}}
+/* Encadrés crème, comme les pages du carnet */
+html{background:var(--night)} body{height:auto} .toutes{color:var(--ink)}
+.card,.uses,.ub,.ub[aria-current],.nx{background:linear-gradient(112deg,#fffdf7 0 62%,#fff3dc 62.2%);border-color:transparent;color:#123f3c;box-shadow:0 10px 26px #00262340}
+.card p:last-child,.card .sm,.uses .ut span,.ub small,.ub[aria-current] small,.nx,.up dd:last-child{color:#3d5b58}
+.nx b{color:#123f3c} .uses a,ul.chk li{border-color:#12403c26}
+.card .n,.up dt{color:#b93720} .mail{color:#b93720;border-color:#b93720}
+.uses svg,.ub svg{stroke:#c43c25} .uses svg.ch,.ub svg.ch,.nx svg.ch{stroke:#17706a} ul.chk li::before{border-color:#c43c25}
+.uses a:hover,.ub:hover{background-color:#ffe9d6} :is(.card,.uses,.ub,.nx,.up) :focus-visible,.ub:focus-visible,.nx:focus-visible{outline-color:#c43c25}
+.ub[aria-current]{box-shadow:inset 5px 0 #c43c25,0 10px 26px #00262340}
+.tags li{border-color:#a9dcd5;color:#eafaf7} .sub,.lede,.note,footer{color:#dcf3ef}
+nav.bot{background:#05403c}
+@media (min-width:861px){.up{background:#fffdf7;border-color:transparent;color:#123f3c;box-shadow:0 10px 26px #00262340}}
+@media (max-width:860px){.up dl{background:#fffdf7;border-color:transparent;color:#123f3c} .ub[aria-current]{box-shadow:0 10px 26px #00262340}}
 </style>
 </head>
 <body>
@@ -222,7 +250,7 @@ body{isolation:isolate;background:url("data:image/svg+xml,%3Csvg xmlns='http://w
  <div class="hero">
   <div>
    <h1>Noter sans effort. Se souvenir sans peine. <em>S'y retrouver simplement.</em></h1>
-   <p class="lede">« C'était quand, déjà ? » La mémoire a ses caprices. Notencas retient pour vous vos ressentis et leur intensité, en deux touches, puis vous les rend en un relevé clair. À garder pour vous, ou à montrer à qui vous voulez.</p>
+   <p class="lede">« C'était quand, déjà ? » Notencas retient vos ressentis et leur intensité en deux touches, puis vous les rend en un relevé clair.</p>
    <div class="btns"><a class="btn pri" href="https://mailtomehome-stack.github.io/notenca/">Ouvrir Notencas</a><a class="btn sec" href="https://mailtomehome-stack.github.io/notenca/?installer">Télécharger et installer</a></div>
    <ul class="tags"><li>Gratuit, sans publicité</li><li>Notes gardées chez vous</li><li>Aucun diagnostic</li></ul>
   </div>
