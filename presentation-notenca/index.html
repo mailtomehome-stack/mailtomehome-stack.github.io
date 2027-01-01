@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1b2556">
+<meta name="theme-color" content="#114844">
 <meta name="description" content="Notencas, carnet personnel et gratuit : notez vos ressentis et leur intensité au fil des jours, puis retrouvez-les réunis en un relevé clair. Vos notes restent sur votre appareil. Aucun diagnostic.">
 <title>Notencas, le carnet de vos ressentis</title>
 <link rel="icon" href="../images/notenca-icone.svg?v=1" type="image/svg+xml">
 <style>
-:root{--night:#1b2556;--night2:#232f68;--line:#36427f;--ink:#ffffff;--mute:#c3c8e6;--acc:#76b82a;--accink:#1b0e09;--paper:#ffffff;--pink:#131833;--pmute:#545a78}
+:root{--night:#114844;--night2:#175752;--line:#33817b;--ink:#fffaf0;--mute:#cde5e1;--acc:#ffb59e;--accink:#ffffff;--paper:#fff8ea;--pink:#123f3c;--pmute:#47625f}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
 body{background:var(--night);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;min-height:100dvh;overflow-x:clip}
@@ -121,16 +121,16 @@ footer p{margin:0}
 @media (max-width:860px){#accueil .btns{gap:8px} #accueil .btn{padding-inline:13px;font-size:15px}}
 @media (max-width:374px){#accueil .btn{padding-inline:8px;font-size:14.5px}}
 /* tuiles : contraste avec le fond */
-.card,.uses,.ub,.nx{background:#2c3a7c;border-color:#98a4e0;color:#ffffff}
-.tags li{border-color:#98a4e0}
-.uses a,ul.chk li{border-color:#5c6ab0}
-.card p:last-child,.card .sm,.uses .ut span,.ub small,.nx,.up dd:last-child{color:#dfe3f7}
+.card,.uses,.ub,.nx{background:#1a5f5a;border-color:#78b8b1;color:#ffffff}
+.tags li{border-color:#78b8b1}
+.uses a,ul.chk li{border-color:#3f8a83}
+.card p:last-child,.card .sm,.uses .ut span,.ub small,.nx,.up dd:last-child{color:#e0f1ee}
 .nx b{color:#ffffff}
-.card .n,.up dt,.mail{color:#b4e67c} .mail{border-color:#b4e67c}
-.uses svg,.ub svg{stroke:#76b82a} .uses svg.ch,.ub svg.ch,.nx svg.ch{stroke:#dfe3f7}
-ul.chk li::before{border-color:#76b82a}
-@media (min-width:861px){.up{background:#2c3a7c;border-color:#98a4e0;color:#ffffff} .ub[aria-current]{background:#36468f;border-color:#b4e67c} .ub[aria-current] small{color:#ffffff}}
-@media (max-width:860px){.up dl{background:#2c3a7c;border-color:#98a4e0;color:#ffffff} .ub[aria-current]{background:#2c3a7c;border-color:#98a4e0}}
+.card .n,.up dt,.mail{color:#ffc6b3} .mail{border-color:#ffc6b3}
+.uses svg,.ub svg{stroke:#ffb59e} .uses svg.ch,.ub svg.ch,.nx svg.ch{stroke:#e0f1ee}
+ul.chk li::before{border-color:#ffb59e}
+@media (min-width:861px){.up{background:#1a5f5a;border-color:#78b8b1;color:#ffffff} .ub[aria-current]{background:#22706a;border-color:#ffc6b3} .ub[aria-current] small{color:#ffffff}}
+@media (max-width:860px){.up dl{background:#1a5f5a;border-color:#78b8b1;color:#ffffff} .ub[aria-current]{background:#1a5f5a;border-color:#78b8b1}}
 
 /* aération : le contenu s'étale sur la largeur et la hauteur disponibles */
 @media (min-width:861px){
@@ -206,8 +206,8 @@ header .brand{margin-right:auto}
 @media (min-width:861px) and (max-width:1000px){nav.top{gap:0}nav.top a{padding-inline:6px;font-size:14.5px;white-space:nowrap}header .wrap{gap:8px}.brand{font-size:19px}}
 @media (max-width:340px){.toutes{font-size:14px;gap:6px}.toutes img{width:22px;height:22px}header .wrap{gap:10px}}
 body{isolation:isolate;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-22 -29 44 40'%3E%3Cg transform='rotate(-32)'%3E%3Cpath d='M0 0C6.01 -5.80 10.70 -10.91 13.41 -16.99A7.9 7.9 0 0 0 0 -25.11A7.9 7.9 0 0 0 -13.41 -16.99C-10.70 -10.91 -6.01 -5.80 0 0z' fill='%23fff' fill-opacity='.035'/%3E%3Cpath d='M0 0C6.01 -5.80 10.70 -10.91 13.41 -16.99A7.9 7.9 0 0 0 0 -25.11z' fill='%23000' fill-opacity='.10'/%3E%3C/g%3E%3C/svg%3E") calc(100% + 12vw) 30%/min(980px,120vw) no-repeat,var(--night)}
-.btn.pri{background:linear-gradient(112deg,color-mix(in srgb,var(--acc),#fff 16%) 0 64%,var(--acc) 64.3%)}
-.card,.uses{background:linear-gradient(112deg,#29367a 0 62%,var(--night2) 62.2%)}
+.btn.pri{border-color:#c43c25;background:linear-gradient(112deg,#c43c25 0 64%,#b23420 64.3%)}
+.card,.uses{background:linear-gradient(112deg,#1c645f 0 62%,var(--night2) 62.2%)}
 /* En-tête resserré */
 @media (min-width:861px){h1,#accueil h1{font-size:clamp(32px,min(2.8vw,5.6vh),50px);margin-bottom:.4em}h1 em{display:block}}
 @media (min-width:600px) and (max-width:860px) and (min-height:801px){h1,#accueil h1{font-size:36px;margin-bottom:14px}}

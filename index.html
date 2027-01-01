@@ -24,6 +24,7 @@ if(/^#(accueil|usages|fonctionnement|donnees|installer|apropos)(\/|$)/.test(loca
 *{box-sizing:border-box;min-width:0}
 /* Chaque appli prête ses teintes à la page : fond clair, encre, scène, bouton. */
 body{--f:#dce2f6;--e:#1b2556;--b:#4056c8;--bh:#3246ae;margin:0;background:var(--f);color:var(--e);font:400 17px/1.5 Hanken,system-ui,sans-serif;overflow-x:clip;transition:background .5s,color .5s}
+body:has(#notenca[open]){--f:#d9ece8;--e:#123f3c;--b:#17706a;--bh:#105751}
 body:has(#coach[open]){--f:#f1dbe2;--e:#3f0f20;--b:#a3134b;--bh:#850c3b}
 body:has(#un-pli-d-avance[open]){--f:#d8e6f3;--e:#10295c;--b:#0f3f9c;--bh:#0b2f77}
 body:has(#reglages[open]){--f:#e4dcf4;--e:#2b1f4c;--b:#6d47b0;--bh:#5a3896}
@@ -62,7 +63,7 @@ summary img,summary svg{width:34px;height:34px;border-radius:9px;flex:none}
 .bulle p+p{margin-top:8px}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .scene{overflow:hidden;background:var(--s);isolation:isolate}
-#notenca,[data-appli=notenca]{--s:radial-gradient(75% 60% at 95% 0,#4a63d8,transparent 75%),radial-gradient(70% 50% at 0 100%,#0f6f72,transparent 75%),#17205a}
+#notenca,[data-appli=notenca]{--s:radial-gradient(75% 60% at 95% 0,#3fa39c,transparent 75%),radial-gradient(70% 50% at 0 100%,#8f3a2a,transparent 75%),#124a46}
 #coach,[data-appli=coach]{--s:radial-gradient(80% 60% at 90% 5%,#d43a62,transparent 75%),#7d0f39}
 #un-pli-d-avance,[data-appli=un-pli-d-avance]{--s:radial-gradient(80% 60% at 95% 0,#3f8df0,transparent 75%),radial-gradient(70% 45% at 5% 100%,#0a5f9e,transparent 75%),#0c2f86}
 #reglages,[data-appli=reglages]{--s:radial-gradient(80% 60% at 92% 0,#a877dc,transparent 75%),radial-gradient(70% 50% at 0 100%,#6a3f9e,transparent 75%),#3d2a6e}
@@ -184,7 +185,7 @@ body:not(:has(.appli[open])) .b-app:hover{background:var(--bh) padding-box}.b-ap
 <noscript><style>body:not(:has(.appli[open])) .applis{display:block;padding:20px}</style></noscript>
 <style>
 /* Accueil « Nuit d'améthyste » : tuiles pliées en deux tons, comme les feuilles du trèfle. */
-[data-appli=notenca]{--c1:#5a70ec;--c2:#3a4fc4}
+[data-appli=notenca]{--c1:#27807a;--c2:#175f5a}
 [data-appli=coach]{--c1:#dc2f63;--c2:#ac1549}
 [data-appli=un-pli-d-avance]{--c1:#1b7ad6;--c2:#0c57a6}
 [data-appli=reglages]{--c1:#9264d6;--c2:#6d42b3}
@@ -276,7 +277,7 @@ body:not(:has(.appli[open])) h1{font-size:clamp(40px,min(5.1vw,12vh),92px)}
 @media (max-width:340px){body:not(:has(.appli[open])) .tete b{font-size:19px}}
 /* Ordinateur : teintes adoucies, téléphones plus petits et entiers, davantage d'air */
 @media (min-width:961px){
- body:not(:has(.appli[open])) [data-appli=notenca]{--c1:#566acb;--c2:#4151ac}
+ body:not(:has(.appli[open])) [data-appli=notenca]{--c1:#27807a;--c2:#1a655f}
  body:not(:has(.appli[open])) [data-appli=coach]{--c1:#c54363;--c2:#a52a4c}
  body:not(:has(.appli[open])) [data-appli=un-pli-d-avance]{--c1:#3274bc;--c2:#1a5b9e}
  body:not(:has(.appli[open])) [data-appli=reglages]{--c1:#8260b9;--c2:#69489b}
