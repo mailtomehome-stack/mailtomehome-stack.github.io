@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#114844">
+<meta name="theme-color" content="#0b3532">
 <meta name="description" content="Notencas, carnet personnel et gratuit : notez vos ressentis et leur intensité au fil des jours, puis retrouvez-les réunis en un relevé clair. Vos notes restent sur votre appareil. Aucun diagnostic.">
 <title>Notencas, le carnet de vos ressentis</title>
-<link rel="icon" href="../images/notenca-icone.svg?v=1" type="image/svg+xml">
+<link rel="icon" href="../images/notenca-icone.svg?v=2" type="image/svg+xml">
 <style>
-:root{--night:#114844;--night2:#175752;--line:#33817b;--ink:#fffaf0;--mute:#cde5e1;--acc:#ffb59e;--accink:#ffffff;--paper:#fff8ea;--pink:#123f3c;--pmute:#47625f}
+:root{--night:#0b3532;--night2:#14504b;--line:#33817b;--ink:#fffaf0;--mute:#cde5e1;--acc:#ffb59e;--accink:#ffffff;--paper:#fff8ea;--pink:#123f3c;--pmute:#47625f}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
 body{background:var(--night);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;min-height:100dvh;overflow-x:clip}
@@ -19,7 +19,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 header{padding-top:max(14px,env(safe-area-inset-top,0px));padding-bottom:14px;border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:22px;letter-spacing:.2px}
-.brand img{width:40px;height:40px;border-radius:10px;border:1px solid var(--line)}
+.brand img{width:52px;height:52px;filter:drop-shadow(0 3px 7px #0006)}
 nav.top{display:flex;gap:4px}
 nav.top a{text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600;color:var(--mute);border:1px solid transparent}
 nav.top a svg{display:none}
@@ -77,7 +77,7 @@ footer p{margin:0}
 @media (max-width:860px){
  nav.top{display:none}
  header{padding-bottom:10px}
- .brand{font-size:20px} .brand img{width:34px;height:34px}
+ .brand{font-size:20px} .brand img{width:42px;height:42px}
  nav.bot{display:grid;grid-template-columns:repeat(6,auto);border-top:1px solid var(--line);background:var(--night);padding-bottom:env(safe-area-inset-bottom,0px)}
  nav.bot a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 8px;text-decoration:none;font-size:11.5px;font-weight:600;color:var(--mute);border-top:3px solid transparent;margin-top:-1px}
  nav.bot svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -215,7 +215,7 @@ body{isolation:isolate;background:url("data:image/svg+xml,%3Csvg xmlns='http://w
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="#accueil"><img src="../images/notenca-icone.svg?v=1" alt=""><span>Notencas</span></a><nav class="top" aria-label="Sections"><a href="#accueil" data-v="accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Accueil</span></a><a href="#usages" data-v="usages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h2M10 6h10M4 12h2M10 12h10M4 18h2M10 18h10"/></svg><span>Usages</span></a><a href="#fonctionnement" data-v="fonctionnement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/></svg><span>Comment ça marche</span></a><a href="#donnees" data-v="donnees"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Vos données</span></a><a href="#installer" data-v="installer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M12 7v7M9 11l3 3 3-3"/></svg><span>Installer</span></a><a href="#apropos" data-v="apropos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span>À propos</span></a></nav><a class="toutes" href="../"><img src="../images/icone.svg?v=4" alt=""><span>Toutes les applis</span></a></div></header>
+<header><div class="wrap"><a class="brand" href="#accueil"><img src="../images/notenca-icone.svg?v=2" alt=""><span>Notencas</span></a><nav class="top" aria-label="Sections"><a href="#accueil" data-v="accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Accueil</span></a><a href="#usages" data-v="usages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h2M10 6h10M4 12h2M10 12h10M4 18h2M10 18h10"/></svg><span>Usages</span></a><a href="#fonctionnement" data-v="fonctionnement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/></svg><span>Comment ça marche</span></a><a href="#donnees" data-v="donnees"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Vos données</span></a><a href="#installer" data-v="installer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M12 7v7M9 11l3 3 3-3"/></svg><span>Installer</span></a><a href="#apropos" data-v="apropos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span>À propos</span></a></nav><a class="toutes" href="../"><img src="../images/icone.svg?v=4" alt=""><span>Toutes les applis</span></a></div></header>
 <main><div class="wrap">
 
 <section id="accueil" data-view>
