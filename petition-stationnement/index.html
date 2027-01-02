@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Pour une amnistie exceptionnelle des dettes anciennes de stationnement</title>
+<meta name="description" content="Une pétition pour une amnistie ciblée des forfaits de post-stationnement anciens et impayés, et de leurs majorations. À lire et à signer sur Change.org.">
+<meta property="og:title" content="Pour une amnistie exceptionnelle des dettes anciennes de stationnement">
+<meta property="og:description" content="Une pétition pour une amnistie ciblée des forfaits de post-stationnement anciens et impayés, et de leurs majorations. À lire et à signer sur Change.org.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mailtomehome-stack.github.io/petition-stationnement/">
+<meta property="og:image" content="https://assets.change.org/photos/7/ec/yf/ITeCyfLDnWSChWO-1600x900-noPad.jpg?1798889794">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-content:center;padding:24px;background:#f4f1ea;color:#1d2a3a;font:400 17px/1.55 system-ui,sans-serif}
+main{max-width:34rem}
+h1{font-size:1.6rem;line-height:1.25;margin:0 0 12px}
+.b{display:inline-block;min-height:48px;padding:11px 22px;border-radius:8px;background:#1f5c4d;color:#fff;font-weight:600;text-decoration:none}
+.b:hover{background:#174639}
+details{margin-top:28px;font-size:15px}
+summary{cursor:pointer;padding:10px 0;min-height:44px}
+button{min-height:44px;padding:0 16px;border:1.5px solid;border-radius:8px;background:none;color:inherit;font:600 15px system-ui,sans-serif;cursor:pointer}
+a{color:#1f5c4d}
+:focus-visible{outline:3px solid #b3541e;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<h1>Pour une amnistie exceptionnelle des dettes anciennes de stationnement</h1>
+<p id="dit" role="status">La pétition se trouve sur Change.org.</p>
+<p><a class="b" href="https://www.change.org/p/pour-une-amnistie-exceptionnelle-des-dettes-anciennes-de-stationnement-2027">Lire la pétition</a></p>
+<details>
+<summary>Mentions et vie privée</summary>
+<p>Cette page compte ses passages, pour savoir combien de fois ce lien est suivi, puis ouvre la pétition. Ni cookie, ni profil : seulement des totaux, conservés 25 mois. Le comptage passe par <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>, qui reçoit votre adresse IP et le nom de votre navigateur, comme tout site visité, et déclare ne pas les conserver. Il repose sur l'intérêt légitime de l'éditeur. Il ne dit pas qui signe. Vous pouvez vous y opposer ici, et saisir la <a href="https://www.cnil.fr">CNIL</a>.</p>
+<p><button type="button" id="non"></button></p>
+<p>Éditeur : Domino Casoni, particulier, à l'origine de la pétition. <a id="mail" href="#">Écrire à l'éditeur</a>. Hébergement : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis, qui enregistre l'adresse IP des visiteurs pour sa sécurité. Change.org applique ensuite ses propres règles.</p>
+</details>
+</main>
+<script>
+/* Un passage compté dans un compteur réservé à la pétition, puis ouverture de Change.org.
+   Ouvrir « Mentions et vie privée » arrête le départ ; l'adresse « #mentions » aussi. */
+const CODE='petition-stationnement',NON='sans-comptage-petition';
+const lien=document.querySelector('.b').href,dit=document.getElementById('dit'),bouton=document.getElementById('non'),det=document.querySelector('details');
+const non=()=>{try{return localStorage.getItem(NON)==='1'}catch(e){return false}};
+const etat=()=>{bouton.textContent=non()?'Me compter de nouveau':'Ne pas me compter'};etat();
+bouton.onclick=()=>{try{non()?localStorage.removeItem(NON):localStorage.setItem(NON,'1');etat()}catch(e){bouton.textContent="Ce navigateur refuse d'enregistrer ce choix"}};
+document.getElementById('mail').onclick=function(){this.href='mai'+'lto:'+String.fromCharCode(...[121,109,53,121,109,122,71,112,116,118,107,115,112,104,116].reverse().map(c=>c-7))};
+let reste=location.hash==='#mentions';
+det.addEventListener('toggle',()=>{if(det.open){reste=true;dit.textContent='La pétition se trouve sur Change.org.'}});
+if(reste)det.open=true;
+else{
+ dit.textContent='La pétition s\u2019ouvre sur Change.org…';
+ const pause=ms=>new Promise(r=>setTimeout(r,ms));
+ let envoi=Promise.resolve();
+ if(!non()&&!navigator.globalPrivacyControl&&!navigator.webdriver&&location.hostname==='mailtomehome-stack.github.io'){
+  const q=new URLSearchParams({p:'/petition-stationnement',t:'Pétition stationnement : passages',ns:'true',rnd:Math.random().toString(36).slice(2,7)});
+  envoi=fetch('https://'+CODE+'.goatcounter.com/count?'+q,{mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',keepalive:true}).catch(()=>{});
+ }
+ /* Une seconde au moins, pour laisser lire ; deux au plus, si le compteur tarde. */
+ Promise.all([pause(1000),Promise.race([envoi,pause(2000)])]).then(()=>{if(!reste)location.replace(lien)});
+}
+</script>
+</body>
+</html>
